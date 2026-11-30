@@ -299,7 +299,7 @@ function ReviewsAndInstagram() {
           <PortfolioPhotoGrid
             photos={PORTFOLIO_PHOTOS.instagram}
             label="Glam by Dia Instagram photo preview"
-            className="mx-auto mt-5 grid w-full max-w-xs grid-cols-3 gap-1.5"
+            className="mx-auto mt-5 grid w-full max-w-xs grid-cols-3 gap-1.5 sm:max-w-md sm:gap-2"
             photoClassName="aspect-square rounded-lg"
           />
           <a href={SITE.instagram} target="_blank" rel="noreferrer" className="btn-primary mt-5">

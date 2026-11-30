@@ -246,7 +246,7 @@ export const SERVICE_PHOTOS_BY_SLUG: Partial<Record<string, PortfolioPhoto>> = {
 };
 
 export const PORTFOLIO_PHOTOS = {
-  hero: [photos.smilingLongWaveGlam, photos.heroStraightHairSoftGlam],
+  hero: [photos.longBlondeWaveGlam, photos.creativeFloralMakeup, photos.curlGlam],
   homeGallery: [
     photos.softGlamMature,
     photos.softGlamSmile,
@@ -260,6 +260,9 @@ export const PORTFOLIO_PHOTOS = {
     photos.softCurlsPortrait,
     photos.laceBridalSmile,
     photos.windowLight,
+    photos.brideWithBouquet,
+    photos.longWavePortrait,
+    photos.purpleBridalLook,
   ],
   gallery: [
     photos.smilingLongWaveGlam,

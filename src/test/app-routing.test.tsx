@@ -133,7 +133,7 @@ describe("App routing", () => {
     scrollTo.mockRestore();
   });
 
-  it("shows four approved homepage photos before Google reviews", async () => {
+  it("shows the homepage portfolio and nine unique Instagram photos", async () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <AppRoutes />
@@ -151,7 +151,9 @@ describe("App routing", () => {
     const instagram = await screen.findByRole("region", {
       name: "Glam by Dia Instagram photo preview",
     });
-    expect(within(instagram).getAllByRole("img")).toHaveLength(6);
+    const instagramPhotos = within(instagram).getAllByRole("img");
+    expect(instagramPhotos).toHaveLength(9);
+    expect(new Set(instagramPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(9);
     expect(screen.getByRole("link", { name: /Explore the full gallery/ })).toHaveAttribute(
       "href",
       "/gallery",
@@ -260,14 +262,19 @@ describe("App routing", () => {
     });
     expect(within(hero).getByRole("img")).toHaveAttribute(
       "src",
-      "/images/portfolio/smiling-long-wave-glam.webp",
+      "/images/portfolio/long-blonde-wave-glam.webp",
     );
     const controls = within(hero).getAllByRole("button", { name: /Show hero photo/ });
-    expect(controls).toHaveLength(2);
+    expect(controls).toHaveLength(3);
     fireEvent.click(controls[1]!);
     expect(within(hero).getByRole("img")).toHaveAttribute(
       "src",
-      "/images/portfolio/hero-straight-hair-soft-glam.webp",
+      "/images/portfolio/creative-floral-makeup.webp",
+    );
+    fireEvent.click(controls[2]!);
+    expect(within(hero).getByRole("img")).toHaveAttribute(
+      "src",
+      "/images/portfolio/curl-glam-portrait.webp",
     );
     const servicePhotos = [
       ["Makeup with hair down", "/images/portfolio/half-up-long-curls.webp"],
@@ -293,13 +300,19 @@ describe("App routing", () => {
 
       const hero = screen.getByRole("region", { name: "Featured Glam by Dia client photos" });
       expect(within(hero).getByRole("img").getAttribute("src")).toBe(
-        "/images/portfolio/smiling-long-wave-glam.webp",
+        "/images/portfolio/long-blonde-wave-glam.webp",
       );
       act(() => {
         vi.advanceTimersByTime(5600);
       });
       expect(within(hero).getByRole("img").getAttribute("src")).toBe(
-        "/images/portfolio/hero-straight-hair-soft-glam.webp",
+        "/images/portfolio/creative-floral-makeup.webp",
+      );
+      act(() => {
+        vi.advanceTimersByTime(5600);
+      });
+      expect(within(hero).getByRole("img").getAttribute("src")).toBe(
+        "/images/portfolio/curl-glam-portrait.webp",
       );
     } finally {
       vi.useRealTimers();
