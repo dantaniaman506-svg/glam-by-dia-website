@@ -15,6 +15,12 @@ Do not display AI-generated or stock imagery as Glam by Dia portfolio work. Use 
 
 **How to apply:** keep hero, gallery, and social-feed image spaces available for later approved assets; do not add generated or unrelated third-party images, or remove the surrounding page context. Use pink icon strokes and pale-pink circular backgrounds for service badges, while keeping the photo placeholders white or light grey as requested.
 
+The client has now supplied approved portfolio photos for the general hero, homepage gallery, social preview, and portfolio gallery. Keep category-specific service photo slots reserved until their matching service photos arrive, and keep the About profile-photo slot blank until the client supplies that specific portrait. When using phone screenshots as photo sources, crop away the phone UI and retain only the photo.
+
+**Why:** the user wants the supplied image batch distributed across the site, but explicitly said the service-specific photos and profile picture are separate future uploads.
+
+**How to apply:** use the current approved batch only in general portfolio areas; do not infer that a general portfolio photo is the service-card or profile image.
+
 Use a flat #fcdee3 site background with no floral or watercolor decoration, while keeping the existing pink colors for text, buttons and other controls.
 
 **Why:** the client explicitly rejected the leaf and flower background artwork and requested a single background color.

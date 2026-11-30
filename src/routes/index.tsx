@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 
 import { Footer } from "@/components/site/Footer";
 import { GoogleReviewsMarquee } from "@/components/site/GoogleReviewsMarquee";
+import { HeroPhotoCarousel } from "@/components/site/HeroPhotoCarousel";
 import { Header } from "@/components/site/Header";
+import { PortfolioPhotoGrid } from "@/components/site/PortfolioPhotoGrid";
 import {
   ArrowRight,
   CarIcon,
@@ -15,6 +17,7 @@ import {
 import { BlankImageSlot } from "@/components/site/BlankImageSlot";
 import { Reveal } from "@/components/site/Reveal";
 import { BRIDAL_BOOKING_SERVICES, SERVICES, SITE } from "@/lib/site";
+import { PORTFOLIO_PHOTOS } from "@/lib/portfolio-images";
 
 const QUICK_SERVICES = [
   { title: "Makeup with hair down", service: BRIDAL_BOOKING_SERVICES.hairDown },
@@ -37,8 +40,8 @@ const FEATURES = [
 function Hero() {
   return (
     <section className="px-4 pb-6 pt-5 text-center sm:px-6 sm:pb-10 sm:pt-8">
-      <BlankImageSlot
-        label="Reserved for a client-approved hero photo"
+      <HeroPhotoCarousel
+        photos={PORTFOLIO_PHOTOS.hero}
         className="mx-auto aspect-[0.94] w-full max-w-[34rem] md:aspect-[2/1] md:max-w-5xl"
       />
       <div className="mx-auto mt-8 max-w-4xl">
@@ -159,15 +162,12 @@ function GalleryShowcase() {
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          {Array.from({ length: 4 }, (_, index) => (
-            <BlankImageSlot
-              key={index}
-              label={`Reserved for client-approved homepage gallery photo ${index + 1}`}
-              className="aspect-[1.05] rounded-2xl sm:aspect-[0.9]"
-            />
-          ))}
-        </div>
+        <PortfolioPhotoGrid
+          photos={PORTFOLIO_PHOTOS.homeGallery}
+          label="Glam by Dia homepage portfolio photos"
+          className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+          photoClassName="aspect-[1.05] rounded-2xl sm:aspect-[0.9]"
+        />
       </div>
     </section>
   );
@@ -271,15 +271,12 @@ function ReviewsAndInstagram() {
           <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-foreground/75">
             Find the latest looks and updates directly on our Instagram profile.
           </p>
-          <div className="mx-auto mt-5 grid w-full max-w-xs grid-cols-3 gap-1.5">
-            {Array.from({ length: 6 }, (_, index) => (
-              <BlankImageSlot
-                key={index}
-                label={`Reserved for Instagram post ${index + 1}`}
-                className="aspect-square rounded-lg"
-              />
-            ))}
-          </div>
+          <PortfolioPhotoGrid
+            photos={PORTFOLIO_PHOTOS.instagram}
+            label="Glam by Dia Instagram photo preview"
+            className="mx-auto mt-5 grid w-full max-w-xs grid-cols-3 gap-1.5"
+            photoClassName="aspect-square rounded-lg"
+          />
           <a href={SITE.instagram} target="_blank" rel="noreferrer" className="btn-primary mt-5">
             Follow {SITE.instagramHandle}
             <ArrowRight />

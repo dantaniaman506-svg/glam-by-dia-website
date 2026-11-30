@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "@/App";
@@ -133,22 +133,25 @@ describe("App routing", () => {
     scrollTo.mockRestore();
   });
 
-  it("shows four white homepage gallery placeholders before Google reviews", async () => {
+  it("shows four approved homepage photos before Google reviews", async () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <AppRoutes />
       </MemoryRouter>,
     );
 
-    const slots = await screen.findAllByRole("img", {
-      name: /Reserved for client-approved homepage gallery photo/,
+    const gallery = await screen.findByRole("region", {
+      name: "Glam by Dia homepage portfolio photos",
     });
-    expect(slots).toHaveLength(4);
-    expect(slots[0]).toHaveClass("bg-white");
-    expect(slots[0]?.querySelector("img")).toHaveAttribute(
+    expect(within(gallery).getAllByRole("img")).toHaveLength(4);
+    expect(within(gallery).getByRole("img", { name: /Smiling portrait/ })).toHaveAttribute(
       "src",
-      "/images/white-image-placeholder.svg",
+      "/images/portfolio/soft-glam-smile.webp",
     );
+    const instagram = await screen.findByRole("region", {
+      name: "Glam by Dia Instagram photo preview",
+    });
+    expect(within(instagram).getAllByRole("img")).toHaveLength(6);
     expect(screen.getByRole("link", { name: /Explore the full gallery/ })).toHaveAttribute(
       "href",
       "/gallery",
@@ -245,50 +248,76 @@ describe("App routing", () => {
     ).toBeInTheDocument();
   });
 
-  it("keeps the home hero and Instagram image areas white until approved photos arrive", async () => {
+  it("rotates the hero photos and keeps service-specific photo slots reserved", async () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <AppRoutes />
       </MemoryRouter>,
     );
 
-    const heroSlot = await screen.findByRole("img", {
-      name: "Reserved for a client-approved hero photo",
+    const hero = await screen.findByRole("region", {
+      name: "Featured Glam by Dia client photos",
     });
-    expect(heroSlot).toHaveClass("bg-white");
-    expect(heroSlot.querySelector("img")).toHaveAttribute(
+    expect(within(hero).getByRole("img")).toHaveAttribute(
       "src",
-      "/images/white-image-placeholder.svg",
+      "/images/portfolio/curl-glam-portrait.webp",
     );
-    const instagramSlots = await screen.findAllByRole("img", {
-      name: /Reserved for Instagram post/,
-    });
-    expect(instagramSlots).toHaveLength(6);
-    const firstInstagramSlot = instagramSlots[0];
-    expect(firstInstagramSlot).toHaveClass("bg-white");
-    expect(firstInstagramSlot?.querySelector("img")).toHaveAttribute(
+    const controls = within(hero).getAllByRole("button", { name: /Show hero photo/ });
+    expect(controls).toHaveLength(2);
+    fireEvent.click(controls[1]!);
+    expect(within(hero).getByRole("img")).toHaveAttribute(
       "src",
-      "/images/white-image-placeholder.svg",
+      "/images/portfolio/golden-hour-glam.webp",
+    );
+    const servicePhotoSlots = screen.getAllByRole("img", { name: /Reserved for .* photo/ });
+    expect(servicePhotoSlots).toHaveLength(4);
+    expect(servicePhotoSlots[0]).toHaveClass("bg-[#e3dfe1]");
+    expect(servicePhotoSlots[0]?.querySelector("img")).toHaveAttribute(
+      "src",
+      "/images/light-grey-image-placeholder.svg",
     );
   });
 
-  it("keeps six white gallery slots for approved portfolio photos", async () => {
+  it("automatically changes the featured hero photo", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    vi.useFakeTimers();
+    try {
+      render(
+        <MemoryRouter initialEntries={["/"]}>
+          <AppRoutes />
+        </MemoryRouter>,
+      );
+
+      const hero = screen.getByRole("region", { name: "Featured Glam by Dia client photos" });
+      expect(within(hero).getByRole("img").getAttribute("src")).toBe(
+        "/images/portfolio/curl-glam-portrait.webp",
+      );
+      act(() => {
+        vi.advanceTimersByTime(5600);
+      });
+      expect(within(hero).getByRole("img").getAttribute("src")).toBe(
+        "/images/portfolio/golden-hour-glam.webp",
+      );
+    } finally {
+      vi.useRealTimers();
+      scrollTo.mockRestore();
+    }
+  });
+
+  it("shows all nine client photos on the portfolio page", async () => {
     render(
       <MemoryRouter initialEntries={["/gallery"]}>
         <AppRoutes />
       </MemoryRouter>,
     );
 
-    const gallerySlots = await screen.findAllByRole("img", {
-      name: /Reserved for client-approved portfolio photo/,
+    const gallery = await screen.findByRole("region", {
+      name: "Glam by Dia portfolio gallery",
     });
-    expect(gallerySlots).toHaveLength(6);
-    const firstGallerySlot = gallerySlots[0];
-    expect(firstGallerySlot).toHaveClass("bg-white");
-    expect(firstGallerySlot?.querySelector("img")).toHaveAttribute(
-      "src",
-      "/images/white-image-placeholder.svg",
-    );
+    expect(within(gallery).getAllByRole("img")).toHaveLength(9);
+    expect(
+      within(gallery).getByRole("img", { name: /Detailed low bridal bun/ }),
+    ).toHaveAttribute("src", "/images/portfolio/low-bun-detail.webp");
   });
 
   it("shows only supplied Google review excerpts and links every card to Maps", async () => {
