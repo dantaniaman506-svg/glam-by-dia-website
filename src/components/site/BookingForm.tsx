@@ -98,6 +98,29 @@ export function BookingForm({
   }, [config.services, selectedService]);
 
   const set = (patch: Partial<BookingInput>) => setState((s) => ({ ...s, ...patch }));
+  const isClassForm = config.formType === "class";
+
+  const fullNameField = (
+    <Field label="Full name *">
+      <input
+        className={inputCls}
+        placeholder="Your name"
+        value={state.fullName ?? ""}
+        onChange={(e) => set({ fullName: e.target.value })}
+      />
+    </Field>
+  );
+  const phoneField = (
+    <Field label="Phone *">
+      <InternationalPhoneInput
+        id="booking-phone"
+        countryCode={state.phoneCountryCode ?? DEFAULT_PHONE_COUNTRY}
+        value={state.phone ?? ""}
+        onCountryChange={(phoneCountryCode) => set({ phoneCountryCode })}
+        onValueChange={(phone) => set({ phone })}
+      />
+    </Field>
+  );
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -254,24 +277,11 @@ export function BookingForm({
         ) : null}
       </div>
 
-      <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Full name *">
-          <input
-            className={inputCls}
-            placeholder="Your name"
-            value={state.fullName ?? ""}
-            onChange={(e) => set({ fullName: e.target.value })}
-          />
-        </Field>
-        <Field label="Phone *">
-          <InternationalPhoneInput
-            id="booking-phone"
-            countryCode={state.phoneCountryCode ?? DEFAULT_PHONE_COUNTRY}
-            value={state.phone ?? ""}
-            onCountryChange={(phoneCountryCode) => set({ phoneCountryCode })}
-            onValueChange={(phone) => set({ phone })}
-          />
-        </Field>
+      <div
+        className={`mb-5 grid grid-cols-1 gap-4 ${isClassForm ? "sm:grid-cols-1" : "sm:grid-cols-2"}`}
+      >
+        {isClassForm ? phoneField : fullNameField}
+        {isClassForm ? fullNameField : phoneField}
       </div>
 
       <Field label="Email *" className="mb-5">
@@ -383,15 +393,17 @@ export function BookingForm({
         </div>
       ) : null}
 
-      <Field label="Anything else we should know?" className="mb-6">
-        <textarea
-          className="field-textarea"
-          rows={3}
-          placeholder="Wedding party size, timings, inspiration links…"
-          value={state.notes ?? ""}
-          onChange={(e) => set({ notes: e.target.value })}
-        />
-      </Field>
+      {config.formType === "beauty" ? (
+        <Field label="Anything else we should know?" className="mb-6">
+          <textarea
+            className="field-textarea"
+            rows={3}
+            placeholder="Wedding party size, timings, inspiration links…"
+            value={state.notes ?? ""}
+            onChange={(e) => set({ notes: e.target.value })}
+          />
+        </Field>
+      ) : null}
 
       <label className="mb-3 flex cursor-pointer items-start gap-3 text-sm text-foreground/85">
         <input

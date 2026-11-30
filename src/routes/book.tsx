@@ -35,7 +35,7 @@ const faqs = [
   ],
   [
     "Does the price include travel?",
-    "Travel fees may apply for mobile appointments. We’ll discuss and confirm any travel or accommodation costs before the booking is confirmed.",
+    "A base travel fee of $50 applies to mobile bookings within Melbourne. Longer distances may cost extra; we’ll confirm travel and accommodation costs before your booking is confirmed.",
   ],
 ];
 
@@ -164,26 +164,26 @@ export default function Book() {
                   onServiceChange={(service) => setSelectedService(service || undefined)}
                 />
               </Reveal>
-              <Reveal delay={160}>
-                <section className="mt-10">
-                  <SectionTitle eyebrow="How it works" title="Your Journey With" script="Us" />
-                  <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                    {PROCESS_STEPS.map((step, index) => (
-                      <article key={step.title} className="glass-panel p-4">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary font-display font-semibold text-primary">
-                          {index + 1}
-                        </span>
-                        <h3 className="heading-display mt-3 text-base">{step.title}</h3>
-                        <p className="mt-1.5 text-xs leading-relaxed text-foreground/75">
-                          {step.description}
-                        </p>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              </Reveal>
             </div>
           </div>
+          <Reveal delay={160}>
+            <section id="booking-journey" className="mx-auto mt-10 max-w-5xl">
+              <SectionTitle eyebrow="How it works" title="Your Journey With" script="Us" />
+              <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                {PROCESS_STEPS.map((step, index) => (
+                  <article key={step.title} className="glass-panel p-4">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary font-display font-semibold text-primary">
+                      {index + 1}
+                    </span>
+                    <h3 className="heading-display mt-3 text-base">{step.title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-foreground/75">
+                      {step.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </Reveal>
         </section>
 
         <section className="px-3 pt-4 sm:px-6">

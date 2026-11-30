@@ -176,11 +176,11 @@ export const FAQS = [
   },
   {
     q: "How much is the travel fee?",
-    a: "We charge a flat travel fee of $50 for bookings within Melbourne. The travel fee includes the initial call-out fee and the first 30 kilometres of travel, calculated from the Melbourne CBD or the relevant regional hub. Any additional distance is charged at $2 per kilometre, plus GST.\n\nFor rural or long-distance bookings where same-day travel is not practical, clients may also be required to cover the artist's accommodation expenses. Any additional travel and accommodation costs will be discussed and confirmed before booking.",
+    a: "We charge a base travel fee of $50 for bookings within Melbourne. The fee includes the initial call-out and the first 30 kilometres of travel, calculated from the Melbourne CBD or the relevant regional hub. Any additional distance is charged at $2 per kilometre, plus GST.\n\nFor rural or long-distance bookings where same-day travel is not practical, clients may also be required to cover the artist's accommodation expenses. Any additional travel and accommodation costs will be discussed and confirmed before booking.",
   },
   {
     q: "Can I schedule my service for any time day or night?",
-    a: "We operate 365 days a year to deliver a 5-star hair and makeup experience from anywhere. If you wish to schedule one of our expert artists before 7 AM or after 7 PM, we require a $50 after-hours fee for our artist.",
+    a: "We operate 365 days a year to deliver a 5-star hair and makeup experience from anywhere. If you wish to schedule one of our expert artists before 6 AM or after 7 PM, we require a $50 after-hours fee for our artist.",
   },
   {
     q: "Do You Charge an Early Morning Fee?",
@@ -188,7 +188,7 @@ export const FAQS = [
   },
   {
     q: "Do I Need to Pay a Deposit?",
-    a: "Yes! A deposit is required to secure your booking. Your appointment will only be officially confirmed once the deposit has been received.\n\nThe remaining balance can be paid closer to your appointment, as outlined in your booking confirmation.",
+    a: "Yes, a deposit is required to secure your booking. Your appointment will only be officially confirmed once the deposit has been received.\n\nThe remaining balance can be paid closer to your appointment, as outlined in your booking confirmation.",
   },
   {
     q: "Can Glam by Dia accommodate large bridal parties or group bookings?",

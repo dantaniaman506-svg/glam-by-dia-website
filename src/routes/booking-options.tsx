@@ -1,18 +1,26 @@
-import { Brush, GraduationCap } from "lucide-react";
+import { Crown, GraduationCap, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { ArrowRight } from "@/components/site/icons";
 import { PageHero } from "@/components/site/PageHero";
 import { playBridalChime } from "@/lib/bridal-chime";
+import { BRIDAL_BOOKING_SERVICES } from "@/lib/site";
 
 const bookingOptions = [
   {
-    title: "Book Makeup & Hair",
-    eyebrow: "Bridal beauty",
-    description: "Bridal makeup, hairstyling and trials, tailored to your special day.",
-    to: "/book",
-    Icon: Brush,
+    title: "Special Occasion",
+    eyebrow: "Beauty for the celebration",
+    description: "Makeup and hairstyling for parties, celebrations and important moments.",
+    to: `/book?service=${encodeURIComponent(BRIDAL_BOOKING_SERVICES.hairDown)}`,
+    Icon: Sparkles,
+  },
+  {
+    title: "Bridal Beauty",
+    eyebrow: "For your wedding day",
+    description: "Wedding-day makeup, hairstyling, bridal trials and a personalised look.",
+    to: `/book?service=${encodeURIComponent(BRIDAL_BOOKING_SERVICES.bridalMakeupHair)}`,
+    Icon: Crown,
   },
   {
     title: "Self-Makeup Class",

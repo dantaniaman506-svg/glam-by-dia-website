@@ -1,4 +1,4 @@
-type IconProps = { className?: string };
+type IconProps = { className?: string; strokeWidth?: number };
 
 export function FaceWavesIcon({ className = "h-8 w-8" }: IconProps) {
   return (
@@ -32,6 +32,26 @@ export function BrushIcon({ className = "h-8 w-8" }: IconProps) {
       <path d="m13 39 22-22c2-2 3-4 1.5-5.5S33 12 31 14L9 36" />
       <path d="M9 36c-2 2-2 5 .5 5.5S13 41 13 39" />
       <path d="m33 14 2 2" />
+    </svg>
+  );
+}
+
+export function HairDryerIcon({ className = "h-8 w-8", strokeWidth = 1.6 }: IconProps) {
+  return (
+    <svg
+      data-icon="hair-dryer"
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H14a5 5 0 0 1 0 10H5.5A2.5 2.5 0 0 1 3 13.5v-5Z" />
+      <path d="M8 16 6.5 21h3l2-5" />
+      <path d="M18 8.5 21 7m-2 4h2.5M18 14l3 1.5" />
+      <path d="M8 9v4m3-4v4" />
     </svg>
   );
 }

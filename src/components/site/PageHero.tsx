@@ -7,11 +7,13 @@ export function PageHero({
   eyebrow,
   title,
   script,
+  scriptSize = "default",
   subtitle,
 }: {
   eyebrow: string;
   title: string;
   script?: string;
+  scriptSize?: "default" | "large";
   subtitle?: string;
 }) {
   return (
@@ -27,7 +29,13 @@ export function PageHero({
           {script ? (
             <>
               {" "}
-              <span className="text-script text-[2.2rem] sm:text-5xl">{script}</span>
+              <span
+                className={`text-script ${
+                  scriptSize === "large" ? "text-[2.5rem] sm:text-6xl" : "text-[2.2rem] sm:text-5xl"
+                }`}
+              >
+                {script}
+              </span>
             </>
           ) : null}
         </h1>
@@ -45,11 +53,13 @@ export function SectionTitle({
   eyebrow,
   title,
   script,
+  scriptSize = "default",
   align = "center",
 }: {
   eyebrow?: string;
   title: string;
   script?: string;
+  scriptSize?: "default" | "large";
   align?: "center" | "left";
 }) {
   return (
@@ -63,7 +73,16 @@ export function SectionTitle({
       ) : null}
       <h2 className="heading-display mt-2 text-[1.65rem] sm:text-4xl">
         {title}
-        {script ? <span className="text-script sm:text-4xl"> {script}</span> : null}
+        {script ? (
+          <span
+            className={`text-script ${
+              scriptSize === "large" ? "text-[2.3rem] leading-none sm:text-6xl" : "sm:text-4xl"
+            }`}
+          >
+            {" "}
+            {script}
+          </span>
+        ) : null}
       </h2>
     </div>
   );

@@ -6,8 +6,14 @@ import * as bridalChime from "@/lib/bridal-chime";
 import { SITE } from "@/lib/site";
 
 describe("App routing", () => {
-  it("offers makeup and self-makeup options", async () => {
+  it("offers occasion, bridal, and self-makeup booking options", async () => {
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    const scrollIntoView = vi.fn();
+    const originalScrollIntoView = HTMLElement.prototype.scrollIntoView;
+    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+      configurable: true,
+      value: scrollIntoView,
+    });
     const chime = vi.spyOn(bridalChime, "playBridalChime").mockImplementation(() => {});
     render(
       <MemoryRouter initialEntries={["/booking-options"]}>
@@ -20,8 +26,16 @@ describe("App routing", () => {
     expect(
       within(screen.getByRole("banner")).queryByRole("link", { name: /Book Now/ }),
     ).not.toBeInTheDocument();
-    const makeupLink = screen.getByRole("link", { name: /Book Makeup & Hair/ });
-    expect(makeupLink).toHaveAttribute("href", "/book");
+    const occasionLink = screen.getByRole("link", { name: /Special Occasion/ });
+    expect(occasionLink).toHaveAttribute(
+      "href",
+      `/book?service=${encodeURIComponent("Makeup & Hair Down ($200)")}`,
+    );
+    const bridalLink = screen.getByRole("link", { name: /Bridal Beauty/ });
+    expect(bridalLink).toHaveAttribute(
+      "href",
+      `/book?service=${encodeURIComponent("Bridal Makeup and Hair (from $300) — Enquiry")}`,
+    );
     expect(screen.queryByRole("link", { name: /Henna Service/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Gift Cards/ })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Self-Makeup Class/ })).toHaveAttribute(
@@ -29,12 +43,20 @@ describe("App routing", () => {
       "/self-makeup-class",
     );
 
-    fireEvent.click(makeupLink);
+    fireEvent.click(occasionLink);
     expect(chime).toHaveBeenCalledOnce();
     expect(await screen.findByRole("heading", { name: /Book Makeup & Hair/ })).toBeInTheDocument();
 
     chime.mockRestore();
     scrollTo.mockRestore();
+    if (originalScrollIntoView) {
+      Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+        configurable: true,
+        value: originalScrollIntoView,
+      });
+    } else {
+      Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+    }
   });
 
   it("renders the contact page from a direct route entry", async () => {
@@ -102,6 +124,8 @@ describe("App routing", () => {
     const serviceSection = screen
       .getByRole("heading", { name: "Bridal & Occasion Beauty" })
       .closest("section");
+    const hairstyleLink = within(serviceSection!).getByRole("link", { name: /Hairstyle/ });
+    expect(hairstyleLink.querySelector('svg[data-icon="hair-dryer"]')).toBeInTheDocument();
     expect(within(serviceSection!).getByRole("link", { name: "Book Now" })).toHaveAttribute(
       "href",
       "/book",
@@ -185,7 +209,22 @@ describe("App routing", () => {
         "Whether you're preparing for your wedding day, a special celebration or an important milestone, we are committed to making your beauty experience enjoyable, seamless and memorable.",
       ),
     ).toBeInTheDocument();
+    const profilePhoto = screen.getByRole("img", {
+      name: "Reserved for Glam by Dia profile photo",
+    });
+    expect(profilePhoto).toHaveClass("bg-white");
+    expect(profilePhoto.querySelector("img")).toHaveAttribute(
+      "src",
+      "/images/white-image-placeholder.svg",
+    );
+    expect(screen.getAllByRole("link", { name: "Book Your Appointment" })).toHaveLength(2);
+    expect(screen.queryByRole("link", { name: "Send a booking enquiry" })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Why Choose Glam by Dia?" })).toBeInTheDocument();
+    expect(
+      screen
+        .getByRole("heading", { name: "Why Choose Glam by Dia?" })
+        .querySelector(".text-script"),
+    ).toHaveTextContent("Glam by Dia?");
     const reasons = [
       "Experienced and professional beauty artists",
       "Convenient mobile makeup and hairstyling services",
@@ -278,6 +317,58 @@ describe("App routing", () => {
     const starRatings = within(reviewsRegion).getAllByRole("img", { name: "5 out of 5 stars" });
     expect(starRatings).toHaveLength(6);
     expect(starRatings[0]?.querySelector("svg")).toHaveClass("fill-[#e0ad24]");
+    expect(
+      screen.getByRole("link", { name: "Read all Glam by Dia reviews on Google" }),
+    ).toHaveTextContent("Read all on Google");
+    expect(
+      screen.queryByText(/A few real review excerpts, shared by Glam by Dia clients/),
+    ).toBeNull();
+  });
+
+  it("keeps the booking journey centered in a full-width section", async () => {
+    render(
+      <MemoryRouter initialEntries={["/book"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    const heading = await screen.findByRole("heading", { name: "Your Journey With Us" });
+    const section = heading.closest("section");
+    expect(section).toHaveClass("mx-auto", "max-w-5xl");
+    expect(within(section!).getAllByRole("article")).toHaveLength(3);
+  });
+
+  it("shows class contact fields on separate rows and omits wedding notes", async () => {
+    render(
+      <MemoryRouter initialEntries={["/self-makeup-class"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    expect(
+      await screen.findByRole("heading", { name: "What to expect in your masterclass" }),
+    ).toBeInTheDocument();
+    const phoneLabel = screen.getByText("Phone *");
+    const nameLabel = screen.getByText("Full name *");
+    expect(
+      phoneLabel.compareDocumentPosition(nameLabel) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(phoneLabel.parentElement?.parentElement).toHaveClass("sm:grid-cols-1");
+    expect(screen.queryByText("Anything else we should know?")).not.toBeInTheDocument();
+    expect(screen.queryByPlaceholderText(/Wedding party size/)).not.toBeInTheDocument();
+  });
+
+  it("uses the requested travel fee, early start, and deposit wording", async () => {
+    render(
+      <MemoryRouter initialEntries={["/about"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByText(/base travel fee of \$50/)).toBeInTheDocument();
+    expect(screen.getByText(/before 6 AM or after 7 PM/)).toBeInTheDocument();
+    expect(screen.getByText(/Yes, a deposit is required/)).toBeInTheDocument();
+    expect(screen.queryByText(/before 7 AM or after 7 PM/)).not.toBeInTheDocument();
   });
 
   it("shows compact footer links for Instagram, maps, phone, and email", async () => {

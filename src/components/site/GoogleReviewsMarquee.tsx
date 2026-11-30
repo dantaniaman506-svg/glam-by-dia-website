@@ -82,17 +82,15 @@ export function GoogleReviewsMarquee() {
         <div>
           <p className="eyebrow">Google reviews</p>
           <h2 className="heading-display mt-2 text-2xl sm:text-3xl">Kind words from our clients</h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/75">
-            A few real review excerpts, shared by Glam by Dia clients on Google.
-          </p>
         </div>
         <a
           href={SITE.googleReviewsUrl}
           target="_blank"
           rel="noreferrer"
+          aria-label="Read all Glam by Dia reviews on Google"
           className="btn-outline self-start sm:self-auto"
         >
-          Read all on Google Maps
+          Read all on Google
           <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
         </a>
       </div>

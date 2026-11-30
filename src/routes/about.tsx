@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-
+import { BlankImageSlot } from "@/components/site/BlankImageSlot";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { PageHero, SectionTitle, CtaBanner } from "@/components/site/PageHero";
@@ -84,41 +83,48 @@ export default function About() {
           eyebrow="About Glam by Dia"
           title="Beauty that celebrates"
           script="you"
+          scriptSize="large"
           subtitle="A Melbourne beauty team bringing care, experience and a personal touch to every occasion."
         />
 
         <section className="px-4 sm:px-6">
-          <Reveal className="glass-panel mx-auto max-w-4xl p-6 sm:p-10">
-            <p className="eyebrow">About Us</p>
-            <h2 className="heading-display mt-2 text-2xl sm:text-3xl">Welcome to Glam by Dia!</h2>
-            <div className="mt-5 space-y-4 text-sm leading-relaxed text-foreground/80 sm:text-base">
-              <p>
-                I&apos;m Diya, the founder of Glam by Dia, a Melbourne-based beauty business
-                specialising in bridal and special occasion makeup and hairstyling.
-              </p>
-              <p>
-                At Glam by Dia, we believe beauty is about more than just makeup. It&apos;s about
-                embracing your individuality, enhancing your natural features and feeling confident
-                in your own skin.
-              </p>
-              <p>
-                We are a team of highly qualified and talented makeup artists and hairstylists,
-                bringing over 10 years of industry experience. Our passion lies in creating
-                beautiful, personalised looks that make every client feel confident, elegant and
-                their absolute best.
-              </p>
-              <p>
-                Whether you&apos;re preparing for your wedding day, a special celebration or an
-                important milestone, we are committed to making your beauty experience enjoyable,
-                seamless and memorable.
-              </p>
+          <Reveal className="glass-panel mx-auto grid max-w-5xl gap-7 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(15rem,0.8fr)] lg:items-center">
+            <div>
+              <p className="eyebrow">About Us</p>
+              <h2 className="heading-display mt-2 text-2xl sm:text-3xl">Welcome to Glam by Dia!</h2>
+              <div className="mt-5 space-y-4 text-sm leading-relaxed text-foreground/80 sm:text-base">
+                <p>
+                  I&apos;m Diya, the founder of Glam by Dia, a Melbourne-based beauty business
+                  specialising in bridal and special occasion makeup and hairstyling.
+                </p>
+                <p>
+                  At Glam by Dia, we believe beauty is about more than just makeup. It&apos;s about
+                  embracing your individuality, enhancing your natural features and feeling
+                  confident in your own skin.
+                </p>
+                <p>
+                  We are a team of highly qualified and talented makeup artists and hairstylists,
+                  bringing over 10 years of industry experience. Our passion lies in creating
+                  beautiful, personalised looks that make every client feel confident, elegant and
+                  their absolute best.
+                </p>
+                <p>
+                  Whether you&apos;re preparing for your wedding day, a special celebration or an
+                  important milestone, we are committed to making your beauty experience enjoyable,
+                  seamless and memorable.
+                </p>
+              </div>
             </div>
+            <BlankImageSlot
+              label="Reserved for Glam by Dia profile photo"
+              className="mx-auto aspect-[4/5] w-full max-w-sm lg:max-w-none"
+            />
           </Reveal>
         </section>
 
         <section className="px-3 pt-14 sm:px-6">
           <div className="mx-auto max-w-5xl">
-            <SectionTitle title="Why Choose Glam by" script="Dia?" />
+            <SectionTitle title="Why Choose" script="Glam by Dia?" />
             <ul className="glass-panel mt-7 grid gap-3 p-5 text-sm text-foreground/80 sm:grid-cols-2 sm:gap-x-8 sm:p-7 sm:text-base">
               {REASONS.map((reason) => (
                 <li key={reason} className="flex items-start gap-2.5">
@@ -171,12 +177,6 @@ export default function About() {
         <CtaBanner>
           We’d love to be part of your day. Share your plans and we’ll help you choose a look.
         </CtaBanner>
-        <div className="flex justify-center px-3 pt-5">
-          <Link to="/book" className="btn-primary">
-            Send a booking enquiry
-            <ArrowRight />
-          </Link>
-        </div>
       </main>
       <Footer />
     </div>

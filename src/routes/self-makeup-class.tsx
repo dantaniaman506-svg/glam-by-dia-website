@@ -37,7 +37,12 @@ export default function SelfMakeupClass() {
         />
         <section className="px-3 pt-2 sm:px-6">
           <div className="mx-auto max-w-5xl">
-            <SectionTitle eyebrow="Your lesson" title="A practical little" script="masterclass" />
+            <SectionTitle
+              eyebrow="Your lesson"
+              title="What to expect in your"
+              script="masterclass"
+              scriptSize="large"
+            />
             <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {lessons.map(([title, description], index) => (
                 <Reveal key={title} delay={index * 55}>

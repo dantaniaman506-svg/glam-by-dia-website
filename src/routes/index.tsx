@@ -1,10 +1,17 @@
-import { Brush, Crown, Scissors, Sparkles } from "lucide-react";
+import { Brush, Crown, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Footer } from "@/components/site/Footer";
 import { GoogleReviewsMarquee } from "@/components/site/GoogleReviewsMarquee";
 import { Header } from "@/components/site/Header";
-import { ArrowRight, CarIcon, HeartIcon, PinIcon, ShieldIcon } from "@/components/site/icons";
+import {
+  ArrowRight,
+  CarIcon,
+  HairDryerIcon,
+  HeartIcon,
+  PinIcon,
+  ShieldIcon,
+} from "@/components/site/icons";
 import { BlankImageSlot } from "@/components/site/BlankImageSlot";
 import { Reveal } from "@/components/site/Reveal";
 import { BRIDAL_BOOKING_SERVICES, SERVICES, SITE } from "@/lib/site";
@@ -168,7 +175,7 @@ function GalleryShowcase() {
 
 function ServicesSection() {
   const services = SERVICES.filter((service) => service.bookingType === "direct");
-  const icons = [Brush, Crown, Sparkles, Scissors];
+  const icons = [Brush, Crown, Sparkles, HairDryerIcon];
 
   return (
     <section className="px-3 pt-14 sm:px-6 sm:pt-20">
