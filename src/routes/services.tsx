@@ -5,8 +5,10 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { PageHero, SectionTitle, CtaBanner } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
+import { ServicePhoto } from "@/components/site/ServicePhoto";
 import { ArrowRight } from "@/components/site/icons";
 import { SERVICES } from "@/lib/site";
+import { SERVICE_PHOTOS_BY_SLUG } from "@/lib/portfolio-images";
 
 const serviceIcons = [Brush, Crown, Sparkles, Scissors, Sparkles, Crown, UsersRound, PackageCheck];
 
@@ -31,9 +33,16 @@ export default function Services() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {directServices.map((service, index) => {
                 const Icon = serviceIcons[index] ?? Sparkles;
+                const photo = SERVICE_PHOTOS_BY_SLUG[service.slug];
                 return (
                   <Reveal key={service.slug} delay={index * 70}>
                     <article className="glass-panel h-full p-5 sm:p-7">
+                      {photo ? (
+                        <ServicePhoto
+                          photo={photo}
+                          className="mb-5 aspect-[1.25] w-full rounded-2xl"
+                        />
+                      ) : null}
                       <div className="flex items-start justify-between gap-4">
                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-primary ring-1 ring-primary/10 shadow-sm">
                           <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} />
@@ -74,9 +83,16 @@ export default function Services() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {enquiryServices.map((service, index) => {
                 const Icon = serviceIcons[index + directServices.length] ?? Sparkles;
+                const photo = SERVICE_PHOTOS_BY_SLUG[service.slug];
                 return (
                   <Reveal key={service.slug} delay={index * 70}>
                     <article className="glass-panel h-full p-5 sm:p-7">
+                      {photo ? (
+                        <ServicePhoto
+                          photo={photo}
+                          className="mb-5 aspect-[1.25] w-full rounded-2xl"
+                        />
+                      ) : null}
                       <div className="flex items-start justify-between gap-4">
                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-primary ring-1 ring-primary/10 shadow-sm">
                           <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} />

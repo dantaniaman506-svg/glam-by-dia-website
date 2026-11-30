@@ -248,7 +248,7 @@ describe("App routing", () => {
     ).toBeInTheDocument();
   });
 
-  it("rotates the hero photos and keeps service-specific photo slots reserved", async () => {
+  it("rotates the hero photos and pairs homepage service cards with their photos", async () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <AppRoutes />
@@ -269,13 +269,16 @@ describe("App routing", () => {
       "src",
       "/images/portfolio/golden-hour-glam.webp",
     );
-    const servicePhotoSlots = screen.getAllByRole("img", { name: /Reserved for .* photo/ });
-    expect(servicePhotoSlots).toHaveLength(4);
-    expect(servicePhotoSlots[0]).toHaveClass("bg-[#e3dfe1]");
-    expect(servicePhotoSlots[0]?.querySelector("img")).toHaveAttribute(
-      "src",
-      "/images/light-grey-image-placeholder.svg",
-    );
+    const servicePhotos = [
+      ["Makeup with hair down", "/images/portfolio/half-up-long-curls.webp"],
+      ["Makeup with hair up", "/images/portfolio/bridal-jeweled-updo.webp"],
+      ["Makeup only", "/images/portfolio/soft-glam-black-blazer.webp"],
+      ["Hairstyle only", "/images/portfolio/classic-low-bun.webp"],
+    ] as const;
+    for (const [service, source] of servicePhotos) {
+      const serviceCard = screen.getByRole("link", { name: `View ${service} service` });
+      expect(serviceCard.querySelector("img")).toHaveAttribute("src", source);
+    }
   });
 
   it("automatically changes the featured hero photo", async () => {
@@ -304,7 +307,7 @@ describe("App routing", () => {
     }
   });
 
-  it("shows all nine client photos on the portfolio page", async () => {
+  it("shows all 28 unique client photos on the portfolio page", async () => {
     render(
       <MemoryRouter initialEntries={["/gallery"]}>
         <AppRoutes />
@@ -314,10 +317,35 @@ describe("App routing", () => {
     const gallery = await screen.findByRole("region", {
       name: "Glam by Dia portfolio gallery",
     });
-    expect(within(gallery).getAllByRole("img")).toHaveLength(9);
-    expect(
-      within(gallery).getByRole("img", { name: /Detailed low bridal bun/ }),
-    ).toHaveAttribute("src", "/images/portfolio/low-bun-detail.webp");
+    const galleryPhotos = within(gallery).getAllByRole("img");
+    expect(galleryPhotos).toHaveLength(28);
+    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(28);
+    expect(within(gallery).getByRole("img", { name: /Bridal portrait holding a bouquet/ })).toHaveAttribute(
+      "src",
+      "/images/portfolio/bride-with-bouquet.webp",
+    );
+  });
+
+  it("uses matching photos on direct and bridal service cards", async () => {
+    render(
+      <MemoryRouter initialEntries={["/services"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    const servicePhotoSources = [
+      ["Makeup & Hair Down", "/images/portfolio/half-up-long-curls.webp"],
+      ["Makeup with Hair Up", "/images/portfolio/bridal-jeweled-updo.webp"],
+      ["Makeup", "/images/portfolio/soft-glam-black-blazer.webp"],
+      ["Hairstyle", "/images/portfolio/classic-low-bun.webp"],
+      ["Bridal Trial", "/images/portfolio/makeup-application.webp"],
+      ["Bridal Makeup and Hair", "/images/portfolio/bride-with-bouquet.webp"],
+    ] as const;
+
+    for (const [title, source] of servicePhotoSources) {
+      const serviceCard = screen.getByRole("heading", { name: title }).closest("article");
+      expect(within(serviceCard!).getByRole("img")).toHaveAttribute("src", source);
+    }
   });
 
   it("shows only supplied Google review excerpts and links every card to Maps", async () => {

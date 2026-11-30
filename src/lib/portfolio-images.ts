@@ -100,7 +100,120 @@ const photos = {
     alt: "Detailed low bridal bun viewed from behind",
     position: "center 36%",
   },
+  makeupArtistWithClient: {
+    src: "/images/portfolio/makeup-artist-with-client.webp",
+    alt: "Beauty artist preparing a client's look during an appointment",
+    position: "center 45%",
+  },
+  makeupApplication: {
+    src: "/images/portfolio/makeup-application.webp",
+    alt: "Makeup artist applying makeup during a client session",
+    position: "center 34%",
+  },
+  longWavePortrait: {
+    src: "/images/portfolio/long-wave-portrait.webp",
+    alt: "Long dark waves and soft makeup in a side portrait",
+    position: "center 32%",
+  },
+  floralPinnedHair: {
+    src: "/images/portfolio/floral-pinned-hair.webp",
+    alt: "Long dark hair with floral details, viewed from behind",
+    position: "center 32%",
+  },
+  blondeUpdoDetail: {
+    src: "/images/portfolio/blonde-updo-detail.webp",
+    alt: "Blonde hair styled into a polished updo",
+    position: "center 40%",
+  },
+  bridalJeweledUpdo: {
+    src: "/images/portfolio/bridal-jeweled-updo.webp",
+    alt: "Bridal updo finished with a jeweled hair accessory",
+    position: "center 36%",
+  },
+  creativeFloralMakeup: {
+    src: "/images/portfolio/creative-floral-makeup.webp",
+    alt: "Creative makeup with purple floral detail",
+    position: "center 30%",
+  },
+  outdoorLowBun: {
+    src: "/images/portfolio/outdoor-low-bun.webp",
+    alt: "Low bun hairstyle viewed from behind outdoors",
+    position: "center 35%",
+  },
+  classicLowBun: {
+    src: "/images/portfolio/classic-low-bun.webp",
+    alt: "Classic low bun hairstyle viewed from behind",
+    position: "center 38%",
+  },
+  halfUpLongCurls: {
+    src: "/images/portfolio/half-up-long-curls.webp",
+    alt: "Long curls styled half-up, shown from behind",
+    position: "center 42%",
+  },
+  pinnedUpdoDetail: {
+    src: "/images/portfolio/pinned-updo-detail.webp",
+    alt: "Pinned updo with loose curls, viewed from behind",
+    position: "center 36%",
+  },
+  softBunBackView: {
+    src: "/images/portfolio/soft-bun-back-view.webp",
+    alt: "Soft updo with curled ends, viewed from behind",
+    position: "center 35%",
+  },
+  longWavesBackView: {
+    src: "/images/portfolio/long-waves-back-view.webp",
+    alt: "Long, loose waves styled from the back",
+    position: "center 42%",
+  },
+  flowerDetailLongHair: {
+    src: "/images/portfolio/flower-detail-long-hair.webp",
+    alt: "Long dark hair styled with decorative flowers",
+    position: "center 38%",
+  },
+  studioSoftGlam: {
+    src: "/images/portfolio/studio-soft-glam.webp",
+    alt: "Soft-glam makeup portrait in a studio",
+    position: "center 30%",
+  },
+  purpleBridalLook: {
+    src: "/images/portfolio/purple-bridal-look.webp",
+    alt: "Traditional bridal makeup and outfit in mauve tones",
+    position: "center 35%",
+  },
+  braidedHalfUp: {
+    src: "/images/portfolio/braided-half-up.webp",
+    alt: "Half-up hairstyle with a braid, viewed from behind",
+    position: "center 40%",
+  },
+  brideWithBouquet: {
+    src: "/images/portfolio/bride-with-bouquet.webp",
+    alt: "Bridal portrait holding a bouquet in a lace dress",
+    position: "center 25%",
+  },
+  softGlamBlackBlazer: {
+    src: "/images/portfolio/soft-glam-black-blazer.webp",
+    alt: "Soft-glam makeup portrait with long waves",
+    position: "center 30%",
+  },
 } satisfies Record<string, PortfolioPhoto>;
+
+export const SERVICE_PHOTOS = {
+  hairDown: photos.halfUpLongCurls,
+  hairUp: photos.bridalJeweledUpdo,
+  makeupOnly: photos.softGlamBlackBlazer,
+  hairstyleOnly: photos.classicLowBun,
+  bridalTrial: photos.makeupApplication,
+  bridalMakeupHair: photos.brideWithBouquet,
+} as const;
+
+export const SERVICE_PHOTOS_BY_SLUG: Partial<Record<string, PortfolioPhoto>> = {
+  "hair-down": SERVICE_PHOTOS.hairDown,
+  "hair-up": SERVICE_PHOTOS.hairUp,
+  "makeup-only": SERVICE_PHOTOS.makeupOnly,
+  "hairstyle-only": SERVICE_PHOTOS.hairstyleOnly,
+  "bridal-trial": SERVICE_PHOTOS.bridalTrial,
+  "bridal-makeup-hair": SERVICE_PHOTOS.bridalMakeupHair,
+};
 
 export const PORTFOLIO_PHOTOS = {
   hero: [photos.curlGlam, photos.goldenHourGlam],
@@ -119,6 +232,25 @@ export const PORTFOLIO_PHOTOS = {
     photos.windowLight,
   ],
   gallery: [
+    photos.brideWithBouquet,
+    photos.purpleBridalLook,
+    photos.softGlamBlackBlazer,
+    photos.longWavePortrait,
+    photos.bridalJeweledUpdo,
+    photos.halfUpLongCurls,
+    photos.makeupApplication,
+    photos.outdoorLowBun,
+    photos.classicLowBun,
+    photos.pinnedUpdoDetail,
+    photos.softBunBackView,
+    photos.floralPinnedHair,
+    photos.creativeFloralMakeup,
+    photos.flowerDetailLongHair,
+    photos.blondeUpdoDetail,
+    photos.longWavesBackView,
+    photos.braidedHalfUp,
+    photos.makeupArtistWithClient,
+    photos.studioSoftGlam,
     photos.curlGlam,
     photos.longWavesProfile,
     photos.eveningGlam,

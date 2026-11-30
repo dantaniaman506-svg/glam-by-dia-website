@@ -6,6 +6,8 @@ import { GoogleReviewsMarquee } from "@/components/site/GoogleReviewsMarquee";
 import { HeroPhotoCarousel } from "@/components/site/HeroPhotoCarousel";
 import { Header } from "@/components/site/Header";
 import { PortfolioPhotoGrid } from "@/components/site/PortfolioPhotoGrid";
+import { ServicePhoto } from "@/components/site/ServicePhoto";
+import { BlankImageSlot } from "@/components/site/BlankImageSlot";
 import {
   ArrowRight,
   CarIcon,
@@ -14,16 +16,31 @@ import {
   PinIcon,
   ShieldIcon,
 } from "@/components/site/icons";
-import { BlankImageSlot } from "@/components/site/BlankImageSlot";
 import { Reveal } from "@/components/site/Reveal";
 import { BRIDAL_BOOKING_SERVICES, SERVICES, SITE } from "@/lib/site";
-import { PORTFOLIO_PHOTOS } from "@/lib/portfolio-images";
+import { PORTFOLIO_PHOTOS, SERVICE_PHOTOS } from "@/lib/portfolio-images";
 
 const QUICK_SERVICES = [
-  { title: "Makeup with hair down", service: BRIDAL_BOOKING_SERVICES.hairDown },
-  { title: "Makeup with hair up", service: BRIDAL_BOOKING_SERVICES.hairUp },
-  { title: "Makeup only", service: BRIDAL_BOOKING_SERVICES.makeupOnly },
-  { title: "Hairstyle only", service: BRIDAL_BOOKING_SERVICES.hairstyleOnly },
+  {
+    title: "Makeup with hair down",
+    service: BRIDAL_BOOKING_SERVICES.hairDown,
+    photo: SERVICE_PHOTOS.hairDown,
+  },
+  {
+    title: "Makeup with hair up",
+    service: BRIDAL_BOOKING_SERVICES.hairUp,
+    photo: SERVICE_PHOTOS.hairUp,
+  },
+  {
+    title: "Makeup only",
+    service: BRIDAL_BOOKING_SERVICES.makeupOnly,
+    photo: SERVICE_PHOTOS.makeupOnly,
+  },
+  {
+    title: "Hairstyle only",
+    service: BRIDAL_BOOKING_SERVICES.hairstyleOnly,
+    photo: SERVICE_PHOTOS.hairstyleOnly,
+  },
   { title: "Bridal Makeup & Hair", service: BRIDAL_BOOKING_SERVICES.bridalMakeupHair },
   { title: "Bridal Trial", service: BRIDAL_BOOKING_SERVICES.bridalTrial },
   { title: "Groom’s Touch Up", service: BRIDAL_BOOKING_SERVICES.groomTouchUp },
@@ -70,18 +87,26 @@ function QuickServiceStrip() {
       <div className="mx-auto max-w-5xl">
         <p className="eyebrow mb-3 text-center">Bridal &amp; Occasion Services</p>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-3">
-          {QUICK_SERVICES.slice(0, 4).map(({ title, service }) => (
+          {QUICK_SERVICES.slice(0, 4).map(({ title, service, photo }) => (
             <Link
               key={title}
               to={`/book?service=${encodeURIComponent(service)}`}
               aria-label={`View ${title} service`}
               className="group overflow-hidden rounded-[1.8rem] border border-white/80 bg-white/75 text-center shadow-[0_16px_38px_-25px_rgba(120,58,82,0.45)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_42px_-24px_rgba(120,58,82,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
-              <BlankImageSlot
-                label={`Reserved for ${title} photo`}
-                tone="lightGrey"
-                className="aspect-[1.55] w-full rounded-none border-0"
-              />
+              {photo ? (
+                <ServicePhoto
+                  photo={photo}
+                  decorative
+                  className="block aspect-[1.55] w-full rounded-none"
+                />
+              ) : (
+                <BlankImageSlot
+                  label={`Reserved for ${title} photo`}
+                  tone="lightGrey"
+                  className="aspect-[1.55] w-full rounded-none border-0"
+                />
+              )}
               <span className="flex min-h-[3.5rem] items-center justify-center gap-1.5 px-2 py-2 lg:min-h-[4.25rem] lg:gap-2 lg:px-2 lg:py-3">
                 <span className="text-[0.8rem] font-medium leading-snug text-foreground/90 lg:text-[0.8rem]">
                   {title}

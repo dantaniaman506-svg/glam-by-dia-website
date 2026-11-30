@@ -41,7 +41,6 @@ export default function Gallery() {
             label="Glam by Dia portfolio gallery"
             className="mx-auto mt-6 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4"
             photoClassName="aspect-[4/5] rounded-2xl shadow-[0_16px_38px_-27px_rgba(120,58,82,0.48)]"
-            loading="eager"
           />
         </section>
       </main>
