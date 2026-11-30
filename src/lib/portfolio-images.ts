@@ -195,6 +195,36 @@ const photos = {
     alt: "Soft-glam makeup portrait with long waves",
     position: "center 30%",
   },
+  heroStraightHairSoftGlam: {
+    src: "/images/portfolio/hero-straight-hair-soft-glam.webp",
+    alt: "Soft-glam portrait with long, straight brown hair",
+    position: "center 28%",
+  },
+  blondeBobGlam: {
+    src: "/images/portfolio/blonde-bob-glam.webp",
+    alt: "Soft makeup portrait with a blonde bob",
+    position: "center 34%",
+  },
+  smilingLongWaveGlam: {
+    src: "/images/portfolio/smiling-long-wave-glam.webp",
+    alt: "Smiling makeup portrait with long dark waves and statement earrings",
+    position: "center 30%",
+  },
+  longBlondeWaveGlam: {
+    src: "/images/portfolio/long-blonde-wave-glam.webp",
+    alt: "Soft-glam portrait with long blonde waves",
+    position: "center 32%",
+  },
+  longCurledPonytail: {
+    src: "/images/portfolio/long-curled-ponytail.webp",
+    alt: "Long ponytail styled in loose curls, viewed from behind",
+    position: "center 42%",
+  },
+  jeweledBridalHalfUp: {
+    src: "/images/portfolio/jeweled-bridal-half-up.webp",
+    alt: "Bridal half-up hairstyle with jeweled hair ornaments",
+    position: "center 38%",
+  },
 } satisfies Record<string, PortfolioPhoto>;
 
 export const SERVICE_PHOTOS = {
@@ -216,7 +246,7 @@ export const SERVICE_PHOTOS_BY_SLUG: Partial<Record<string, PortfolioPhoto>> = {
 };
 
 export const PORTFOLIO_PHOTOS = {
-  hero: [photos.curlGlam, photos.goldenHourGlam],
+  hero: [photos.smilingLongWaveGlam, photos.heroStraightHairSoftGlam],
   homeGallery: [
     photos.softGlamMature,
     photos.softGlamSmile,
@@ -232,6 +262,12 @@ export const PORTFOLIO_PHOTOS = {
     photos.windowLight,
   ],
   gallery: [
+    photos.smilingLongWaveGlam,
+    photos.heroStraightHairSoftGlam,
+    photos.blondeBobGlam,
+    photos.longBlondeWaveGlam,
+    photos.longCurledPonytail,
+    photos.jeweledBridalHalfUp,
     photos.brideWithBouquet,
     photos.purpleBridalLook,
     photos.softGlamBlackBlazer,

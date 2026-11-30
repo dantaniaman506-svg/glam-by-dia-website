@@ -59,7 +59,7 @@ function Hero() {
     <section className="px-4 pb-6 pt-5 text-center sm:px-6 sm:pb-10 sm:pt-8">
       <HeroPhotoCarousel
         photos={PORTFOLIO_PHOTOS.hero}
-        className="mx-auto aspect-[0.94] w-full max-w-[34rem] md:aspect-[2/1] md:max-w-5xl"
+        className="mx-auto aspect-[4/5] w-full max-w-[34rem]"
       />
       <div className="mx-auto mt-8 max-w-4xl">
         <p className="eyebrow">Melbourne bridal and special occasion beauty</p>

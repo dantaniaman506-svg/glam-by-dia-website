@@ -21,6 +21,12 @@ The client has supplied an approved general portfolio batch and a second batch o
 
 **How to apply:** keep each supplied photo in its matching service area, continue using the photos in general portfolio areas, and do not infer that a client portrait is the About profile image.
 
+When new photo batches arrive, compare them with the current hero choices. Feature only the strongest one or two portraits in the rotating homepage hero, and keep less homepage-suitable images in the full gallery. Preserve the pink theme and rounded image style; make only modest visual refinements, and use responsive crops that keep faces and hairstyles clear.
+
+**Why:** the user asked for the best supplied portraits in the hero, weaker or less-fitting images in the gallery, and complete-looking photos across devices without a broad redesign.
+
+**How to apply:** curate the homepage instead of placing every upload there; add all approved photos to the gallery, set per-image positions for responsive crops, and retain the existing palette and card style.
+
 Use a flat #fcdee3 site background with no floral or watercolor decoration, while keeping the existing pink colors for text, buttons and other controls.
 
 **Why:** the client explicitly rejected the leaf and flower background artwork and requested a single background color.

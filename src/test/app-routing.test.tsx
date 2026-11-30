@@ -260,14 +260,14 @@ describe("App routing", () => {
     });
     expect(within(hero).getByRole("img")).toHaveAttribute(
       "src",
-      "/images/portfolio/curl-glam-portrait.webp",
+      "/images/portfolio/smiling-long-wave-glam.webp",
     );
     const controls = within(hero).getAllByRole("button", { name: /Show hero photo/ });
     expect(controls).toHaveLength(2);
     fireEvent.click(controls[1]!);
     expect(within(hero).getByRole("img")).toHaveAttribute(
       "src",
-      "/images/portfolio/golden-hour-glam.webp",
+      "/images/portfolio/hero-straight-hair-soft-glam.webp",
     );
     const servicePhotos = [
       ["Makeup with hair down", "/images/portfolio/half-up-long-curls.webp"],
@@ -293,13 +293,13 @@ describe("App routing", () => {
 
       const hero = screen.getByRole("region", { name: "Featured Glam by Dia client photos" });
       expect(within(hero).getByRole("img").getAttribute("src")).toBe(
-        "/images/portfolio/curl-glam-portrait.webp",
+        "/images/portfolio/smiling-long-wave-glam.webp",
       );
       act(() => {
         vi.advanceTimersByTime(5600);
       });
       expect(within(hero).getByRole("img").getAttribute("src")).toBe(
-        "/images/portfolio/golden-hour-glam.webp",
+        "/images/portfolio/hero-straight-hair-soft-glam.webp",
       );
     } finally {
       vi.useRealTimers();
@@ -307,7 +307,7 @@ describe("App routing", () => {
     }
   });
 
-  it("shows all 28 unique client photos on the portfolio page", async () => {
+  it("shows all 34 unique client photos on the portfolio page", async () => {
     render(
       <MemoryRouter initialEntries={["/gallery"]}>
         <AppRoutes />
@@ -318,8 +318,19 @@ describe("App routing", () => {
       name: "Glam by Dia portfolio gallery",
     });
     const galleryPhotos = within(gallery).getAllByRole("img");
-    expect(galleryPhotos).toHaveLength(28);
-    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(28);
+    expect(galleryPhotos).toHaveLength(34);
+    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(34);
+    const newestPhotoSources = [
+      "/images/portfolio/smiling-long-wave-glam.webp",
+      "/images/portfolio/hero-straight-hair-soft-glam.webp",
+      "/images/portfolio/blonde-bob-glam.webp",
+      "/images/portfolio/long-blonde-wave-glam.webp",
+      "/images/portfolio/long-curled-ponytail.webp",
+      "/images/portfolio/jeweled-bridal-half-up.webp",
+    ];
+    for (const source of newestPhotoSources) {
+      expect(galleryPhotos.some((photo) => photo.getAttribute("src") === source)).toBe(true);
+    }
     expect(within(gallery).getByRole("img", { name: /Bridal portrait holding a bouquet/ })).toHaveAttribute(
       "src",
       "/images/portfolio/bride-with-bouquet.webp",
