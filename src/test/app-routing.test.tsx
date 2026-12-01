@@ -82,6 +82,10 @@ describe("App routing", () => {
     });
     const iconBadge = serviceHeading.closest("article")?.querySelector("span.rounded-full");
     expect(iconBadge).toHaveClass("bg-secondary", "text-primary");
+    const hairstyleHeading = screen.getByRole("heading", { name: "Hairstyle" });
+    expect(
+      hairstyleHeading.closest("article")?.querySelector('svg[data-icon="hair-dryer"]'),
+    ).toBeInTheDocument();
   });
 
   it("keeps the temporarily disabled gift card page unavailable", async () => {
@@ -218,13 +222,10 @@ describe("App routing", () => {
       ),
     ).toBeInTheDocument();
     const profilePhoto = screen.getByRole("img", {
-      name: "Reserved for Glam by Dia profile photo",
+      name: "Diya, founder of Glam by Dia",
     });
-    expect(profilePhoto).toHaveClass("bg-white");
-    expect(profilePhoto.querySelector("img")).toHaveAttribute(
-      "src",
-      "/images/white-image-placeholder.svg",
-    );
+    expect(profilePhoto).toHaveAttribute("src", "/images/diya-founder.webp");
+    expect(profilePhoto.parentElement).toHaveClass("aspect-[4/5]", "rounded-2xl");
     expect(screen.getAllByRole("link", { name: "Book Your Appointment" })).toHaveLength(2);
     expect(screen.queryByRole("link", { name: "Send a booking enquiry" })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Why Choose Glam by Dia?" })).toBeInTheDocument();
@@ -361,7 +362,7 @@ describe("App routing", () => {
     }
   });
 
-  it("shows all 39 unique client photos on the portfolio page", async () => {
+  it("shows all 40 unique client photos on the portfolio page", async () => {
     render(
       <MemoryRouter initialEntries={["/gallery"]}>
         <AppRoutes />
@@ -372,9 +373,10 @@ describe("App routing", () => {
       name: "Glam by Dia portfolio gallery",
     });
     const galleryPhotos = within(gallery).getAllByRole("img");
-    expect(galleryPhotos).toHaveLength(39);
-    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(39);
+    expect(galleryPhotos).toHaveLength(40);
+    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(40);
     const newestPhotoSources = [
+      "/images/portfolio/bridal-trial-soft-glam.webp",
       "/images/portfolio/artist-consultation.webp",
       "/images/portfolio/artist-applying-makeup.webp",
       "/images/portfolio/makeup-hair-up-bridal-portrait.webp",
@@ -408,7 +410,7 @@ describe("App routing", () => {
       ["Makeup with Hair Up", "/images/portfolio/makeup-hair-up-bridal-portrait.webp"],
       ["Makeup", "/images/portfolio/makeup-only-soft-glam.webp"],
       ["Hairstyle", "/images/portfolio/long-waves-back-view.webp"],
-      ["Bridal Trial", "/images/portfolio/makeup-application.webp"],
+      ["Bridal Trial", "/images/portfolio/bridal-trial-soft-glam.webp"],
       ["Bridal Makeup and Hair", "/images/portfolio/bride-with-bouquet.webp"],
     ] as const;
 
@@ -417,6 +419,9 @@ describe("App routing", () => {
       const photo = within(serviceCard!).getByRole("img");
       expect(photo).toHaveAttribute("src", source);
       expect(photo).toHaveClass("aspect-[1.25]", "object-cover");
+      if (title === "Bridal Makeup and Hair") {
+        expect(photo).toHaveStyle({ objectPosition: "center 45%" });
+      }
     }
   });
 

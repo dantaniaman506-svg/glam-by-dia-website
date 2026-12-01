@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { BlankImageSlot } from "@/components/site/BlankImageSlot";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { PageHero, SectionTitle, CtaBanner } from "@/components/site/PageHero";
@@ -115,10 +114,15 @@ export default function About() {
                 </p>
               </div>
             </div>
-            <BlankImageSlot
-              label="Reserved for Glam by Dia profile photo"
-              className="mx-auto aspect-[4/5] w-full max-w-sm lg:max-w-none"
-            />
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border border-primary/15 bg-white lg:max-w-none">
+              <img
+                src="/images/diya-founder.webp"
+                alt="Diya, founder of Glam by Dia"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
           </Reveal>
         </section>
 

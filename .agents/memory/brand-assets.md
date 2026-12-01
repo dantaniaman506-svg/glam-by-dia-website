@@ -15,11 +15,11 @@ Do not display AI-generated or stock imagery as Glam by Dia portfolio work. Use 
 
 **How to apply:** keep hero, gallery, and social-feed image spaces available for later approved assets; do not add generated or unrelated third-party images, or remove the surrounding page context. Use pink icon strokes and pale-pink circular backgrounds for service badges, while keeping the photo placeholders white or light grey as requested.
 
-The client has supplied an approved general portfolio batch and a second batch of service photos. Use the current service images only for Makeup & Hair Down, Makeup with Hair Up, Makeup, Hairstyle, Bridal Trial, and Bridal Makeup and Hair. The client expects to send a few more images, so leave any unmatched service areas alone until those arrive. Keep the About profile-photo slot blank until the client supplies that specific portrait. When using phone screenshots as photo sources, crop away the phone UI and retain only the photo.
+The client has supplied an approved general portfolio batch and service photos. The founder portrait is now assigned to the About profile slot, and Bridal Trial has its own photo rather than reusing an image from the homepage. When using phone screenshots as photo sources, crop away the phone UI and retain only the photo.
 
-**Why:** the user is sending approved images in batches; the first batch was general portfolio photography, the second includes service-specific examples, and some images are still forthcoming.
+**Why:** the user supplied a specific portrait for About and a separate image for Bridal Trial, and wants those placements kept distinct.
 
-**How to apply:** keep each supplied photo in its matching service area, continue using the photos in general portfolio areas, and do not infer that a client portrait is the About profile image.
+**How to apply:** use the founder photo only for the About profile slot and the dedicated portrait on Bridal Trial; keep approved client work in the gallery and do not reuse the homepage salon photo on Bridal Trial.
 
 When new photo batches arrive, compare them with the current hero choices. Feature only the strongest portraits in the rotating homepage hero, and keep less homepage-suitable images in the full gallery. Preserve the pink theme and rounded image style; make only modest visual refinements, and use responsive crops that keep faces and hairstyles clear.
 
@@ -56,6 +56,12 @@ The user supplied a bridal portrait specifically for Makeup with Hair Up. Keep t
 **Why:** the user circled that exact service card and supplied this matching bridal photo.
 
 **How to apply:** use the portrait on the homepage and matching service card, retain the earlier photo in the gallery, and preserve the established 1.55:1 and 1.25:1 frames.
+
+For the Services page, use a hair-dryer icon for Hairstyle and crop the Bridal Makeup and Hair photo lower so more of the bride is visible with less wall above.
+
+**Why:** the user specifically requested a hair dryer instead of scissors and asked to show more of the bride's overall look.
+
+**How to apply:** keep the existing service image ratio; change only the Hairstyle icon and the Bridal Makeup and Hair image position.
 
 Use a flat #fcdee3 site background with no floral or watercolor decoration, while keeping the existing pink colors for text, buttons and other controls.
 

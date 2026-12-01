@@ -1,4 +1,4 @@
-import { Brush, Crown, PackageCheck, Scissors, Sparkles, UsersRound } from "lucide-react";
+import { Brush, Crown, PackageCheck, Sparkles, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Footer } from "@/components/site/Footer";
@@ -6,11 +6,20 @@ import { Header } from "@/components/site/Header";
 import { PageHero, SectionTitle, CtaBanner } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { ServicePhoto } from "@/components/site/ServicePhoto";
-import { ArrowRight } from "@/components/site/icons";
+import { ArrowRight, HairDryerIcon } from "@/components/site/icons";
 import { SERVICES } from "@/lib/site";
 import { SERVICE_PHOTOS_BY_SLUG } from "@/lib/portfolio-images";
 
-const serviceIcons = [Brush, Crown, Sparkles, Scissors, Sparkles, Crown, UsersRound, PackageCheck];
+const serviceIcons = [
+  Brush,
+  Crown,
+  Sparkles,
+  HairDryerIcon,
+  Sparkles,
+  Crown,
+  UsersRound,
+  PackageCheck,
+];
 
 export default function Services() {
   const directServices = SERVICES.filter((service) => service.bookingType === "direct");

@@ -135,6 +135,11 @@ const photos = {
     alt: "Bridal makeup with softly pinned hair and a lace gown",
     position: "center 24%",
   },
+  bridalTrialSoftGlam: {
+    src: "/images/portfolio/bridal-trial-soft-glam.webp",
+    alt: "Soft-glam makeup with long waves for a bridal trial",
+    position: "center 30%",
+  },
   creativeFloralMakeup: {
     src: "/images/portfolio/creative-floral-makeup.webp",
     alt: "Creative makeup with purple floral detail",
@@ -257,8 +262,8 @@ export const SERVICE_PHOTOS = {
   hairUp: photos.makeupHairUpBridalPortrait,
   makeupOnly: photos.makeupOnlySoftGlam,
   hairstyleOnly: { ...photos.longWavesBackView, position: "center 34%" },
-  bridalTrial: photos.makeupApplication,
-  bridalMakeupHair: photos.brideWithBouquet,
+  bridalTrial: photos.bridalTrialSoftGlam,
+  bridalMakeupHair: { ...photos.brideWithBouquet, position: "center 45%" },
 } as const;
 
 export const SERVICE_PHOTOS_BY_SLUG: Partial<Record<string, PortfolioPhoto>> = {
@@ -291,6 +296,7 @@ export const PORTFOLIO_PHOTOS = {
     photos.purpleBridalLook,
   ],
   gallery: [
+    photos.bridalTrialSoftGlam,
     photos.artistConsultation,
     photos.artistApplyingMakeup,
     photos.makeupHairUpBridalPortrait,
