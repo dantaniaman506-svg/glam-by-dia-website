@@ -88,7 +88,7 @@ export default function About() {
 
         <section className="px-4 sm:px-6">
           <Reveal className="glass-panel mx-auto grid max-w-5xl gap-7 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(15rem,0.8fr)] lg:items-center">
-            <div>
+            <div className="order-2 lg:order-1">
               <p className="eyebrow">About Us</p>
               <h2 className="heading-display mt-2 text-2xl sm:text-3xl">Welcome to Glam by Dia!</h2>
               <div className="mt-5 space-y-4 text-sm leading-relaxed text-foreground/80 sm:text-base">
@@ -114,7 +114,7 @@ export default function About() {
                 </p>
               </div>
             </div>
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border border-primary/15 bg-white lg:max-w-none">
+            <div className="relative order-1 mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border border-primary/15 bg-white lg:order-2 lg:max-w-none">
               <img
                 src="/images/diya-founder.webp"
                 alt="Diya, founder of Glam by Dia"

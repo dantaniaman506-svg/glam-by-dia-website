@@ -225,7 +225,15 @@ describe("App routing", () => {
       name: "Diya, founder of Glam by Dia",
     });
     expect(profilePhoto).toHaveAttribute("src", "/images/diya-founder.webp");
-    expect(profilePhoto.parentElement).toHaveClass("aspect-[4/5]", "rounded-2xl");
+    expect(profilePhoto.parentElement).toHaveClass(
+      "order-1",
+      "lg:order-2",
+      "aspect-[4/5]",
+      "rounded-2xl",
+    );
+    expect(
+      screen.getByRole("heading", { name: "Welcome to Glam by Dia!" }).parentElement,
+    ).toHaveClass("order-2", "lg:order-1");
     expect(screen.getAllByRole("link", { name: "Book Your Appointment" })).toHaveLength(2);
     expect(screen.queryByRole("link", { name: "Send a booking enquiry" })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Why Choose Glam by Dia?" })).toBeInTheDocument();

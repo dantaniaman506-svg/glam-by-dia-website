@@ -17,9 +17,9 @@ Do not display AI-generated or stock imagery as Glam by Dia portfolio work. Use 
 
 The client has supplied an approved general portfolio batch and service photos. The founder portrait is now assigned to the About profile slot, and Bridal Trial has its own photo rather than reusing an image from the homepage. When using phone screenshots as photo sources, crop away the phone UI and retain only the photo.
 
-**Why:** the user supplied a specific portrait for About and a separate image for Bridal Trial, and wants those placements kept distinct.
+**Why:** the user supplied a specific portrait for About, asked for it above the About copy on mobile, and chose a separate image for Bridal Trial.
 
-**How to apply:** use the founder photo only for the About profile slot and the dedicated portrait on Bridal Trial; keep approved client work in the gallery and do not reuse the homepage salon photo on Bridal Trial.
+**How to apply:** show the founder photo first on mobile and on the right of the About copy on desktop; use the dedicated portrait on Bridal Trial and do not reuse the homepage salon photo there.
 
 When new photo batches arrive, compare them with the current hero choices. Feature only the strongest portraits in the rotating homepage hero, and keep less homepage-suitable images in the full gallery. Preserve the pink theme and rounded image style; make only modest visual refinements, and use responsive crops that keep faces and hairstyles clear.
 
