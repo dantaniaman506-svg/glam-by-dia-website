@@ -150,6 +150,11 @@ const photos = {
     alt: "Long curls styled half-up, shown from behind",
     position: "center 42%",
   },
+  makeupHairDownSoftGlam: {
+    src: "/images/portfolio/makeup-hair-down-soft-glam.webp",
+    alt: "Soft-glam makeup with long, loose dark curls",
+    position: "center 25%",
+  },
   pinnedUpdoDetail: {
     src: "/images/portfolio/pinned-updo-detail.webp",
     alt: "Pinned updo with loose curls, viewed from behind",
@@ -233,7 +238,7 @@ const photos = {
 } satisfies Record<string, PortfolioPhoto>;
 
 export const SERVICE_PHOTOS = {
-  hairDown: photos.halfUpLongCurls,
+  hairDown: photos.makeupHairDownSoftGlam,
   hairUp: photos.bridalJeweledUpdo,
   makeupOnly: photos.makeupOnlySoftGlam,
   hairstyleOnly: photos.longWavesBackView,
@@ -270,6 +275,7 @@ export const PORTFOLIO_PHOTOS = {
     photos.purpleBridalLook,
   ],
   gallery: [
+    photos.makeupHairDownSoftGlam,
     photos.makeupOnlySoftGlam,
     photos.smilingLongWaveGlam,
     photos.heroStraightHairSoftGlam,

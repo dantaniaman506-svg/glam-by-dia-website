@@ -98,13 +98,13 @@ function QuickServiceStrip() {
                 <ServicePhoto
                   photo={photo}
                   decorative
-                  className="rounded-none"
+                  className="block aspect-[1.55] w-full rounded-none"
                 />
               ) : (
                 <BlankImageSlot
                   label={`Reserved for ${title} photo`}
                   tone="lightGrey"
-                  className="aspect-[0.67] w-full rounded-none border-0"
+                  className="aspect-[1.55] w-full rounded-none border-0"
                 />
               )}
               <span className="flex min-h-[3.5rem] items-center justify-center gap-1.5 px-2 py-2 lg:min-h-[4.25rem] lg:gap-2 lg:px-2 lg:py-3">

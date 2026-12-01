@@ -277,14 +277,16 @@ describe("App routing", () => {
       "/images/portfolio/curl-glam-portrait.webp",
     );
     const servicePhotos = [
-      ["Makeup with hair down", "/images/portfolio/half-up-long-curls.webp"],
+      ["Makeup with hair down", "/images/portfolio/makeup-hair-down-soft-glam.webp"],
       ["Makeup with hair up", "/images/portfolio/bridal-jeweled-updo.webp"],
       ["Makeup only", "/images/portfolio/makeup-only-soft-glam.webp"],
       ["Hairstyle only", "/images/portfolio/long-waves-back-view.webp"],
     ] as const;
     for (const [service, source] of servicePhotos) {
       const serviceCard = screen.getByRole("link", { name: `View ${service} service` });
-      expect(serviceCard.querySelector("img")).toHaveAttribute("src", source);
+      const photo = serviceCard.querySelector("img");
+      expect(photo).toHaveAttribute("src", source);
+      expect(photo).toHaveClass("aspect-[1.55]", "object-cover");
     }
   });
 
@@ -320,7 +322,7 @@ describe("App routing", () => {
     }
   });
 
-  it("shows all 35 unique client photos on the portfolio page", async () => {
+  it("shows all 36 unique client photos on the portfolio page", async () => {
     render(
       <MemoryRouter initialEntries={["/gallery"]}>
         <AppRoutes />
@@ -331,9 +333,10 @@ describe("App routing", () => {
       name: "Glam by Dia portfolio gallery",
     });
     const galleryPhotos = within(gallery).getAllByRole("img");
-    expect(galleryPhotos).toHaveLength(35);
-    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(35);
+    expect(galleryPhotos).toHaveLength(36);
+    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(36);
     const newestPhotoSources = [
+      "/images/portfolio/makeup-hair-down-soft-glam.webp",
       "/images/portfolio/makeup-only-soft-glam.webp",
       "/images/portfolio/smiling-long-wave-glam.webp",
       "/images/portfolio/hero-straight-hair-soft-glam.webp",
@@ -359,7 +362,7 @@ describe("App routing", () => {
     );
 
     const servicePhotoSources = [
-      ["Makeup & Hair Down", "/images/portfolio/half-up-long-curls.webp"],
+      ["Makeup & Hair Down", "/images/portfolio/makeup-hair-down-soft-glam.webp"],
       ["Makeup with Hair Up", "/images/portfolio/bridal-jeweled-updo.webp"],
       ["Makeup", "/images/portfolio/makeup-only-soft-glam.webp"],
       ["Hairstyle", "/images/portfolio/long-waves-back-view.webp"],
@@ -371,7 +374,7 @@ describe("App routing", () => {
       const serviceCard = screen.getByRole("heading", { name: title }).closest("article");
       const photo = within(serviceCard!).getByRole("img");
       expect(photo).toHaveAttribute("src", source);
-      expect(photo).toHaveClass("h-auto", "object-contain");
+      expect(photo).toHaveClass("aspect-[1.25]", "object-cover");
     }
   });
 

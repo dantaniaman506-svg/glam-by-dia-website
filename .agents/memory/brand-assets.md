@@ -33,17 +33,23 @@ The current homepage hero should automatically rotate through the three portrait
 
 **How to apply:** maintain those three hero slides and nine unique preview sources; do not replace the quick-service photos on assumption.
 
-The user supplied a dedicated half-up waves photo for the Hairstyle service. Show service photos at their natural proportions so the hairstyle is not cropped in homepage or service cards.
+The user supplied a dedicated half-up waves photo for the Hairstyle service. Keep existing image-card and placeholder ratios unchanged, and crop within those frames to keep the face or hairstyle well aligned.
 
-**Why:** the user pointed out that the previous Hairstyle card cut off the full style and supplied the correct replacement.
+**Why:** the user wants the hairstyle visible while explicitly keeping the website's existing placeholder sizes.
 
-**How to apply:** use the supplied long half-up waves photo for Hairstyle and avoid fixed landscape crops on service photos.
+**How to apply:** use the supplied long half-up waves photo for Hairstyle; keep homepage quick-service frames at 1.55:1 and service-page frames at 1.25:1, tuning each photo's position instead of changing the frame.
 
-The user supplied a separate soft-glam portrait for Makeup only. Use it on the homepage and matching service card, preserving the full portrait.
+The user supplied a separate soft-glam portrait for Makeup only. Use it on the homepage and matching service card, keeping the existing frame ratio and positioning the crop carefully.
 
 **Why:** the user explicitly selected this portrait for the Makeup card.
 
-**How to apply:** keep it assigned to Makeup only in both service placements, display at natural proportions, and retain earlier photos in the full gallery.
+**How to apply:** keep it assigned to Makeup only in both service placements, preserve the original card sizes, and retain earlier photos in the full gallery.
+
+The user supplied a front-facing soft-glam portrait for Makeup & Hair Down. Keep the original image-frame sizes and crop toward the face and curls across devices.
+
+**Why:** the user wants this exact image assigned to Hair Down, while explicitly rejecting larger image ratios.
+
+**How to apply:** use the new portrait on the homepage and service page, and tune its focal position within the existing placeholder ratios.
 
 Use a flat #fcdee3 site background with no floral or watercolor decoration, while keeping the existing pink colors for text, buttons and other controls.
 
