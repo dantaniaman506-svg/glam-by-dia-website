@@ -27,17 +27,17 @@ When new photo batches arrive, compare them with the current hero choices. Featu
 
 **How to apply:** curate the homepage instead of placing every upload there; add all approved photos to the gallery, set per-image positions for responsive crops, and retain the existing palette and card style.
 
-The current homepage hero should automatically rotate through the three portraits the user selected: the blonde waves, creative floral makeup, and long curls portrait. Keep the homepage Instagram preview to nine distinct images, and leave the Bridal & Occasion quick-service photos unchanged until the user supplies their replacements.
+The homepage hero should automatically rotate through the black-outfit curls portrait first, followed by blonde waves and creative floral makeup. Keep the homepage Instagram preview to nine distinct images. The two new behind-the-scenes salon photos rotate in the former About placeholder.
 
-**Why:** the user explicitly selected these three hero photos, asked for nine non-duplicated homepage preview photos, and said they will supply separate images for the Bridal & Occasion cards.
+**Why:** the user explicitly asked for the black-outfit portrait to appear first, kept the three selected hero photos, asked for nine non-duplicated homepage preview photos, and supplied two salon photos for the About-area carousel.
 
-**How to apply:** maintain those three hero slides and nine unique preview sources; do not replace the quick-service photos on assumption.
+**How to apply:** maintain the hero order and nine unique preview sources; keep the two supplied in-session images in the About-area auto-rotating card.
 
 The user supplied a dedicated half-up waves photo for the Hairstyle service. Keep existing image-card and placeholder ratios unchanged, and crop within those frames to keep the face or hairstyle well aligned.
 
 **Why:** the user wants the hairstyle visible while explicitly keeping the website's existing placeholder sizes.
 
-**How to apply:** use the supplied long half-up waves photo for Hairstyle; keep homepage quick-service frames at 1.55:1 and service-page frames at 1.25:1, tuning each photo's position instead of changing the frame.
+**How to apply:** use the supplied long half-up waves photo for Hairstyle; keep homepage quick-service frames at 1.55:1 and service-page frames at 1.25:1, tuning the crop position instead of changing the frame.
 
 The user supplied a separate soft-glam portrait for Makeup only. Use it on the homepage and matching service card, keeping the existing frame ratio and positioning the crop carefully.
 

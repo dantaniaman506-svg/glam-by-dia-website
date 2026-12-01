@@ -138,12 +138,14 @@ function AboutSection() {
     <section className="px-4 pt-14 sm:px-6 sm:pt-20">
       <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-[0.8fr_1.2fr] sm:items-center">
         <Reveal>
-          <div className="glass-panel flex min-h-56 flex-col justify-center p-7 text-center sm:min-h-72 sm:p-10">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary">
-              <HeartIcon className="h-7 w-7" />
-            </span>
-            <p className="mt-2 text-sm text-muted-foreground">Just a little more unforgettable.</p>
-          </div>
+          <HeroPhotoCarousel
+            photos={PORTFOLIO_PHOTOS.inSession}
+            className="h-56 w-full sm:h-72"
+            regionLabel="Glam by Dia in-session photos"
+            controlsLabel="Choose in-session photo"
+            photoLabelPrefix="Show in-session photo"
+            variant="card"
+          />
         </Reveal>
         <Reveal delay={100}>
           <div>

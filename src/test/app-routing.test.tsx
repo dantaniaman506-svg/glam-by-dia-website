@@ -180,7 +180,10 @@ describe("App routing", () => {
       ),
     ).toBeInTheDocument();
     expect(screen.queryByText("Feel like yourself")).not.toBeInTheDocument();
-    expect(screen.getByText("Just a little more unforgettable.")).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: "Glam by Dia in-session photos" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Just a little more unforgettable.")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Show more" })).toHaveAttribute("href", "/about");
   });
 
@@ -262,19 +265,19 @@ describe("App routing", () => {
     });
     expect(within(hero).getByRole("img")).toHaveAttribute(
       "src",
-      "/images/portfolio/long-blonde-wave-glam.webp",
+      "/images/portfolio/curl-glam-portrait.webp",
     );
     const controls = within(hero).getAllByRole("button", { name: /Show hero photo/ });
     expect(controls).toHaveLength(3);
     fireEvent.click(controls[1]!);
     expect(within(hero).getByRole("img")).toHaveAttribute(
       "src",
-      "/images/portfolio/creative-floral-makeup.webp",
+      "/images/portfolio/long-blonde-wave-glam.webp",
     );
     fireEvent.click(controls[2]!);
     expect(within(hero).getByRole("img")).toHaveAttribute(
       "src",
-      "/images/portfolio/curl-glam-portrait.webp",
+      "/images/portfolio/creative-floral-makeup.webp",
     );
     const servicePhotos = [
       ["Makeup with hair down", "/images/portfolio/makeup-hair-down-soft-glam.webp"],
@@ -287,6 +290,9 @@ describe("App routing", () => {
       const photo = serviceCard.querySelector("img");
       expect(photo).toHaveAttribute("src", source);
       expect(photo).toHaveClass("aspect-[1.55]", "object-cover");
+      if (service === "Hairstyle only") {
+        expect(photo).toHaveStyle({ objectPosition: "center 34%" });
+      }
     }
   });
 
@@ -302,6 +308,12 @@ describe("App routing", () => {
 
       const hero = screen.getByRole("region", { name: "Featured Glam by Dia client photos" });
       expect(within(hero).getByRole("img").getAttribute("src")).toBe(
+        "/images/portfolio/curl-glam-portrait.webp",
+      );
+      act(() => {
+        vi.advanceTimersByTime(5600);
+      });
+      expect(within(hero).getByRole("img").getAttribute("src")).toBe(
         "/images/portfolio/long-blonde-wave-glam.webp",
       );
       act(() => {
@@ -310,11 +322,38 @@ describe("App routing", () => {
       expect(within(hero).getByRole("img").getAttribute("src")).toBe(
         "/images/portfolio/creative-floral-makeup.webp",
       );
+    } finally {
+      vi.useRealTimers();
+      scrollTo.mockRestore();
+    }
+  });
+
+  it("automatically changes the two in-session photos", () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    vi.useFakeTimers();
+    try {
+      render(
+        <MemoryRouter initialEntries={["/"]}>
+          <AppRoutes />
+        </MemoryRouter>,
+      );
+
+      const carousel = screen.getByRole("region", {
+        name: "Glam by Dia in-session photos",
+      });
+      expect(within(carousel).getByRole("img")).toHaveAttribute(
+        "src",
+        "/images/portfolio/artist-consultation.webp",
+      );
+      expect(
+        within(carousel).getAllByRole("button", { name: /Show in-session photo/ }),
+      ).toHaveLength(2);
       act(() => {
         vi.advanceTimersByTime(5600);
       });
-      expect(within(hero).getByRole("img").getAttribute("src")).toBe(
-        "/images/portfolio/curl-glam-portrait.webp",
+      expect(within(carousel).getByRole("img")).toHaveAttribute(
+        "src",
+        "/images/portfolio/artist-applying-makeup.webp",
       );
     } finally {
       vi.useRealTimers();
@@ -322,7 +361,7 @@ describe("App routing", () => {
     }
   });
 
-  it("shows all 37 unique client photos on the portfolio page", async () => {
+  it("shows all 39 unique client photos on the portfolio page", async () => {
     render(
       <MemoryRouter initialEntries={["/gallery"]}>
         <AppRoutes />
@@ -333,9 +372,11 @@ describe("App routing", () => {
       name: "Glam by Dia portfolio gallery",
     });
     const galleryPhotos = within(gallery).getAllByRole("img");
-    expect(galleryPhotos).toHaveLength(37);
-    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(37);
+    expect(galleryPhotos).toHaveLength(39);
+    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(39);
     const newestPhotoSources = [
+      "/images/portfolio/artist-consultation.webp",
+      "/images/portfolio/artist-applying-makeup.webp",
       "/images/portfolio/makeup-hair-up-bridal-portrait.webp",
       "/images/portfolio/makeup-hair-down-soft-glam.webp",
       "/images/portfolio/makeup-only-soft-glam.webp",
