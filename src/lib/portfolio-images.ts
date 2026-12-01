@@ -195,6 +195,11 @@ const photos = {
     alt: "Soft-glam makeup portrait with long waves",
     position: "center 30%",
   },
+  makeupOnlySoftGlam: {
+    src: "/images/portfolio/makeup-only-soft-glam.webp",
+    alt: "Soft-glam makeup with loose blonde waves",
+    position: "center 35%",
+  },
   heroStraightHairSoftGlam: {
     src: "/images/portfolio/hero-straight-hair-soft-glam.webp",
     alt: "Soft-glam portrait with long, straight brown hair",
@@ -230,7 +235,7 @@ const photos = {
 export const SERVICE_PHOTOS = {
   hairDown: photos.halfUpLongCurls,
   hairUp: photos.bridalJeweledUpdo,
-  makeupOnly: photos.softGlamBlackBlazer,
+  makeupOnly: photos.makeupOnlySoftGlam,
   hairstyleOnly: photos.longWavesBackView,
   bridalTrial: photos.makeupApplication,
   bridalMakeupHair: photos.brideWithBouquet,
@@ -265,6 +270,7 @@ export const PORTFOLIO_PHOTOS = {
     photos.purpleBridalLook,
   ],
   gallery: [
+    photos.makeupOnlySoftGlam,
     photos.smilingLongWaveGlam,
     photos.heroStraightHairSoftGlam,
     photos.blondeBobGlam,

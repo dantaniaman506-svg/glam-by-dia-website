@@ -39,6 +39,12 @@ The user supplied a dedicated half-up waves photo for the Hairstyle service. Sho
 
 **How to apply:** use the supplied long half-up waves photo for Hairstyle and avoid fixed landscape crops on service photos.
 
+The user supplied a separate soft-glam portrait for Makeup only. Use it on the homepage and matching service card, preserving the full portrait.
+
+**Why:** the user explicitly selected this portrait for the Makeup card.
+
+**How to apply:** keep it assigned to Makeup only in both service placements, display at natural proportions, and retain earlier photos in the full gallery.
+
 Use a flat #fcdee3 site background with no floral or watercolor decoration, while keeping the existing pink colors for text, buttons and other controls.
 
 **Why:** the client explicitly rejected the leaf and flower background artwork and requested a single background color.

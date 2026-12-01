@@ -279,7 +279,7 @@ describe("App routing", () => {
     const servicePhotos = [
       ["Makeup with hair down", "/images/portfolio/half-up-long-curls.webp"],
       ["Makeup with hair up", "/images/portfolio/bridal-jeweled-updo.webp"],
-      ["Makeup only", "/images/portfolio/soft-glam-black-blazer.webp"],
+      ["Makeup only", "/images/portfolio/makeup-only-soft-glam.webp"],
       ["Hairstyle only", "/images/portfolio/long-waves-back-view.webp"],
     ] as const;
     for (const [service, source] of servicePhotos) {
@@ -320,7 +320,7 @@ describe("App routing", () => {
     }
   });
 
-  it("shows all 34 unique client photos on the portfolio page", async () => {
+  it("shows all 35 unique client photos on the portfolio page", async () => {
     render(
       <MemoryRouter initialEntries={["/gallery"]}>
         <AppRoutes />
@@ -331,9 +331,10 @@ describe("App routing", () => {
       name: "Glam by Dia portfolio gallery",
     });
     const galleryPhotos = within(gallery).getAllByRole("img");
-    expect(galleryPhotos).toHaveLength(34);
-    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(34);
+    expect(galleryPhotos).toHaveLength(35);
+    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(35);
     const newestPhotoSources = [
+      "/images/portfolio/makeup-only-soft-glam.webp",
       "/images/portfolio/smiling-long-wave-glam.webp",
       "/images/portfolio/hero-straight-hair-soft-glam.webp",
       "/images/portfolio/blonde-bob-glam.webp",
@@ -360,7 +361,7 @@ describe("App routing", () => {
     const servicePhotoSources = [
       ["Makeup & Hair Down", "/images/portfolio/half-up-long-curls.webp"],
       ["Makeup with Hair Up", "/images/portfolio/bridal-jeweled-updo.webp"],
-      ["Makeup", "/images/portfolio/soft-glam-black-blazer.webp"],
+      ["Makeup", "/images/portfolio/makeup-only-soft-glam.webp"],
       ["Hairstyle", "/images/portfolio/long-waves-back-view.webp"],
       ["Bridal Trial", "/images/portfolio/makeup-application.webp"],
       ["Bridal Makeup and Hair", "/images/portfolio/bride-with-bouquet.webp"],
