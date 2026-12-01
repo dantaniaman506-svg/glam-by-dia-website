@@ -278,7 +278,7 @@ describe("App routing", () => {
     );
     const servicePhotos = [
       ["Makeup with hair down", "/images/portfolio/makeup-hair-down-soft-glam.webp"],
-      ["Makeup with hair up", "/images/portfolio/bridal-jeweled-updo.webp"],
+      ["Makeup with hair up", "/images/portfolio/makeup-hair-up-bridal-portrait.webp"],
       ["Makeup only", "/images/portfolio/makeup-only-soft-glam.webp"],
       ["Hairstyle only", "/images/portfolio/long-waves-back-view.webp"],
     ] as const;
@@ -322,7 +322,7 @@ describe("App routing", () => {
     }
   });
 
-  it("shows all 36 unique client photos on the portfolio page", async () => {
+  it("shows all 37 unique client photos on the portfolio page", async () => {
     render(
       <MemoryRouter initialEntries={["/gallery"]}>
         <AppRoutes />
@@ -333,9 +333,10 @@ describe("App routing", () => {
       name: "Glam by Dia portfolio gallery",
     });
     const galleryPhotos = within(gallery).getAllByRole("img");
-    expect(galleryPhotos).toHaveLength(36);
-    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(36);
+    expect(galleryPhotos).toHaveLength(37);
+    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(37);
     const newestPhotoSources = [
+      "/images/portfolio/makeup-hair-up-bridal-portrait.webp",
       "/images/portfolio/makeup-hair-down-soft-glam.webp",
       "/images/portfolio/makeup-only-soft-glam.webp",
       "/images/portfolio/smiling-long-wave-glam.webp",
@@ -363,7 +364,7 @@ describe("App routing", () => {
 
     const servicePhotoSources = [
       ["Makeup & Hair Down", "/images/portfolio/makeup-hair-down-soft-glam.webp"],
-      ["Makeup with Hair Up", "/images/portfolio/bridal-jeweled-updo.webp"],
+      ["Makeup with Hair Up", "/images/portfolio/makeup-hair-up-bridal-portrait.webp"],
       ["Makeup", "/images/portfolio/makeup-only-soft-glam.webp"],
       ["Hairstyle", "/images/portfolio/long-waves-back-view.webp"],
       ["Bridal Trial", "/images/portfolio/makeup-application.webp"],

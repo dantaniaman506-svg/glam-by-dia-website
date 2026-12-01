@@ -130,6 +130,11 @@ const photos = {
     alt: "Bridal updo finished with a jeweled hair accessory",
     position: "center 36%",
   },
+  makeupHairUpBridalPortrait: {
+    src: "/images/portfolio/makeup-hair-up-bridal-portrait.webp",
+    alt: "Bridal makeup with softly pinned hair and a lace gown",
+    position: "center 24%",
+  },
   creativeFloralMakeup: {
     src: "/images/portfolio/creative-floral-makeup.webp",
     alt: "Creative makeup with purple floral detail",
@@ -239,7 +244,7 @@ const photos = {
 
 export const SERVICE_PHOTOS = {
   hairDown: photos.makeupHairDownSoftGlam,
-  hairUp: photos.bridalJeweledUpdo,
+  hairUp: photos.makeupHairUpBridalPortrait,
   makeupOnly: photos.makeupOnlySoftGlam,
   hairstyleOnly: photos.longWavesBackView,
   bridalTrial: photos.makeupApplication,
@@ -275,6 +280,7 @@ export const PORTFOLIO_PHOTOS = {
     photos.purpleBridalLook,
   ],
   gallery: [
+    photos.makeupHairUpBridalPortrait,
     photos.makeupHairDownSoftGlam,
     photos.makeupOnlySoftGlam,
     photos.smilingLongWaveGlam,

@@ -51,6 +51,12 @@ The user supplied a front-facing soft-glam portrait for Makeup & Hair Down. Keep
 
 **How to apply:** use the new portrait on the homepage and service page, and tune its focal position within the existing placeholder ratios.
 
+The user supplied a bridal portrait specifically for Makeup with Hair Up. Keep the existing frame sizes and crop toward the bride's face.
+
+**Why:** the user circled that exact service card and supplied this matching bridal photo.
+
+**How to apply:** use the portrait on the homepage and matching service card, retain the earlier photo in the gallery, and preserve the established 1.55:1 and 1.25:1 frames.
+
 Use a flat #fcdee3 site background with no floral or watercolor decoration, while keeping the existing pink colors for text, buttons and other controls.
 
 **Why:** the client explicitly rejected the leaf and flower background artwork and requested a single background color.
