@@ -162,7 +162,7 @@ const photos = {
   },
   longWavesBackView: {
     src: "/images/portfolio/long-waves-back-view.webp",
-    alt: "Long, loose waves styled from the back",
+    alt: "Long half-up hairstyle finished with polished waves, viewed from behind",
     position: "center 42%",
   },
   flowerDetailLongHair: {
@@ -231,7 +231,7 @@ export const SERVICE_PHOTOS = {
   hairDown: photos.halfUpLongCurls,
   hairUp: photos.bridalJeweledUpdo,
   makeupOnly: photos.softGlamBlackBlazer,
-  hairstyleOnly: photos.classicLowBun,
+  hairstyleOnly: photos.longWavesBackView,
   bridalTrial: photos.makeupApplication,
   bridalMakeupHair: photos.brideWithBouquet,
 } as const;

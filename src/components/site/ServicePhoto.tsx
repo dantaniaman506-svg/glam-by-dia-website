@@ -16,7 +16,7 @@ export function ServicePhoto({
       aria-hidden={decorative ? true : undefined}
       loading="lazy"
       decoding="async"
-      className={`object-cover ${className}`}
+      className={`block h-auto w-full object-contain ${className}`}
       style={{ objectPosition: photo.position ?? "center" }}
     />
   );

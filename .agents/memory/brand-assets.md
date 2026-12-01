@@ -33,6 +33,12 @@ The current homepage hero should automatically rotate through the three portrait
 
 **How to apply:** maintain those three hero slides and nine unique preview sources; do not replace the quick-service photos on assumption.
 
+The user supplied a dedicated half-up waves photo for the Hairstyle service. Show service photos at their natural proportions so the hairstyle is not cropped in homepage or service cards.
+
+**Why:** the user pointed out that the previous Hairstyle card cut off the full style and supplied the correct replacement.
+
+**How to apply:** use the supplied long half-up waves photo for Hairstyle and avoid fixed landscape crops on service photos.
+
 Use a flat #fcdee3 site background with no floral or watercolor decoration, while keeping the existing pink colors for text, buttons and other controls.
 
 **Why:** the client explicitly rejected the leaf and flower background artwork and requested a single background color.

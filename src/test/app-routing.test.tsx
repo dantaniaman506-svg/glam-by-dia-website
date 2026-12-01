@@ -280,7 +280,7 @@ describe("App routing", () => {
       ["Makeup with hair down", "/images/portfolio/half-up-long-curls.webp"],
       ["Makeup with hair up", "/images/portfolio/bridal-jeweled-updo.webp"],
       ["Makeup only", "/images/portfolio/soft-glam-black-blazer.webp"],
-      ["Hairstyle only", "/images/portfolio/classic-low-bun.webp"],
+      ["Hairstyle only", "/images/portfolio/long-waves-back-view.webp"],
     ] as const;
     for (const [service, source] of servicePhotos) {
       const serviceCard = screen.getByRole("link", { name: `View ${service} service` });
@@ -361,14 +361,16 @@ describe("App routing", () => {
       ["Makeup & Hair Down", "/images/portfolio/half-up-long-curls.webp"],
       ["Makeup with Hair Up", "/images/portfolio/bridal-jeweled-updo.webp"],
       ["Makeup", "/images/portfolio/soft-glam-black-blazer.webp"],
-      ["Hairstyle", "/images/portfolio/classic-low-bun.webp"],
+      ["Hairstyle", "/images/portfolio/long-waves-back-view.webp"],
       ["Bridal Trial", "/images/portfolio/makeup-application.webp"],
       ["Bridal Makeup and Hair", "/images/portfolio/bride-with-bouquet.webp"],
     ] as const;
 
     for (const [title, source] of servicePhotoSources) {
       const serviceCard = screen.getByRole("heading", { name: title }).closest("article");
-      expect(within(serviceCard!).getByRole("img")).toHaveAttribute("src", source);
+      const photo = within(serviceCard!).getByRole("img");
+      expect(photo).toHaveAttribute("src", source);
+      expect(photo).toHaveClass("h-auto", "object-contain");
     }
   });
 

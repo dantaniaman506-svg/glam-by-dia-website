@@ -40,7 +40,7 @@ export default function Services() {
                       {photo ? (
                         <ServicePhoto
                           photo={photo}
-                          className="mb-5 aspect-[1.25] w-full rounded-2xl"
+                          className="mb-5 rounded-2xl"
                         />
                       ) : null}
                       <div className="flex items-start justify-between gap-4">
@@ -90,7 +90,7 @@ export default function Services() {
                       {photo ? (
                         <ServicePhoto
                           photo={photo}
-                          className="mb-5 aspect-[1.25] w-full rounded-2xl"
+                          className="mb-5 rounded-2xl"
                         />
                       ) : null}
                       <div className="flex items-start justify-between gap-4">
