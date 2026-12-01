@@ -370,7 +370,7 @@ describe("App routing", () => {
     }
   });
 
-  it("shows all 40 unique client photos on the portfolio page", async () => {
+  it("shows all 38 unique client photos on the portfolio page", async () => {
     render(
       <MemoryRouter initialEntries={["/gallery"]}>
         <AppRoutes />
@@ -381,8 +381,14 @@ describe("App routing", () => {
       name: "Glam by Dia portfolio gallery",
     });
     const galleryPhotos = within(gallery).getAllByRole("img");
-    expect(galleryPhotos).toHaveLength(40);
-    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(40);
+    expect(galleryPhotos).toHaveLength(38);
+    expect(new Set(galleryPhotos.map((photo) => photo.getAttribute("src"))).size).toBe(38);
+    expect(galleryPhotos.map((photo) => photo.getAttribute("src"))).not.toContain(
+      "/images/portfolio/makeup-application.webp",
+    );
+    expect(galleryPhotos.map((photo) => photo.getAttribute("src"))).not.toContain(
+      "/images/portfolio/makeup-artist-with-client.webp",
+    );
     const newestPhotoSources = [
       "/images/portfolio/bridal-trial-soft-glam.webp",
       "/images/portfolio/artist-consultation.webp",

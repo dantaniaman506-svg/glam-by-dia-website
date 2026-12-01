@@ -33,6 +33,12 @@ The homepage hero should automatically rotate through the black-outfit curls por
 
 **How to apply:** maintain the hero order and nine unique preview sources; keep the two supplied in-session images in the About-area auto-rotating card.
 
+Do not show the same photograph more than once in the full gallery, even when duplicate image files have different filenames. Keep the most recently approved version.
+
+**Why:** the user noticed repeated photos in the gallery and asked to remove only the duplicates.
+
+**How to apply:** compare image content as well as source paths when adding gallery photos; remove duplicate entries without changing unique photos or the layout.
+
 The user supplied a dedicated half-up waves photo for the Hairstyle service. Keep existing image-card and placeholder ratios unchanged, and crop within those frames to keep the face or hairstyle well aligned.
 
 **Why:** the user wants the hairstyle visible while explicitly keeping the website's existing placeholder sizes.
