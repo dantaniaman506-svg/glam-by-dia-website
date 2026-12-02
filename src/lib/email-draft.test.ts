@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createEmailDraft } from "./email-draft";
+import { SITE } from "./site";
 import type { BookingInput } from "./booking.types";
 
 const sample: BookingInput = {
@@ -32,7 +33,7 @@ describe("email drafts", () => {
     const url = createEmailDraft(sample);
     const body = decodeMailtoPart(url, "body");
 
-    expect(url).toMatch(/^mailto:dantaniaman506@gmail\.com\?/);
+    expect(url.startsWith(`mailto:${SITE.email}?`)).toBe(true);
     expect(decodeMailtoPart(url, "subject")).toContain("Booking request from Asha Patel");
     expect(body).toContain("Phone: +61400123456 — Australia (+61)");
     expect(body).toContain("Service selected: Makeup with Hair Up ($220)");

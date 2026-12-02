@@ -1,7 +1,6 @@
 import type { BookingInput } from "./booking.types";
 import { getPhoneCountryName } from "./phone";
-
-const FORM_RECIPIENT = "dantaniaman506@gmail.com";
+import { SITE } from "./site";
 
 const FORM_LABELS: Record<BookingInput["formType"], string> = {
   beauty: "Bridal Makeup & Hair",
@@ -69,5 +68,5 @@ export function createEmailDraft(data: BookingInput): string {
     "Please contact me to discuss availability and next steps.",
   ].join("\r\n");
 
-  return `mailto:${FORM_RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
