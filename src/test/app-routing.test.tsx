@@ -150,9 +150,9 @@ describe("App routing", () => {
     const homePhotos = within(gallery).getAllByRole("img");
     expect(homePhotos).toHaveLength(4);
     expect(homePhotos.map((photo) => photo.getAttribute("src"))).toEqual([
-      "/images/portfolio/soft-glam-mature.webp",
+      "/images/portfolio/bride-with-bouquet.webp",
       "/images/portfolio/soft-glam-smile.webp",
-      "/images/portfolio/traditional-bridal-look.webp",
+      "/images/portfolio/purple-bridal-look.webp",
       "/images/portfolio/soft-glam-black-top-closeup.webp",
     ]);
     const instagram = await screen.findByRole("region", {

@@ -284,9 +284,9 @@ export const PORTFOLIO_PHOTOS = {
   hero: [photos.curlGlam, photos.longBlondeWaveGlam, photos.creativeFloralMakeup],
   inSession: [photos.artistConsultation, photos.artistApplyingMakeup],
   homeGallery: [
-    photos.softGlamMature,
+    photos.brideWithBouquet,
     photos.softGlamSmile,
-    photos.traditionalBridal,
+    photos.purpleBridalLook,
     photos.softGlamBlackTopCloseup,
   ],
   instagram: [
