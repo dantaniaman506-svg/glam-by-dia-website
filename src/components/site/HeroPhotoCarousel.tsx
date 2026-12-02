@@ -17,6 +17,7 @@ export function HeroPhotoCarousel({
   variant?: "hero" | "card";
 }) {
   const [activePhoto, setActivePhoto] = useState(0);
+  const [readyPhotos, setReadyPhotos] = useState<Set<string>>(() => new Set());
 
   useEffect(() => {
     if (photos.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -29,6 +30,27 @@ export function HeroPhotoCarousel({
 
     return () => window.clearInterval(interval);
   }, [photos.length]);
+
+  useEffect(() => {
+    if (photos.length < 2) return;
+
+    const nextPhoto = photos[(activePhoto + 1) % photos.length];
+    if (!nextPhoto) return;
+
+    const image = new window.Image();
+    image.decoding = "async";
+    image.fetchPriority = "low";
+    image.onload = () => {
+      setReadyPhotos((current) =>
+        current.has(nextPhoto.src) ? current : new Set(current).add(nextPhoto.src),
+      );
+    };
+    image.src = nextPhoto.src;
+
+    return () => {
+      image.onload = null;
+    };
+  }, [activePhoto, photos]);
 
   return (
     <div
@@ -43,16 +65,21 @@ export function HeroPhotoCarousel({
       {photos.map((photo, index) => (
         <img
           key={photo.src}
-          src={photo.src}
+          src={index === activePhoto || readyPhotos.has(photo.src) ? photo.src : undefined}
           alt={index === activePhoto ? photo.alt : ""}
           aria-hidden={index !== activePhoto}
-          loading="eager"
-          fetchPriority={index === 0 ? "high" : "auto"}
+          loading={index === activePhoto ? "eager" : "lazy"}
+          fetchPriority={index === activePhoto ? "high" : "low"}
           decoding="async"
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 motion-reduce:transition-none ${
             index === activePhoto ? "opacity-100" : "opacity-0"
           }`}
           style={{ objectPosition: photo.position ?? "center" }}
+          onLoad={() =>
+            setReadyPhotos((current) =>
+              current.has(photo.src) ? current : new Set(current).add(photo.src),
+            )
+          }
         />
       ))}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />

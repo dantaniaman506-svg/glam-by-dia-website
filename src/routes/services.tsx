@@ -100,6 +100,7 @@ export default function Services() {
                         <ServicePhoto
                           photo={photo}
                           className="mb-5 aspect-[1.25] w-full rounded-2xl"
+                          loading={service.slug === "bridal-trial" ? "eager" : "lazy"}
                         />
                       ) : null}
                       <div className="flex items-start justify-between gap-4">

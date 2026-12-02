@@ -275,6 +275,7 @@ describe("App routing", () => {
     const hero = await screen.findByRole("region", {
       name: "Featured Glam by Dia client photos",
     });
+    expect(within(hero).getAllByRole("img")).toHaveLength(1);
     expect(within(hero).getByRole("img")).toHaveAttribute(
       "src",
       "/images/portfolio/curl-glam-portrait.webp",
@@ -409,10 +410,9 @@ describe("App routing", () => {
     for (const source of newestPhotoSources) {
       expect(galleryPhotos.some((photo) => photo.getAttribute("src") === source)).toBe(true);
     }
-    expect(within(gallery).getByRole("img", { name: /Bridal portrait holding a bouquet/ })).toHaveAttribute(
-      "src",
-      "/images/portfolio/bride-with-bouquet.webp",
-    );
+    expect(
+      within(gallery).getByRole("img", { name: /Bridal portrait holding a bouquet/ }),
+    ).toHaveAttribute("src", "/images/portfolio/bride-with-bouquet.webp");
   });
 
   it("uses matching photos on direct and bridal service cards", async () => {
@@ -436,6 +436,9 @@ describe("App routing", () => {
       const photo = within(serviceCard!).getByRole("img");
       expect(photo).toHaveAttribute("src", source);
       expect(photo).toHaveClass("aspect-[1.25]", "object-cover");
+      if (title === "Bridal Trial") {
+        expect(photo).toHaveAttribute("loading", "eager");
+      }
       if (title === "Bridal Makeup and Hair") {
         expect(photo).toHaveStyle({ objectPosition: "center 45%" });
       }

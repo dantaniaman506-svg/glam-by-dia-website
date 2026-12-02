@@ -45,6 +45,12 @@ The user supplied a dedicated half-up waves photo for the Hairstyle service. Kee
 
 **How to apply:** use the supplied long half-up waves photo for Hairstyle; keep homepage quick-service frames at 1.55:1 and service-page frames at 1.25:1, tuning the crop position instead of changing the frame.
 
+Keep portfolio photos as optimized WebP near quality 78, preserving their dimensions and crop positions. Load the active homepage hero slide first and fetch later slides at low priority.
+
+**Why:** the user asked for portfolio images to load faster across the site without changing how they look or fit.
+
+**How to apply:** optimize new or replaced portfolio images before adding them, and avoid making every hidden hero slide compete with the active slide during initial load.
+
 The user supplied a separate soft-glam portrait for Makeup only. Use it on the homepage and matching service card, keeping the existing frame ratio and positioning the crop carefully.
 
 **Why:** the user explicitly selected this portrait for the Makeup card.
