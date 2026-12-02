@@ -220,6 +220,11 @@ const photos = {
     alt: "Soft-glam makeup portrait with long waves",
     position: "center 30%",
   },
+  softGlamBlackTopCloseup: {
+    src: "/images/portfolio/soft-glam-black-top-closeup.webp",
+    alt: "Close-up soft-glam portrait with straight brown hair and a black top",
+    position: "center 28%",
+  },
   makeupOnlySoftGlam: {
     src: "/images/portfolio/makeup-only-soft-glam.webp",
     alt: "Soft-glam makeup with loose blonde waves",
@@ -282,7 +287,7 @@ export const PORTFOLIO_PHOTOS = {
     photos.softGlamMature,
     photos.softGlamSmile,
     photos.traditionalBridal,
-    photos.warmLightCurls,
+    photos.softGlamBlackTopCloseup,
   ],
   instagram: [
     photos.longHalfUp,
