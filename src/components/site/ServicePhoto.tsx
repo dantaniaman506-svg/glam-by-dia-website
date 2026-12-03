@@ -6,12 +6,14 @@ export function ServicePhoto({
   decorative = false,
   loading = "lazy",
   zoom = false,
+  cropBottom = false,
 }: {
   photo: PortfolioPhoto;
   className: string;
   decorative?: boolean;
   loading?: "eager" | "lazy";
   zoom?: boolean;
+  cropBottom?: boolean;
 }) {
   const image = (
     <img
@@ -21,12 +23,21 @@ export function ServicePhoto({
       loading={loading}
       fetchPriority={loading === "eager" ? "low" : "auto"}
       decoding="async"
-      className={zoom ? "h-full w-full scale-[1.15] object-cover" : `object-cover ${className}`}
-      style={{ objectPosition: photo.position ?? "center" }}
+      className={
+        zoom || cropBottom ? "h-full w-full object-cover" : `object-cover ${className}`
+      }
+      style={{
+        objectPosition: photo.position ?? "center",
+        ...(zoom
+          ? { transform: "scale(1.4)", transformOrigin: "50% 40%" }
+          : cropBottom
+            ? { transform: "scaleY(1.02)", transformOrigin: "50% 0%" }
+            : {}),
+      }}
     />
   );
 
-  if (zoom) {
+  if (zoom || cropBottom) {
     return <div className={`relative overflow-hidden ${className}`}>{image}</div>;
   }
 

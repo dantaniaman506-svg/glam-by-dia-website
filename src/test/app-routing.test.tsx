@@ -313,7 +313,7 @@ describe("App routing", () => {
       ["Makeup with hair down", "/images/portfolio/makeup-hair-down-soft-glam.webp"],
       ["Makeup with hair up", "/images/portfolio/makeup-hair-up-bridal-portrait.webp"],
       ["Makeup only", "/images/portfolio/makeup-only-clean-bg.jpg"],
-      ["Hairstyle only", "service-hairstyle-only.webp"],
+      ["Hairstyle only", "/images/portfolio/long-half-up.webp"],
     ] as const;
     for (const [service, source] of servicePhotos) {
       const serviceCard = screen.getByRole("link", { name: `View ${service} service` });
@@ -323,9 +323,19 @@ describe("App routing", () => {
       if (service === "Hairstyle only") {
         expect(photo).toHaveClass("aspect-[3/4]");
         expect(photo).toHaveStyle({ objectPosition: "center top" });
+        expect(photo).not.toHaveClass("scale-[1.4]");
       } else if (service === "Makeup only") {
         expect(photo?.parentElement).toHaveClass("aspect-[3/4]", "overflow-hidden");
-        expect(photo).toHaveClass("scale-[1.15]");
+        expect(photo).toHaveStyle({
+          transform: "scale(1.4)",
+          transformOrigin: "50% 40%",
+        });
+      } else if (service === "Makeup with hair up") {
+        expect(photo?.parentElement).toHaveClass("aspect-[3/4]", "overflow-hidden");
+        expect(photo).toHaveStyle({
+          transform: "scaleY(1.02)",
+          transformOrigin: "50% 0%",
+        });
       } else {
         expect(photo).toHaveClass("aspect-[3/4]");
       }
@@ -464,7 +474,10 @@ describe("App routing", () => {
       }
       if (title === "Makeup") {
         expect(photo.parentElement).toHaveClass("aspect-[1.25]", "overflow-hidden");
-        expect(photo).toHaveClass("scale-[1.15]");
+        expect(photo).toHaveStyle({
+          transform: "scale(1.4)",
+          transformOrigin: "50% 40%",
+        });
       } else {
         expect(photo).toHaveClass("aspect-[1.25]");
       }

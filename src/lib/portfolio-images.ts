@@ -278,6 +278,7 @@ export const SERVICE_PHOTOS = {
     src: hairstyleOnlyPhoto,
     position: "center top",
   },
+  homepageHairstyleOnly: { ...photos.longHalfUp, position: "center top" },
   bridalTrial: photos.bridalTrialSoftGlam,
   bridalMakeupHair: { ...photos.brideWithBouquet, position: "center 45%" },
 } as const;

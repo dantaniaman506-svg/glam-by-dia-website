@@ -39,7 +39,7 @@ const QUICK_SERVICES = [
   {
     title: "Hairstyle only",
     service: BRIDAL_BOOKING_SERVICES.hairstyleOnly,
-    photo: SERVICE_PHOTOS.hairstyleOnly,
+    photo: SERVICE_PHOTOS.homepageHairstyleOnly,
   },
   { title: "Bridal Makeup & Hair", service: BRIDAL_BOOKING_SERVICES.bridalMakeupHair },
   { title: "Bridal Trial", service: BRIDAL_BOOKING_SERVICES.bridalTrial },
@@ -99,6 +99,7 @@ function QuickServiceStrip() {
                   photo={photo}
                   decorative
                   zoom={photo === SERVICE_PHOTOS.makeupOnly}
+                  cropBottom={photo === SERVICE_PHOTOS.hairUp}
                   className="block aspect-[3/4] w-full rounded-none"
                 />
               ) : (
