@@ -99,6 +99,7 @@ function QuickServiceStrip() {
                   photo={photo}
                   decorative
                   zoom={photo === SERVICE_PHOTOS.makeupOnly}
+                  zoomScale={photo === SERVICE_PHOTOS.makeupOnly ? 1.65 : undefined}
                   cropBottom={photo === SERVICE_PHOTOS.hairUp}
                   className="block aspect-[3/4] w-full rounded-none"
                 />

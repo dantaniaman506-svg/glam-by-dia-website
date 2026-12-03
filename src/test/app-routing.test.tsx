@@ -327,7 +327,7 @@ describe("App routing", () => {
       } else if (service === "Makeup only") {
         expect(photo?.parentElement).toHaveClass("aspect-[3/4]", "overflow-hidden");
         expect(photo).toHaveStyle({
-          transform: "scale(1.4)",
+          transform: "scale(1.65)",
           transformOrigin: "50% 40%",
         });
       } else if (service === "Makeup with hair up") {

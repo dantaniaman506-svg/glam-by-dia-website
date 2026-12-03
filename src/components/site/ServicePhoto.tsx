@@ -6,6 +6,7 @@ export function ServicePhoto({
   decorative = false,
   loading = "lazy",
   zoom = false,
+  zoomScale = 1.4,
   cropBottom = false,
 }: {
   photo: PortfolioPhoto;
@@ -13,6 +14,7 @@ export function ServicePhoto({
   decorative?: boolean;
   loading?: "eager" | "lazy";
   zoom?: boolean;
+  zoomScale?: number;
   cropBottom?: boolean;
 }) {
   const image = (
@@ -29,7 +31,7 @@ export function ServicePhoto({
       style={{
         objectPosition: photo.position ?? "center",
         ...(zoom
-          ? { transform: "scale(1.4)", transformOrigin: "50% 40%" }
+          ? { transform: `scale(${zoomScale})`, transformOrigin: "50% 40%" }
           : cropBottom
             ? { transform: "scaleY(1.02)", transformOrigin: "50% 0%" }
             : {}),
