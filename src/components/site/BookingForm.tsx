@@ -125,6 +125,10 @@ export function BookingForm({
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (config.services.length > 0 && !state.service?.trim()) {
+      setError("Please choose a service before continuing.");
+      return;
+    }
     if (!state.fullName?.trim() || !state.phone?.trim() || !state.email?.trim()) {
       setError("Please fill in your name, phone and email so we can get back to you.");
       return;
@@ -139,6 +143,14 @@ export function BookingForm({
     }
     if (!state.agreedTerms) {
       setError("Please confirm that you understand the email step.");
+      return;
+    }
+    if (
+      config.askAdditionalPeople &&
+      state.wantsAdditionalPeople &&
+      (!Number.isInteger(state.additionalPeopleCount) || (state.additionalPeopleCount ?? 0) < 1)
+    ) {
+      setError("Please enter how many additional people you would like to add.");
       return;
     }
     const data: BookingInput = {
@@ -221,9 +233,10 @@ export function BookingForm({
       ) : null}
 
       {config.services.length > 0 ? (
-        <Field label="Which service would you like?" className="mb-5">
+        <Field label="Which service would you like? *" className="mb-5">
           <select
             aria-label="Which service would you like?"
+            aria-required="true"
             className="field-select"
             value={state.service ?? ""}
             onChange={(e) => {
@@ -372,11 +385,12 @@ export function BookingForm({
             }}
           />
           {state.wantsAdditionalPeople ? (
-            <Field label="How many additional people?" className="mt-3">
+            <Field label="How many additional people? *" className="mt-3">
               <input
                 type="number"
                 min={1}
                 step={1}
+                aria-required="true"
                 inputMode="numeric"
                 className={inputCls}
                 value={state.additionalPeopleCount ?? ""}
