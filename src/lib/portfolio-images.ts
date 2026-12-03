@@ -1,3 +1,5 @@
+import hairstyleOnlyPhoto from "@/assets/service-hairstyle-only.webp";
+
 export type PortfolioPhoto = {
   src: string;
   alt: string;
@@ -266,7 +268,11 @@ export const SERVICE_PHOTOS = {
   hairDown: photos.makeupHairDownSoftGlam,
   hairUp: photos.makeupHairUpBridalPortrait,
   makeupOnly: photos.makeupOnlySoftGlam,
-  hairstyleOnly: { ...photos.longWavesBackView, position: "center 34%" },
+  hairstyleOnly: {
+    ...photos.longWavesBackView,
+    src: hairstyleOnlyPhoto,
+    position: "center top",
+  },
   bridalTrial: photos.bridalTrialSoftGlam,
   bridalMakeupHair: { ...photos.brideWithBouquet, position: "center 45%" },
 } as const;
@@ -281,7 +287,17 @@ export const SERVICE_PHOTOS_BY_SLUG: Partial<Record<string, PortfolioPhoto>> = {
 };
 
 export const PORTFOLIO_PHOTOS = {
-  hero: [photos.curlGlam, photos.longBlondeWaveGlam, photos.creativeFloralMakeup],
+  hero: [
+    photos.creativeFloralMakeup,
+    photos.purpleBridalLook,
+    photos.brideWithBouquet,
+    photos.goldenHourGlam,
+    photos.classicSoftGlam,
+    photos.softCurlsPortrait,
+    photos.softGlamSmile,
+    photos.curlGlam,
+    photos.longBlondeWaveGlam,
+  ],
   inSession: [photos.artistConsultation, photos.artistApplyingMakeup],
   homeGallery: [
     photos.brideWithBouquet,

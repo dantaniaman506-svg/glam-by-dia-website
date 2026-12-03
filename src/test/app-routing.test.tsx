@@ -86,6 +86,10 @@ describe("App routing", () => {
     expect(
       hairstyleHeading.closest("article")?.querySelector('svg[data-icon="hair-dryer"]'),
     ).toBeInTheDocument();
+    const hairUpHeading = screen.getByRole("heading", { name: "Makeup with Hair Up" });
+    expect(
+      hairUpHeading.closest("article")?.querySelector("svg.lucide-flower-2"),
+    ).toBeInTheDocument();
   });
 
   it("keeps the temporarily disabled gift card page unavailable", async () => {
@@ -130,6 +134,8 @@ describe("App routing", () => {
       .closest("section");
     const hairstyleLink = within(serviceSection!).getByRole("link", { name: /Hairstyle/ });
     expect(hairstyleLink.querySelector('svg[data-icon="hair-dryer"]')).toBeInTheDocument();
+    const hairUpCard = within(serviceSection!).getByRole("link", { name: /Makeup with Hair Up/ });
+    expect(hairUpCard.querySelector("svg.lucide-flower-2")).toBeInTheDocument();
     expect(within(serviceSection!).getByRole("link", { name: "Book Now" })).toHaveAttribute(
       "href",
       "/book",
@@ -278,33 +284,50 @@ describe("App routing", () => {
     expect(within(hero).getAllByRole("img")).toHaveLength(1);
     expect(within(hero).getByRole("img")).toHaveAttribute(
       "src",
-      "/images/portfolio/curl-glam-portrait.webp",
-    );
-    const controls = within(hero).getAllByRole("button", { name: /Show hero photo/ });
-    expect(controls).toHaveLength(3);
-    fireEvent.click(controls[1]!);
-    expect(within(hero).getByRole("img")).toHaveAttribute(
-      "src",
-      "/images/portfolio/long-blonde-wave-glam.webp",
-    );
-    fireEvent.click(controls[2]!);
-    expect(within(hero).getByRole("img")).toHaveAttribute(
-      "src",
       "/images/portfolio/creative-floral-makeup.webp",
     );
+    expect(within(hero).getByRole("img")).toHaveAttribute("loading", "eager");
+    const controls = within(hero).getAllByRole("button", { name: /Show hero photo/ });
+    const orderedHeroSources = [
+      "/images/portfolio/creative-floral-makeup.webp",
+      "/images/portfolio/purple-bridal-look.webp",
+      "/images/portfolio/bride-with-bouquet.webp",
+      "/images/portfolio/golden-hour-glam.webp",
+      "/images/portfolio/classic-soft-glam.webp",
+      "/images/portfolio/soft-curls-portrait.webp",
+      "/images/portfolio/soft-glam-smile.webp",
+      "/images/portfolio/curl-glam-portrait.webp",
+      "/images/portfolio/long-blonde-wave-glam.webp",
+    ];
+    expect(controls).toHaveLength(orderedHeroSources.length);
+    for (const [index, source] of orderedHeroSources.entries()) {
+      fireEvent.click(controls[index]!);
+      const activePhoto = within(hero).getByRole("img");
+      expect(activePhoto).toHaveAttribute("src", source);
+      expect(activePhoto).toHaveAttribute("loading", index === 0 ? "eager" : "lazy");
+    }
+    expect(
+      orderedHeroSources.filter((source) => source.endsWith("creative-floral-makeup.webp")),
+    ).toHaveLength(1);
     const servicePhotos = [
       ["Makeup with hair down", "/images/portfolio/makeup-hair-down-soft-glam.webp"],
       ["Makeup with hair up", "/images/portfolio/makeup-hair-up-bridal-portrait.webp"],
       ["Makeup only", "/images/portfolio/makeup-only-soft-glam.webp"],
-      ["Hairstyle only", "/images/portfolio/long-waves-back-view.webp"],
+      ["Hairstyle only", "service-hairstyle-only.webp"],
     ] as const;
     for (const [service, source] of servicePhotos) {
       const serviceCard = screen.getByRole("link", { name: `View ${service} service` });
       const photo = serviceCard.querySelector("img");
-      expect(photo).toHaveAttribute("src", source);
-      expect(photo).toHaveClass("aspect-[1.55]", "object-cover");
+      expect(photo?.getAttribute("src")).toContain(source);
+      expect(photo).toHaveClass("object-cover");
       if (service === "Hairstyle only") {
-        expect(photo).toHaveStyle({ objectPosition: "center 34%" });
+        expect(photo).toHaveClass("aspect-[3/4]");
+        expect(photo).toHaveStyle({ objectPosition: "center top" });
+      } else if (service === "Makeup only") {
+        expect(photo?.parentElement).toHaveClass("aspect-[3/4]", "overflow-hidden");
+        expect(photo).toHaveClass("scale-[1.15]");
+      } else {
+        expect(photo).toHaveClass("aspect-[3/4]");
       }
     }
   });
@@ -321,19 +344,19 @@ describe("App routing", () => {
 
       const hero = screen.getByRole("region", { name: "Featured Glam by Dia client photos" });
       expect(within(hero).getByRole("img").getAttribute("src")).toBe(
-        "/images/portfolio/curl-glam-portrait.webp",
-      );
-      act(() => {
-        vi.advanceTimersByTime(5600);
-      });
-      expect(within(hero).getByRole("img").getAttribute("src")).toBe(
-        "/images/portfolio/long-blonde-wave-glam.webp",
-      );
-      act(() => {
-        vi.advanceTimersByTime(5600);
-      });
-      expect(within(hero).getByRole("img").getAttribute("src")).toBe(
         "/images/portfolio/creative-floral-makeup.webp",
+      );
+      act(() => {
+        vi.advanceTimersByTime(5600);
+      });
+      expect(within(hero).getByRole("img").getAttribute("src")).toBe(
+        "/images/portfolio/purple-bridal-look.webp",
+      );
+      act(() => {
+        vi.advanceTimersByTime(5600);
+      });
+      expect(within(hero).getByRole("img").getAttribute("src")).toBe(
+        "/images/portfolio/bride-with-bouquet.webp",
       );
     } finally {
       vi.useRealTimers();
@@ -426,7 +449,7 @@ describe("App routing", () => {
       ["Makeup & Hair Down", "/images/portfolio/makeup-hair-down-soft-glam.webp"],
       ["Makeup with Hair Up", "/images/portfolio/makeup-hair-up-bridal-portrait.webp"],
       ["Makeup", "/images/portfolio/makeup-only-soft-glam.webp"],
-      ["Hairstyle", "/images/portfolio/long-waves-back-view.webp"],
+      ["Hairstyle", "service-hairstyle-only.webp"],
       ["Bridal Trial", "/images/portfolio/bridal-trial-soft-glam.webp"],
       ["Bridal Makeup and Hair", "/images/portfolio/bride-with-bouquet.webp"],
     ] as const;
@@ -434,10 +457,19 @@ describe("App routing", () => {
     for (const [title, source] of servicePhotoSources) {
       const serviceCard = screen.getByRole("heading", { name: title }).closest("article");
       const photo = within(serviceCard!).getByRole("img");
-      expect(photo).toHaveAttribute("src", source);
-      expect(photo).toHaveClass("aspect-[1.25]", "object-cover");
+      expect(photo.getAttribute("src")).toContain(source);
+      expect(photo).toHaveClass("object-cover");
       if (title === "Bridal Trial") {
         expect(photo).toHaveAttribute("loading", "eager");
+      }
+      if (title === "Makeup") {
+        expect(photo.parentElement).toHaveClass("aspect-[1.25]", "overflow-hidden");
+        expect(photo).toHaveClass("scale-[1.15]");
+      } else {
+        expect(photo).toHaveClass("aspect-[1.25]");
+      }
+      if (title === "Hairstyle") {
+        expect(photo).toHaveStyle({ objectPosition: "center top" });
       }
       if (title === "Bridal Makeup and Hair") {
         expect(photo).toHaveStyle({ objectPosition: "center 45%" });

@@ -1,4 +1,4 @@
-import { Brush, Crown, Sparkles } from "lucide-react";
+import { Brush, Flower2, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Footer } from "@/components/site/Footer";
@@ -98,13 +98,14 @@ function QuickServiceStrip() {
                 <ServicePhoto
                   photo={photo}
                   decorative
-                  className="block aspect-[1.55] w-full rounded-none"
+                  zoom={photo === SERVICE_PHOTOS.makeupOnly}
+                  className="block aspect-[3/4] w-full rounded-none"
                 />
               ) : (
                 <BlankImageSlot
                   label={`Reserved for ${title} photo`}
                   tone="lightGrey"
-                  className="aspect-[1.55] w-full rounded-none border-0"
+                  className="aspect-[3/4] w-full rounded-none border-0"
                 />
               )}
               <span className="flex min-h-[3.5rem] items-center justify-center gap-1.5 px-2 py-2 lg:min-h-[4.25rem] lg:gap-2 lg:px-2 lg:py-3">
@@ -202,7 +203,7 @@ function GalleryShowcase() {
 
 function ServicesSection() {
   const services = SERVICES.filter((service) => service.bookingType === "direct");
-  const icons = [Brush, Crown, Sparkles, HairDryerIcon];
+  const icons = [Brush, Flower2, Sparkles, HairDryerIcon];
 
   return (
     <section className="px-3 pt-14 sm:px-6 sm:pt-20">

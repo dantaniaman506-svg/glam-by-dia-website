@@ -1,4 +1,4 @@
-import { Brush, Crown, PackageCheck, Sparkles, UsersRound } from "lucide-react";
+import { Brush, Crown, Flower2, PackageCheck, Sparkles, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Footer } from "@/components/site/Footer";
@@ -12,7 +12,7 @@ import { SERVICE_PHOTOS_BY_SLUG } from "@/lib/portfolio-images";
 
 const serviceIcons = [
   Brush,
-  Crown,
+  Flower2,
   Sparkles,
   HairDryerIcon,
   Sparkles,
@@ -49,6 +49,7 @@ export default function Services() {
                       {photo ? (
                         <ServicePhoto
                           photo={photo}
+                          zoom={service.slug === "makeup-only"}
                           className="mb-5 aspect-[1.25] w-full rounded-2xl"
                         />
                       ) : null}

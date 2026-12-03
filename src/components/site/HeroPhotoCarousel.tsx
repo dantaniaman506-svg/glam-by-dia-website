@@ -68,8 +68,8 @@ export function HeroPhotoCarousel({
           src={index === activePhoto || readyPhotos.has(photo.src) ? photo.src : undefined}
           alt={index === activePhoto ? photo.alt : ""}
           aria-hidden={index !== activePhoto}
-          loading={index === activePhoto ? "eager" : "lazy"}
-          fetchPriority={index === activePhoto ? "high" : "low"}
+          loading={index === 0 ? "eager" : "lazy"}
+          fetchPriority={index === 0 ? "high" : "low"}
           decoding="async"
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 motion-reduce:transition-none ${
             index === activePhoto ? "opacity-100" : "opacity-0"
