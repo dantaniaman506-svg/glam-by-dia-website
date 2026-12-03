@@ -1,5 +1,3 @@
-import hairstyleOnlyPhoto from "@/assets/service-hairstyle-only.webp";
-
 export type PortfolioPhoto = {
   src: string;
   alt: string;
@@ -273,11 +271,7 @@ export const SERVICE_PHOTOS = {
   hairDown: photos.makeupHairDownSoftGlam,
   hairUp: photos.makeupHairUpBridalPortrait,
   makeupOnly: photos.makeupOnlyCleanBg,
-  hairstyleOnly: {
-    ...photos.longWavesBackView,
-    src: hairstyleOnlyPhoto,
-    position: "center top",
-  },
+  hairstyleOnly: { ...photos.longHalfUp, position: "center top" },
   homepageHairstyleOnly: { ...photos.longHalfUp, position: "center top" },
   bridalTrial: photos.bridalTrialSoftGlam,
   bridalMakeupHair: { ...photos.brideWithBouquet, position: "center 45%" },

@@ -459,7 +459,7 @@ describe("App routing", () => {
       ["Makeup & Hair Down", "/images/portfolio/makeup-hair-down-soft-glam.webp"],
       ["Makeup with Hair Up", "/images/portfolio/makeup-hair-up-bridal-portrait.webp"],
       ["Makeup", "/images/portfolio/makeup-only-clean-bg.jpg"],
-      ["Hairstyle", "service-hairstyle-only.webp"],
+      ["Hairstyle", "/images/portfolio/long-half-up.webp"],
       ["Bridal Trial", "/images/portfolio/bridal-trial-soft-glam.webp"],
       ["Bridal Makeup and Hair", "/images/portfolio/bride-with-bouquet.webp"],
     ] as const;
@@ -483,6 +483,7 @@ describe("App routing", () => {
       }
       if (title === "Hairstyle") {
         expect(photo).toHaveStyle({ objectPosition: "center top" });
+        expect(photo).not.toHaveStyle({ transform: "scale(1.4)" });
       }
       if (title === "Bridal Makeup and Hair") {
         expect(photo).toHaveStyle({ objectPosition: "center 45%" });
