@@ -232,6 +232,11 @@ const photos = {
     alt: "Soft-glam makeup with loose blonde waves",
     position: "center 35%",
   },
+  makeupOnlyCleanBg: {
+    src: "/images/portfolio/makeup-only-clean-bg.jpg",
+    alt: "Soft-glam makeup portrait in a white robe",
+    position: "center 28%",
+  },
   heroStraightHairSoftGlam: {
     src: "/images/portfolio/hero-straight-hair-soft-glam.webp",
     alt: "Soft-glam portrait with long, straight brown hair",
@@ -267,7 +272,7 @@ const photos = {
 export const SERVICE_PHOTOS = {
   hairDown: photos.makeupHairDownSoftGlam,
   hairUp: photos.makeupHairUpBridalPortrait,
-  makeupOnly: photos.makeupOnlySoftGlam,
+  makeupOnly: photos.makeupOnlyCleanBg,
   hairstyleOnly: {
     ...photos.longWavesBackView,
     src: hairstyleOnlyPhoto,

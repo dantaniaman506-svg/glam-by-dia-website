@@ -312,7 +312,7 @@ describe("App routing", () => {
     const servicePhotos = [
       ["Makeup with hair down", "/images/portfolio/makeup-hair-down-soft-glam.webp"],
       ["Makeup with hair up", "/images/portfolio/makeup-hair-up-bridal-portrait.webp"],
-      ["Makeup only", "/images/portfolio/makeup-only-soft-glam.webp"],
+      ["Makeup only", "/images/portfolio/makeup-only-clean-bg.jpg"],
       ["Hairstyle only", "service-hairstyle-only.webp"],
     ] as const;
     for (const [service, source] of servicePhotos) {
@@ -448,7 +448,7 @@ describe("App routing", () => {
     const servicePhotoSources = [
       ["Makeup & Hair Down", "/images/portfolio/makeup-hair-down-soft-glam.webp"],
       ["Makeup with Hair Up", "/images/portfolio/makeup-hair-up-bridal-portrait.webp"],
-      ["Makeup", "/images/portfolio/makeup-only-soft-glam.webp"],
+      ["Makeup", "/images/portfolio/makeup-only-clean-bg.jpg"],
       ["Hairstyle", "service-hairstyle-only.webp"],
       ["Bridal Trial", "/images/portfolio/bridal-trial-soft-glam.webp"],
       ["Bridal Makeup and Hair", "/images/portfolio/bride-with-bouquet.webp"],
