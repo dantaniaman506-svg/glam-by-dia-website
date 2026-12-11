@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Instagram } from "lucide-react";
 import { FadeImage } from "@/components/site/FadeImage";
+import { PinterestIcon } from "@/components/site/PinterestIcon";
 import { NAV_LINKS, SITE } from "@/lib/site";
 
 export function Header() {
@@ -120,6 +121,16 @@ export function Header() {
             >
               <Instagram aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
               <span>{SITE.instagramHandle}</span>
+            </a>
+            <a
+              href={SITE.pinterest}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Pinterest profile"
+              className="flex min-h-10 items-center gap-2 rounded-lg px-1 py-1"
+            >
+              <PinterestIcon aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
+              <span>Pinterest</span>
             </a>
           </div>
         </aside>

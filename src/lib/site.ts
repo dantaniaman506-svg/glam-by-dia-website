@@ -10,6 +10,7 @@ export const SITE = {
   address: "52 Oakes Avenue, Clayton South, 3169, Melbourne",
   instagram: "https://www.instagram.com/glam_bydia?psln=MWV3ZGdtMDlnbDU1aA==",
   instagramHandle: "@glam_bydia",
+  pinterest: "https://pin.it/3FKl6pWkb",
   directionsUrl:
     "https://www.google.com/maps/search/?api=1&query=52+Oakes+Avenue%2C+Clayton+South+VIC+3169",
   googleReviewsUrl:

@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { CalendarDays, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { FadeImage } from "@/components/site/FadeImage";
+import { PinterestIcon } from "@/components/site/PinterestIcon";
 import { BOOKING_OPTIONS_PATH, SITE } from "@/lib/site";
 
 const quickLinks = [
   { label: "Instagram", href: SITE.instagram, Icon: Instagram, external: true },
+  { label: "Pinterest", href: SITE.pinterest, Icon: PinterestIcon, external: true },
   { label: "Location", href: SITE.directionsUrl, Icon: MapPin, external: true },
   { label: "Phone", href: SITE.phoneHref, Icon: Phone, external: false },
   { label: "Email", href: SITE.emailHref, Icon: Mail, external: false },

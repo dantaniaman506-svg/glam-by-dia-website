@@ -663,7 +663,7 @@ describe("App routing", () => {
     expect(screen.queryByText(/before 7 AM or after 7 PM/)).not.toBeInTheDocument();
   });
 
-  it("shows compact footer links for Instagram, maps, phone, and email", async () => {
+  it("shows compact footer links for Instagram, Pinterest, maps, phone, and email", async () => {
     render(
       <MemoryRouter initialEntries={["/contact"]}>
         <AppRoutes />
@@ -678,6 +678,11 @@ describe("App routing", () => {
       "href",
       SITE.instagram,
     );
+    const pinterestLink = footerLinks.getByRole("link", { name: "Footer Pinterest" });
+    expect(pinterestLink).toHaveAttribute("href", SITE.pinterest);
+    expect(SITE.pinterest).toBe("https://pin.it/3FKl6pWkb");
+    expect(pinterestLink).toHaveAttribute("target", "_blank");
+    expect(pinterestLink).toHaveAttribute("rel", "noreferrer");
     expect(footerLinks.getByRole("link", { name: "Footer Location" })).toHaveAttribute(
       "href",
       SITE.directionsUrl,
@@ -703,6 +708,10 @@ describe("App routing", () => {
     const instagramLink = await screen.findByRole("link", { name: "Instagram profile" });
     expect(instagramLink).toHaveAttribute("href", SITE.instagram);
     expect(instagramLink.querySelector("svg")).toBeInTheDocument();
+    const pinterestLink = screen.getByRole("link", { name: "Pinterest profile" });
+    expect(pinterestLink).toHaveAttribute("href", SITE.pinterest);
+    expect(pinterestLink).toHaveAttribute("target", "_blank");
+    expect(pinterestLink.querySelector("svg")).toBeInTheDocument();
   });
 
   it("selects a pricing service and smoothly brings the booking form into view", async () => {
