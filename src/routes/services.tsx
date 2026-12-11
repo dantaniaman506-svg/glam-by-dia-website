@@ -1,4 +1,5 @@
-import { Brush, Crown, Flower2, PackageCheck, Sparkles, UsersRound } from "lucide-react";
+import { Brush, Crown, PackageCheck, Sparkles, UsersRound } from "lucide-react";
+import type { SVGProps } from "react";
 import { Link } from "react-router-dom";
 
 import { Footer } from "@/components/site/Footer";
@@ -10,9 +11,27 @@ import { ArrowRight, HairDryerIcon } from "@/components/site/icons";
 import { SERVICES } from "@/lib/site";
 import { SERVICE_PHOTOS_BY_SLUG } from "@/lib/portfolio-images";
 
+function CombIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      aria-hidden="true"
+      data-icon="hair-comb"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <path d="M3.5 7.5h17v4h-17z" />
+      <path d="M6 11.5V17m3-5.5V17m3-5.5V17m3-5.5V17m3-5.5V17" />
+    </svg>
+  );
+}
+
 const serviceIcons = [
   Brush,
-  Flower2,
+  CombIcon,
   Sparkles,
   HairDryerIcon,
   Sparkles,

@@ -65,7 +65,7 @@ function Hero() {
         <p className="eyebrow">Melbourne bridal and special occasion beauty</p>
         <h1 className="heading-display mt-5 text-4xl sm:text-6xl">
           Glam by Dia
-          <span className="text-script mt-1 block text-3xl sm:text-5xl">
+          <span className="text-script script-accent mt-1 block text-balance">
             Makeup &amp; Hair, Made for You
           </span>
         </h1>
@@ -136,6 +136,30 @@ function QuickServiceStrip() {
   );
 }
 
+function SelfMakeupClassCard() {
+  return (
+    <section className="px-3 pt-4 sm:px-6">
+      <div className="mx-auto max-w-5xl">
+        <Reveal>
+          <article className="glass-panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <div className="min-w-0">
+              <h2 className="heading-display text-xl sm:text-2xl">Self-Makeup Class</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/75 sm:text-base">
+                A relaxed one-on-one class to help you feel confident doing your own makeup, using
+                the products you already have.
+              </p>
+            </div>
+            <Link to="/self-makeup-class" className="btn-primary shrink-0">
+              Reserve your lesson
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </article>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function AboutSection() {
   return (
     <section className="px-4 pt-14 sm:px-6 sm:pt-20">
@@ -155,7 +179,7 @@ function AboutSection() {
             <p className="eyebrow">About Us</p>
             <h2 className="heading-display mt-3 text-3xl sm:text-4xl">
               More Than Just
-              <span className="text-script ml-2">Makeup &amp; Hair</span>
+              <span className="text-script script-accent ml-2">Makeup &amp; Hair</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-foreground/80 sm:text-base">
               I&apos;m Diya, the founder of Glam by Dia, a Melbourne-based beauty business
@@ -324,6 +348,7 @@ export default function Home() {
       <main>
         <Hero />
         <QuickServiceStrip />
+        <SelfMakeupClassCard />
         <AboutSection />
         <ServicesSection />
         <FeaturesStrip />

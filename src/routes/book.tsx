@@ -188,7 +188,12 @@ export default function Book() {
 
         <section className="px-3 pt-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
-            <SectionTitle eyebrow="Before you enquire" title="Booking" script="FAQs" />
+            <SectionTitle
+              eyebrow="Before you enquire"
+              title="Booking"
+              script="FAQs"
+              accentFont="display"
+            />
             <Accordion type="single" collapsible className="mt-6 space-y-3">
               {faqs.map(([question, answer], index) => (
                 <AccordionItem

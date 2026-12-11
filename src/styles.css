@@ -133,6 +133,11 @@
   line-height: 1.2;
 }
 
+.script-accent {
+  font-size: 1.3em;
+  line-height: 1.05;
+}
+
 /* ---------- Buttons ---------- */
 @utility btn-primary {
   display: inline-flex;

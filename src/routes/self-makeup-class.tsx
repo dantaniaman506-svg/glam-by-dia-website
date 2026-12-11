@@ -8,11 +8,7 @@ import { Reveal } from "@/components/site/Reveal";
 
 const config: BookingFormConfig = {
   formType: "class",
-  services: [
-    "1-on-1 Masterclass (2.5 hrs - $250)",
-    "Duo Masterclass (Bring a friend - $400)",
-    "Online Consultation (1 hr - $100)",
-  ],
+  services: ["1-on-1 Masterclass (2.5 hrs - $250)", "Duo Masterclass (Bring a friend - $400)"],
   skillsQuestion: "What specific skills or makeup looks do you want to learn?",
 };
 

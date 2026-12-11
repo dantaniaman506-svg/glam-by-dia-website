@@ -88,7 +88,7 @@ describe("App routing", () => {
     ).toBeInTheDocument();
     const hairUpHeading = screen.getByRole("heading", { name: "Makeup with Hair Up" });
     expect(
-      hairUpHeading.closest("article")?.querySelector("svg.lucide-flower-2"),
+      hairUpHeading.closest("article")?.querySelector('svg[data-icon="hair-comb"]'),
     ).toBeInTheDocument();
   });
 
@@ -129,6 +129,23 @@ describe("App routing", () => {
       "href",
       "/services",
     );
+    const classCard = screen.getByRole("heading", { name: "Self-Makeup Class" }).closest("article");
+    expect(classCard).toHaveClass("glass-panel");
+    expect(
+      within(classCard!).getByText(
+        "A relaxed one-on-one class to help you feel confident doing your own makeup, using the products you already have.",
+      ),
+    ).toBeInTheDocument();
+    expect(within(classCard!).getByRole("link", { name: /Reserve your lesson/ })).toHaveAttribute(
+      "href",
+      "/self-makeup-class",
+    );
+    expect(classCard?.querySelector("img")).not.toBeInTheDocument();
+    expect(
+      classCard?.compareDocumentPosition(
+        screen.getByRole("heading", { name: "More Than Just Makeup & Hair" }),
+      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     const serviceSection = screen
       .getByRole("heading", { name: "Bridal & Occasion Beauty" })
       .closest("section");
@@ -249,8 +266,17 @@ describe("App routing", () => {
     expect(
       screen
         .getByRole("heading", { name: "Why Choose Glam by Dia?" })
+        .querySelector(".script-accent"),
+    ).toBeInTheDocument();
+    expect(
+      screen
+        .getByRole("heading", { name: "Why Choose Glam by Dia?" })
         .querySelector(".text-script"),
     ).toHaveTextContent("Glam by Dia?");
+    const aboutHero = screen.getByRole("heading", { name: "Beauty that celebrates you" });
+    expect(aboutHero.querySelector(".text-script")).not.toHaveClass("script-accent");
+    const faqHeading = screen.getByRole("heading", { name: "Frequently Asked Questions" });
+    expect(faqHeading.querySelector(".script-accent")).toHaveTextContent("Questions");
     const reasons = [
       "Experienced and professional beauty artists",
       "Convenient mobile makeup and hairstyling services",
@@ -269,6 +295,29 @@ describe("App routing", () => {
         "We are proud to have been part of thousands of special moments, helping clients look and feel their best. We look forward to being part of yours!",
       ),
     ).toBeInTheDocument();
+  });
+
+  it("uses sentence case for FAQ questions while preserving proper names", async () => {
+    render(
+      <MemoryRouter initialEntries={["/about"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    const questions = [
+      "Is a bridal trial necessary & how does it work?",
+      "Do you charge an early morning fee?",
+      "Do I need to pay a deposit?",
+      "What is your cancellation policy?",
+      "Will my booking be covered by lead artist Diya?",
+      "Why should I choose Glam by Dia?",
+    ];
+    for (const question of questions) {
+      expect(screen.getByRole("button", { name: question })).toBeInTheDocument();
+    }
+    expect(
+      screen.queryByRole("button", { name: "Is a Bridal Trial Necessary & How Does It Work?" }),
+    ).not.toBeInTheDocument();
   });
 
   it("rotates the hero photos and pairs homepage service cards with their photos", async () => {
@@ -538,6 +587,19 @@ describe("App routing", () => {
     expect(within(section!).getAllByRole("article")).toHaveLength(3);
   });
 
+  it("renders Booking FAQs in the serif display font with the existing pink accent", async () => {
+    render(
+      <MemoryRouter initialEntries={["/book"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    const heading = await screen.findByRole("heading", { name: "Booking FAQs" });
+    const accent = heading.querySelector("span");
+    expect(accent).toHaveClass("font-display", "text-primary");
+    expect(accent).not.toHaveClass("text-script", "script-accent");
+  });
+
   it("shows class contact fields on separate rows and omits wedding notes", async () => {
     render(
       <MemoryRouter initialEntries={["/self-makeup-class"]}>
@@ -556,6 +618,14 @@ describe("App routing", () => {
     expect(phoneLabel.parentElement?.parentElement).toHaveClass("sm:grid-cols-1");
     expect(screen.queryByText("Anything else we should know?")).not.toBeInTheDocument();
     expect(screen.queryByPlaceholderText(/Wedding party size/)).not.toBeInTheDocument();
+    const classServiceSelect = screen.getByRole("combobox", {
+      name: "Which service would you like?",
+    }) as HTMLSelectElement;
+    expect(Array.from(classServiceSelect.options, (option) => option.textContent?.trim())).toEqual([
+      "Select a service…",
+      "1-on-1 Masterclass (2.5 hrs - $250)",
+      "Duo Masterclass (Bring a friend - $400)",
+    ]);
   });
 
   it("uses the requested travel fee, early start, and deposit wording", async () => {

@@ -163,7 +163,7 @@ export const FAQS = [
     a: "The Glam by Dia team only use top-end professional brands such as Dior, Armani, Charlotte Tilbury, MAC, Rare Beauty, Huda Beauty, Fenty Beauty, Too Faced and NARS.",
   },
   {
-    q: "Is a Bridal Trial Necessary & How Does It Work?",
+    q: "Is a bridal trial necessary & how does it work?",
     a: "While a bridal trial is not compulsory, we highly recommend it to help you feel confident and prepared for your wedding day.\n\nA trial gives you the opportunity to meet your artist, discuss your preferred style and try out your desired makeup and hairstyle before the big day. It's also the perfect time to share inspiration photos, discuss your preferences and make any adjustments to achieve your desired look.\n\nNot sure what style you want? No worries! Our experienced artists will guide you through the process, offer professional recommendations and help you find a look that complements your features, outfit and personal style.\n\nOur goal is to ensure you feel comfortable, confident and beautiful on your special day.",
   },
   {
@@ -183,11 +183,11 @@ export const FAQS = [
     a: "We operate 365 days a year to deliver a 5-star hair and makeup experience from anywhere. If you wish to schedule one of our expert artists before 6 AM or after 7 PM, we require a $50 after-hours fee for our artist.",
   },
   {
-    q: "Do You Charge an Early Morning Fee?",
+    q: "Do you charge an early morning fee?",
     a: "Yes! An early morning fee of $50 per artist applies to appointments scheduled before 6:00 AM. This helps cover the additional arrangements required for early morning bookings.",
   },
   {
-    q: "Do I Need to Pay a Deposit?",
+    q: "Do I need to pay a deposit?",
     a: "Yes, a deposit is required to secure your booking. Your appointment will only be officially confirmed once the deposit has been received.\n\nThe remaining balance can be paid closer to your appointment, as outlined in your booking confirmation.",
   },
   {
@@ -195,15 +195,15 @@ export const FAQS = [
     a: "Absolutely! We welcome group bookings and can accommodate large bridal parties, wedding guests and special occasion groups.\n\nOur team of experienced makeup artists and hairstylists can work together to ensure everyone is ready on time.\n\nFor larger bookings, we recommend contacting us as early as possible so we can allocate the right number of artists, coordinate schedules and ensure a smooth and enjoyable experience for everyone.",
   },
   {
-    q: "What Is Your Cancellation Policy?",
+    q: "What is your cancellation policy?",
     a: "• Your booking is confirmed once the deposit has been received.\n• Deposits are non-refundable for cancellations made within 14 days of the appointment.\n• The remaining balance must be paid at least 7 days before your booking date.",
   },
   {
-    q: "Will My Booking Be Covered by Lead Artist Diya?",
+    q: "Will my booking be covered by lead artist Diya?",
     a: "We always aim to have our lead artist, Diya, personally attend your booking. However, if she is unavailable, don't worry! Your booking will be assigned to one of our highly talented and experienced artists, in consultation with you, to ensure you receive the same professional service and quality you expect from Glam by Dia.",
   },
   {
-    q: "Why Should I Choose Glam by Dia?",
+    q: "Why should I choose Glam by Dia?",
     a: "At Glam by Dia, we combine professional expertise, creativity and personalised service to make every beauty experience special.\n\n• Experienced Artists: A talented team with over 10 years of industry experience.\n• Personalised Looks: Makeup and hairstyling tailored to your features, preferences and occasion.\n• Mobile Convenience: We travel to your preferred location across Melbourne and Australia.\n• Quality & Attention to Detail: We focus on delivering beautiful, polished and consistent results.\n• Flexible Team: Multiple artists are available to accommodate individual and large group bookings.\n• Client-Focused Service: From your first enquiry to your special day, we prioritise clear communication and a seamless experience.\n\nAt Glam by Dia, our goal is simple: to make you look beautiful, feel confident and enjoy every moment of your special occasion.",
   },
 ] as const;

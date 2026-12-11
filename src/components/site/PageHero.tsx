@@ -54,12 +54,14 @@ export function SectionTitle({
   title,
   script,
   scriptSize = "default",
+  accentFont = "script",
   align = "center",
 }: {
   eyebrow?: string;
   title: string;
   script?: string;
   scriptSize?: "default" | "large";
+  accentFont?: "script" | "display";
   align?: "center" | "left";
 }) {
   return (
@@ -75,9 +77,15 @@ export function SectionTitle({
         {title}
         {script ? (
           <span
-            className={`text-script ${
-              scriptSize === "large" ? "text-[2.3rem] leading-none sm:text-6xl" : "sm:text-4xl"
-            }`}
+            className={
+              accentFont === "display"
+                ? "font-display text-primary"
+                : `text-script ${
+                    scriptSize === "large"
+                      ? "text-[2.3rem] leading-none sm:text-6xl"
+                      : "script-accent"
+                  }`
+            }
           >
             {" "}
             {script}
