@@ -2,6 +2,7 @@ import { Brush, Crown, PackageCheck, Sparkles, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Footer } from "@/components/site/Footer";
+import { FadeImage } from "@/components/site/FadeImage";
 import { Header } from "@/components/site/Header";
 import { PageHero, SectionTitle, CtaBanner } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -24,13 +25,15 @@ const serviceIcons = [
 function ServiceIcon({ icon }: { icon: (typeof serviceIcons)[number] }) {
   if (icon === "hair-comb-image") {
     return (
-      <img
-        src="/images/hair-comb-icon.png"
+      <FadeImage
+        src="/images/hair-comb-icon.webp"
         alt=""
         aria-hidden="true"
         data-icon="hair-comb"
         className="h-8 w-8 object-contain"
-        loading="lazy"
+        loading="eager"
+        fetchPriority="low"
+        decoding="async"
         draggable="false"
       />
     );

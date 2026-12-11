@@ -32,21 +32,11 @@ const reviews = [
   },
 ] as const;
 
-function ReviewCard({
-  name,
-  quote,
-  duplicate = false,
-}: (typeof reviews)[number] & {
-  duplicate?: boolean;
-}) {
+function ReviewCard({ name, quote }: (typeof reviews)[number]) {
   return (
-    <a
-      href={SITE.googleReviewsUrl}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`Google review from ${name}; open Glam by Dia on Google Maps`}
-      tabIndex={duplicate ? -1 : undefined}
-      className="flex h-[15.5rem] w-[min(84vw,22rem)] shrink-0 flex-col rounded-[1.6rem] border border-primary/10 bg-white p-5 text-left shadow-[0_16px_38px_-27px_rgba(120,58,82,0.48)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_46px_-24px_rgba(120,58,82,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:p-6"
+    <article
+      aria-label={`Google review from ${name}`}
+      className="flex h-[15.5rem] w-[min(84vw,22rem)] shrink-0 flex-col rounded-[1.6rem] border border-primary/10 bg-white p-5 text-left shadow-[0_16px_38px_-27px_rgba(120,58,82,0.48)] sm:p-6"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-0.5" role="img" aria-label="5 out of 5 stars">
@@ -66,12 +56,8 @@ function ReviewCard({
       <p className="mt-4 flex-1 overflow-hidden text-sm leading-6 text-foreground/85">“{quote}”</p>
       <div className="mt-3 flex items-center justify-between gap-2 border-t border-primary/10 pt-3">
         <span className="min-w-0 truncate text-sm font-medium text-plum">{name}</span>
-        <span className="flex shrink-0 items-center gap-1 text-xs text-primary">
-          View on Maps
-          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-        </span>
       </div>
-    </a>
+    </article>
   );
 }
 
@@ -98,7 +84,7 @@ export function GoogleReviewsMarquee() {
       <div
         className="review-marquee mt-6"
         role="region"
-        aria-label="Google review excerpts; each card opens the Glam by Dia Google Maps listing"
+        aria-label="Google review excerpts"
         aria-live="off"
       >
         <div className="review-track">

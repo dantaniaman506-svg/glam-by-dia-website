@@ -1,3 +1,5 @@
+import { FadeImage } from "@/components/site/FadeImage";
+
 export function BlankImageSlot({
   label,
   className = "",
@@ -20,11 +22,13 @@ export function BlankImageSlot({
         tone === "lightGrey" ? "bg-[#e3dfe1]" : "bg-white"
       } ${className}`}
     >
-      <img
+      <FadeImage
         src={image}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
       />
     </div>
   );

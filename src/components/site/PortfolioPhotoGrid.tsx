@@ -1,4 +1,5 @@
 import type { PortfolioPhoto } from "@/lib/portfolio-images";
+import { FadeImage } from "@/components/site/FadeImage";
 
 export function PortfolioPhotoGrid({
   photos,
@@ -20,7 +21,7 @@ export function PortfolioPhotoGrid({
           key={photo.src}
           className={`overflow-hidden rounded-2xl bg-white ring-1 ring-white/70 ${photoClassName}`}
         >
-          <img
+          <FadeImage
             src={photo.src}
             alt={photo.alt}
             loading={loading}

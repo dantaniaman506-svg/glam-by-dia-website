@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Instagram } from "lucide-react";
+import { FadeImage } from "@/components/site/FadeImage";
 import { NAV_LINKS, SITE } from "@/lib/site";
 
 export function Header() {
@@ -40,12 +41,15 @@ export function Header() {
             aria-label="Glam by Dia home"
             className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
           >
-            <img
+            <FadeImage
               src="/images/brand-logo.webp"
               alt="Glam by Dia logo"
               width={523}
               height={477}
               className="block h-[4.9rem] w-[5.4rem] object-contain saturate-[0.7] drop-shadow-[0_3px_8px_rgba(95,64,75,0.16)] sm:h-[5.8rem] sm:w-[6.3rem]"
+              loading="eager"
+              fetchPriority="low"
+              decoding="async"
             />
           </Link>
         </div>
@@ -64,12 +68,14 @@ export function Header() {
           className={`absolute left-0 top-0 flex h-full w-[300px] max-w-[85vw] flex-col gap-1 overflow-y-auto rounded-r-3xl bg-white/95 p-6 pt-8 shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}
         >
           <div className="mb-4 flex items-center justify-between">
-            <img
+            <FadeImage
               src="/images/brand-logo.webp"
               alt="Glam by Dia"
               width={523}
               height={477}
               className="h-16 w-[70px] object-contain saturate-[0.7]"
+              loading="lazy"
+              decoding="async"
             />
             <button
               onClick={() => setOpen(false)}

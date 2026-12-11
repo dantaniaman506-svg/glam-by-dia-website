@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { CalendarDays, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { FadeImage } from "@/components/site/FadeImage";
 import { BOOKING_OPTIONS_PATH, SITE } from "@/lib/site";
 
 const quickLinks = [
@@ -192,12 +193,14 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/60 bg-white/55 px-5 py-4 text-center backdrop-blur-sm sm:px-6 sm:py-5">
-          <img
+          <FadeImage
             src="/images/brand-logo.webp"
             alt="Glam by Dia"
             width={523}
             height={477}
             className="mx-auto h-[4.5rem] w-20 object-contain saturate-[0.7] drop-shadow-sm sm:h-[5rem] sm:w-24"
+            loading="lazy"
+            decoding="async"
           />
           <p className="mt-1 text-[0.7rem] tracking-wide text-muted-foreground">{SITE.tagline}</p>
         </div>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Footer } from "@/components/site/Footer";
+import { FadeImage } from "@/components/site/FadeImage";
 import { Header } from "@/components/site/Header";
 import { PageHero, SectionTitle, CtaBanner } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -115,7 +116,7 @@ export default function About() {
               </div>
             </div>
             <div className="relative order-1 mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border border-primary/15 bg-white lg:order-2 lg:max-w-none">
-              <img
+              <FadeImage
                 src="/images/diya-founder.webp"
                 alt="Diya, founder of Glam by Dia"
                 loading="lazy"

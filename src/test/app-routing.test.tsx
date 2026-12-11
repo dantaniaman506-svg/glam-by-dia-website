@@ -88,9 +88,15 @@ describe("App routing", () => {
     ).toBeInTheDocument();
     const hairUpHeading = screen.getByRole("heading", { name: "Makeup with Hair Up" });
     const combImage = hairUpHeading.closest("article")?.querySelector('img[data-icon="hair-comb"]');
-    expect(combImage).toHaveAttribute("src", "/images/hair-comb-icon.png");
+    expect(combImage).toHaveAttribute("src", "/images/hair-comb-icon.webp");
     expect(combImage).toHaveAttribute("alt", "");
     expect(combImage).toHaveAttribute("aria-hidden", "true");
+    expect(combImage).toHaveAttribute("loading", "eager");
+    expect(combImage).toHaveAttribute("decoding", "async");
+    expect(combImage).toHaveAttribute("data-image-loaded", "false");
+    fireEvent.load(combImage!);
+    await waitFor(() => expect(combImage).toHaveAttribute("data-image-loaded", "true"));
+    expect(combImage).toHaveClass("image-fade-loaded");
   });
 
   it("keeps the temporarily disabled gift card page unavailable", async () => {
@@ -548,7 +554,7 @@ describe("App routing", () => {
     }
   });
 
-  it("shows only supplied Google review excerpts and links every card to Maps", async () => {
+  it("shows supplied review excerpts and sends the Google button to the provided search link", async () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <AppRoutes />
@@ -558,25 +564,33 @@ describe("App routing", () => {
     const reviewsRegion = await screen.findByRole("region", {
       name: /Google review excerpts/,
     });
-    const reviewLinks = within(reviewsRegion).getAllByRole("link", {
+    const reviewCards = within(reviewsRegion).getAllByRole("article", {
       name: /Google review from/,
     });
 
-    expect(reviewLinks).toHaveLength(6);
-    expect(reviewLinks[0]).toHaveAttribute("href", SITE.googleReviewsUrl);
-    expect(reviewLinks[0]).toHaveTextContent(/comfortable throughout the whole appointment/);
-    expect(reviewLinks[1]).toHaveTextContent(/amazing job doing my make up/);
-    expect(reviewLinks[2]).toHaveTextContent(/40th birthday/);
-    expect(reviewLinks[3]).toHaveTextContent(/very natural, fresh/);
-    expect(reviewLinks[4]).toHaveTextContent(/Absolute perfection/);
-    expect(reviewLinks[5]).toHaveTextContent(/went above and beyond/);
-    expect(reviewLinks.some((link) => link.textContent?.includes("Thank you so much"))).toBe(false);
+    expect(reviewCards).toHaveLength(6);
+    expect(reviewCards[0]).toHaveTextContent(/comfortable throughout the whole appointment/);
+    expect(reviewCards[1]).toHaveTextContent(/amazing job doing my make up/);
+    expect(reviewCards[2]).toHaveTextContent(/40th birthday/);
+    expect(reviewCards[3]).toHaveTextContent(/very natural, fresh/);
+    expect(reviewCards[4]).toHaveTextContent(/Absolute perfection/);
+    expect(reviewCards[5]).toHaveTextContent(/went above and beyond/);
+    expect(reviewCards.some((card) => card.textContent?.includes("Thank you so much"))).toBe(false);
+    expect(within(reviewsRegion).queryAllByRole("link")).toHaveLength(0);
+    expect(within(reviewsRegion).queryByText("View on Maps")).not.toBeInTheDocument();
     const starRatings = within(reviewsRegion).getAllByRole("img", { name: "5 out of 5 stars" });
     expect(starRatings).toHaveLength(6);
     expect(starRatings[0]?.querySelector("svg")).toHaveClass("fill-[#e0ad24]");
-    expect(
-      screen.getByRole("link", { name: "Read all Glam by Dia reviews on Google" }),
-    ).toHaveTextContent("Read all on Google");
+    const readReviewsLink = screen.getByRole("link", {
+      name: "Read all Glam by Dia reviews on Google",
+    });
+    expect(readReviewsLink).toHaveTextContent("Read all on Google");
+    expect(readReviewsLink).toHaveAttribute("href", SITE.googleReviewsUrl);
+    expect(readReviewsLink).toHaveAttribute("target", "_blank");
+    expect(readReviewsLink).toHaveAttribute("rel", "noreferrer");
+    expect(SITE.googleReviewsUrl).toBe(
+      "https://www.google.com/search?q=glam+by+dia+australia&client=ms-android-oppo-rvo3&hs=aSpB&sca_esv=b20d2b730f9a0a8a&biw=360&bih=663&sxsrf=AKL5yDg7M4GFqU-xHK5QVJ4HcsgEvUnfg%3A1796983881257&ei=Scwba5KVD4OlhvcPlM-1sQo&oq=Glam+by+Dia++aus&gs_lp=EhNtb2JpbGUtZ3dzLXdpei1zZXJwIhBHbGFtIGJ5IERpYSAgYXVzKgUIABigATIFECEYoAEyBRAhGKABMgUQIRigATIFEAAY7wUyCBAAGIAEGKIEMgUQABjvBTIFEAAY7wVI0U1Q2h1YmUVwA3gBkAEAmAHeAaABuQ-qAQUwLjguM7gBAcgBAPgBAZgCC6ACmw3CAgoQABhHGNYEGLADwgIXEC4Y3AYYuAYY2gYY2AIYyAMYsAPYAQHCAgQQIxgnwgIFEAAYgATCAgYQABgWGB7CAgsQABiABBiKBRiGA8ICBxAAGIAEGA3CAgYQABgeGA3CAggQABgFGB4YDZgDAIgGAZAGDroGBAgBGBmSBwUzLjUuM6AHjjqyBwUwLjUuM7gH2gzCBwcyLTEuMi44yAf1AYAIAQ&sclient=mobile-gws-wiz-serp#ebo=0",
+    );
     expect(
       screen.queryByText(/A few real review excerpts, shared by Glam by Dia clients/),
     ).toBeNull();

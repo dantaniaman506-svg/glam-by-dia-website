@@ -72,7 +72,7 @@ export function HeroPhotoCarousel({
           fetchPriority={index === 0 ? "high" : "low"}
           decoding="async"
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 motion-reduce:transition-none ${
-            index === activePhoto ? "opacity-100" : "opacity-0"
+            index === activePhoto && readyPhotos.has(photo.src) ? "opacity-100" : "opacity-0"
           }`}
           style={{ objectPosition: photo.position ?? "center" }}
           onLoad={() =>

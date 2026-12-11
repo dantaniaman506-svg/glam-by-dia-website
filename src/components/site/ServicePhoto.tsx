@@ -1,4 +1,5 @@
 import type { PortfolioPhoto } from "@/lib/portfolio-images";
+import { FadeImage } from "@/components/site/FadeImage";
 
 export function ServicePhoto({
   photo,
@@ -18,16 +19,14 @@ export function ServicePhoto({
   cropBottom?: boolean;
 }) {
   const image = (
-    <img
+    <FadeImage
       src={photo.src}
       alt={decorative ? "" : photo.alt}
       aria-hidden={decorative ? true : undefined}
       loading={loading}
       fetchPriority={loading === "eager" ? "low" : "auto"}
       decoding="async"
-      className={
-        zoom || cropBottom ? "h-full w-full object-cover" : `object-cover ${className}`
-      }
+      className={zoom || cropBottom ? "h-full w-full object-cover" : `object-cover ${className}`}
       style={{
         objectPosition: photo.position ?? "center",
         ...(zoom
