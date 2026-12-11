@@ -13,7 +13,7 @@ export const SITE = {
   directionsUrl:
     "https://www.google.com/maps/search/?api=1&query=52+Oakes+Avenue%2C+Clayton+South+VIC+3169",
   googleReviewsUrl:
-    "https://www.google.com/search?q=glam+by+dia+australia&client=ms-android-oppo-rvo3&hs=aSpB&sca_esv=b20d2b730f9a0a8a&biw=360&bih=663&sxsrf=AKL5yDg7M4GFqU-xHK5QVJ4HcsgEvUnfg%3A1796983881257&ei=Scwba5KVD4OlhvcPlM-1sQo&oq=Glam+by+Dia++aus&gs_lp=EhNtb2JpbGUtZ3dzLXdpei1zZXJwIhBHbGFtIGJ5IERpYSAgYXVzKgUIABigATIFECEYoAEyBRAhGKABMgUQIRigATIFEAAY7wUyCBAAGIAEGKIEMgUQABjvBTIFEAAY7wVI0U1Q2h1YmUVwA3gBkAEAmAHeAaABuQ-qAQUwLjguM7gBAcgBAPgBAZgCC6ACmw3CAgoQABhHGNYEGLADwgIXEC4Y3AYYuAYY2gYY2AIYyAMYsAPYAQHCAgQQIxgnwgIFEAAYgATCAgYQABgWGB7CAgsQABiABBiKBRiGA8ICBxAAGIAEGA3CAgYQABgeGA3CAggQABgFGB4YDZgDAIgGAZAGDroGBAgBGBmSBwUzLjUuM6AHjjqyBwUwLjUuM7gH2gzCBwcyLTEuMi44yAf1AYAIAQ&sclient=mobile-gws-wiz-serp#ebo=0",
+    "https://www.google.com/search?client=ms-android-oppo-rvo3&hs=C89q&sca_esv=b20d2b730f9a0a8a&biw=360&bih=663&sxsrf=AKL5yDhkuVcp379_k6dQIKCl5JeszDXrGQ:1796985064404&kgmid=/g/11yfylr0s8&q=Glam+by+Dia+%7C+Melbourne+Mobile+Bridal+Makeup+%26+Hair&shem=dlvs1,epsd1,ltae,rimspwouoe&shndl=30&source=sh/x/loc/uni/m1/2&kgs=3a7fd603752d9485&utm_source=dlvs1,epsd1,ltae,rimspwouoe,sh/x/loc/uni/m1/2#ebo=0",
 } as const;
 
 export const BOOKING_OPTIONS_PATH = "/booking-options";
