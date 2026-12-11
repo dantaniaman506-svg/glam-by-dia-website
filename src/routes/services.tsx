@@ -1,5 +1,4 @@
 import { Brush, Crown, PackageCheck, Sparkles, UsersRound } from "lucide-react";
-import type { SVGProps } from "react";
 import { Link } from "react-router-dom";
 
 import { Footer } from "@/components/site/Footer";
@@ -11,34 +10,35 @@ import { ArrowRight, HairDryerIcon } from "@/components/site/icons";
 import { SERVICES } from "@/lib/site";
 import { SERVICE_PHOTOS_BY_SLUG } from "@/lib/portfolio-images";
 
-function CombIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      aria-hidden="true"
-      data-icon="hair-comb"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      viewBox="0 0 24 24"
-      {...props}
-    >
-      <path d="M3.5 7.5h17v4h-17z" />
-      <path d="M6 11.5V17m3-5.5V17m3-5.5V17m3-5.5V17m3-5.5V17" />
-    </svg>
-  );
-}
-
 const serviceIcons = [
   Brush,
-  CombIcon,
+  "hair-comb-image",
   Sparkles,
   HairDryerIcon,
   Sparkles,
   Crown,
   UsersRound,
   PackageCheck,
-];
+] as const;
+
+function ServiceIcon({ icon }: { icon: (typeof serviceIcons)[number] }) {
+  if (icon === "hair-comb-image") {
+    return (
+      <img
+        src="/images/hair-comb-icon.png"
+        alt=""
+        aria-hidden="true"
+        data-icon="hair-comb"
+        className="h-8 w-8 object-contain"
+        loading="lazy"
+        draggable="false"
+      />
+    );
+  }
+
+  const Icon = icon;
+  return <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} />;
+}
 
 export default function Services() {
   const directServices = SERVICES.filter((service) => service.bookingType === "direct");
@@ -74,7 +74,7 @@ export default function Services() {
                       ) : null}
                       <div className="flex items-start justify-between gap-4">
                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-primary ring-1 ring-primary/10 shadow-sm">
-                          <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} />
+                          <ServiceIcon icon={Icon} />
                         </span>
                         <span className="font-display text-xl font-semibold text-plum">
                           {service.price}
@@ -125,7 +125,7 @@ export default function Services() {
                       ) : null}
                       <div className="flex items-start justify-between gap-4">
                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-primary ring-1 ring-primary/10 shadow-sm">
-                          <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} />
+                          <ServiceIcon icon={Icon} />
                         </span>
                         <span className="font-display text-lg font-semibold text-plum">
                           {service.price}

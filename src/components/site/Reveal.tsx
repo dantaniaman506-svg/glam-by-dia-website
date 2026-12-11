@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** Fades + lifts children in the first time they scroll into view. */
+/** Clears a soft blur and lift the first time children scroll into view. */
 export function Reveal({
   children,
   className = "",

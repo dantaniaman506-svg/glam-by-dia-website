@@ -87,9 +87,10 @@ describe("App routing", () => {
       hairstyleHeading.closest("article")?.querySelector('svg[data-icon="hair-dryer"]'),
     ).toBeInTheDocument();
     const hairUpHeading = screen.getByRole("heading", { name: "Makeup with Hair Up" });
-    expect(
-      hairUpHeading.closest("article")?.querySelector('svg[data-icon="hair-comb"]'),
-    ).toBeInTheDocument();
+    const combImage = hairUpHeading.closest("article")?.querySelector('img[data-icon="hair-comb"]');
+    expect(combImage).toHaveAttribute("src", "/images/hair-comb-icon.png");
+    expect(combImage).toHaveAttribute("alt", "");
+    expect(combImage).toHaveAttribute("aria-hidden", "true");
   });
 
   it("keeps the temporarily disabled gift card page unavailable", async () => {
