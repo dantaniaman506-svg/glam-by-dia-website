@@ -112,6 +112,13 @@ describe("App routing", () => {
       </MemoryRouter>,
     );
 
+    const homeHero = await screen.findByRole("heading", { level: 1 });
+    const homeHeroScript = homeHero.querySelector(".text-script");
+    expect(homeHeroScript).toHaveClass("text-3xl", "sm:text-5xl");
+    expect(homeHeroScript).not.toHaveClass("script-accent", "text-balance");
+    const homeAboutHeading = screen.getByRole("heading", { name: /More Than Just/ });
+    expect(homeAboutHeading.querySelector(".text-script")).not.toHaveClass("script-accent");
+
     expect(
       await screen.findByRole("link", { name: "View Makeup with hair down service" }),
     ).toBeInTheDocument();
