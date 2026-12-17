@@ -75,6 +75,12 @@ For the Services page, use a hair-dryer icon for Hairstyle and crop the Bridal M
 
 **How to apply:** keep the existing service image ratio; change only the Hairstyle icon and the Bridal Makeup and Hair image position.
 
+Use the client-supplied pink comb illustration instead of a flower icon for the Makeup with Hair Up service on the homepage and Services page.
+
+**Why:** the user supplied this comb illustration and explicitly asked to replace the flower icon with it.
+
+**How to apply:** use the supplied comb artwork in both service icon badges and preserve the current pink styling and badge sizing.
+
 Use a flat #fcdee3 site background with no floral or watercolor decoration, while keeping the existing pink colors for text, buttons and other controls.
 
 **Why:** the client explicitly rejected the leaf and flower background artwork and requested a single background color.

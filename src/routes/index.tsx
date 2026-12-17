@@ -1,8 +1,9 @@
-import { Brush, Flower2, Sparkles } from "lucide-react";
+import { Brush, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Footer } from "@/components/site/Footer";
 import { GoogleReviewsMarquee } from "@/components/site/GoogleReviewsMarquee";
+import { HairCombIcon } from "@/components/site/HairCombIcon";
 import { HeroPhotoCarousel } from "@/components/site/HeroPhotoCarousel";
 import { Header } from "@/components/site/Header";
 import { PortfolioPhotoGrid } from "@/components/site/PortfolioPhotoGrid";
@@ -229,7 +230,7 @@ function GalleryShowcase() {
 
 function ServicesSection() {
   const services = SERVICES.filter((service) => service.bookingType === "direct");
-  const icons = [Brush, Flower2, Sparkles, HairDryerIcon];
+  const icons = [Brush, "hair-comb-image", Sparkles, HairDryerIcon] as const;
 
   return (
     <section className="px-3 pt-14 sm:px-6 sm:pt-20">
@@ -250,7 +251,11 @@ function ServicesSection() {
                   className="glass-panel group flex h-full min-h-44 items-start gap-4 p-5 transition hover:-translate-y-1 sm:p-6"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-                    <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.6} />
+                    {Icon === "hair-comb-image" ? (
+                      <HairCombIcon className="h-6 w-6 object-contain" />
+                    ) : (
+                      <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.6} />
+                    )}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline justify-between gap-2">

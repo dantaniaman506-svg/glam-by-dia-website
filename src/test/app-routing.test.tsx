@@ -166,7 +166,14 @@ describe("App routing", () => {
     const hairstyleLink = within(serviceSection!).getByRole("link", { name: /Hairstyle/ });
     expect(hairstyleLink.querySelector('svg[data-icon="hair-dryer"]')).toBeInTheDocument();
     const hairUpCard = within(serviceSection!).getByRole("link", { name: /Makeup with Hair Up/ });
-    expect(hairUpCard.querySelector("svg.lucide-flower-2")).toBeInTheDocument();
+    const hairCombIcon = hairUpCard.querySelector('img[data-icon="hair-comb"]');
+    expect(hairCombIcon).toHaveAttribute("src", "/images/hair-comb-icon.webp");
+    expect(hairCombIcon).toHaveAttribute("alt", "");
+    expect(hairCombIcon).toHaveAttribute("aria-hidden", "true");
+    expect(hairCombIcon).toHaveAttribute("loading", "eager");
+    expect(hairCombIcon).toHaveAttribute("decoding", "async");
+    fireEvent.load(hairCombIcon!);
+    await waitFor(() => expect(hairCombIcon).toHaveAttribute("data-image-loaded", "true"));
     expect(within(serviceSection!).getByRole("link", { name: "Book Now" })).toHaveAttribute(
       "href",
       "/book",
