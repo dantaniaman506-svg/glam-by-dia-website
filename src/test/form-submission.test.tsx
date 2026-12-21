@@ -190,7 +190,7 @@ describe("website form submissions", () => {
     expect(getDraftBody(draft)).toContain("Skills to learn: Everyday eye makeup");
   });
 
-  it("does not open an email draft when saving the enquiry fails", async () => {
+  it("offers a prefilled email draft when saving the enquiry fails", async () => {
     const openEmailDraft = mockEmailHandoff();
     vi.spyOn(formSubmission, "saveFormSubmission").mockRejectedValueOnce(new Error("unavailable"));
     render(<InquiryForm />);
@@ -211,8 +211,37 @@ describe("website form submissions", () => {
     submitForm("Open email app");
 
     await waitFor(() =>
-      expect(screen.getByRole("alert")).toHaveTextContent("We couldn't save your message."),
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "We couldn't save your message to the spreadsheet.",
+      ),
     );
     expect(openEmailDraft).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Try saving again" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("link", { name: /Open prefilled email draft anyway/ }));
+    expect(openEmailDraft).toHaveBeenCalledOnce();
+    expect(openEmailDraft.mock.calls[0]?.[0]).toContain("mailto:dantaniaman506@gmail.com?");
+  });
+
+  it("lets a booking customer open a prefilled email if the Sheet save fails", async () => {
+    const openEmailDraft = mockEmailHandoff();
+    vi.spyOn(formSubmission, "saveFormSubmission").mockRejectedValueOnce(new Error("unavailable"));
+    render(<BookingForm config={beautyConfig} />);
+    fillBookingContactDetails();
+    fireEvent.change(screen.getByRole("combobox", { name: "Which service would you like?" }), {
+      target: { value: "Makeup & Hair Up ($220)" },
+    });
+    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
+    submitForm("Continue to Email");
+
+    await waitFor(() =>
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "We couldn't save your request to the spreadsheet.",
+      ),
+    );
+    expect(openEmailDraft).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("link", { name: /Open prefilled email draft anyway/ }));
+    expect(openEmailDraft).toHaveBeenCalledOnce();
+    expect(openEmailDraft.mock.calls[0]?.[0]).toContain("mailto:dantaniaman506@gmail.com?");
   });
 });

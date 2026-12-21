@@ -17,6 +17,7 @@ export function InquiryForm() {
   });
   const [error, setError] = useState("");
   const [emailDraftUrl, setEmailDraftUrl] = useState("");
+  const [fallbackEmailDraftUrl, setFallbackEmailDraftUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const update = (values: Partial<BookingInput>) =>
@@ -26,6 +27,7 @@ export function InquiryForm() {
     event.preventDefault();
     if (isSubmitting) return;
     setError("");
+    setFallbackEmailDraftUrl("");
     if (
       !form.fullName?.trim() ||
       !form.phone?.trim() ||
@@ -63,7 +65,10 @@ export function InquiryForm() {
       setEmailDraftUrl(emailDraftUrl);
       openEmailDraft(emailDraftUrl);
     } catch {
-      setError("We couldn't save your message. Please try again or email Dia directly.");
+      setFallbackEmailDraftUrl(emailDraftUrl);
+      setError(
+        "We couldn't save your message to the spreadsheet. You can still open the prefilled email draft below.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -181,10 +186,29 @@ export function InquiryForm() {
           <a className="font-semibold underline underline-offset-2" href={SITE.emailHref}>
             Email Dia
           </a>
+          {fallbackEmailDraftUrl ? (
+            <>
+              .{" "}
+              <a
+                className="font-semibold underline underline-offset-2"
+                href={fallbackEmailDraftUrl}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openEmailDraft(fallbackEmailDraftUrl);
+                }}
+              >
+                Open prefilled email draft anyway (not saved to the sheet)
+              </a>
+            </>
+          ) : null}
         </p>
       ) : null}
       <button type="submit" className="btn-primary min-h-11 w-full" disabled={isSubmitting}>
-        {isSubmitting ? "Saving message…" : "Open email app"}
+        {isSubmitting
+          ? "Saving message…"
+          : fallbackEmailDraftUrl
+            ? "Try saving again"
+            : "Open email app"}
       </button>
       <p className="text-center text-xs text-muted-foreground">
         Your details are saved when you submit this form. Sending the email still requires you to

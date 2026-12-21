@@ -91,6 +91,7 @@ export function BookingForm({
   );
   const [error, setError] = useState<string | null>(null);
   const [emailDraftUrl, setEmailDraftUrl] = useState("");
+  const [fallbackEmailDraftUrl, setFallbackEmailDraftUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -128,6 +129,7 @@ export function BookingForm({
     e.preventDefault();
     if (isSubmitting) return;
     setError(null);
+    setFallbackEmailDraftUrl("");
     if (config.services.length > 0 && !state.service?.trim()) {
       setError("Please choose a service before continuing.");
       return;
@@ -184,7 +186,10 @@ export function BookingForm({
       setEmailDraftUrl(emailDraftUrl);
       openEmailDraft(emailDraftUrl);
     } catch {
-      setError("We couldn't save your request. Please try again or email Dia directly.");
+      setFallbackEmailDraftUrl(emailDraftUrl);
+      setError(
+        "We couldn't save your request to the spreadsheet. You can still open the prefilled email draft below.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -467,11 +472,30 @@ export function BookingForm({
           <a className="font-semibold underline underline-offset-2" href={SITE.emailHref}>
             email Dia
           </a>
+          {fallbackEmailDraftUrl ? (
+            <>
+              .{" "}
+              <a
+                className="font-semibold underline underline-offset-2"
+                href={fallbackEmailDraftUrl}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openEmailDraft(fallbackEmailDraftUrl);
+                }}
+              >
+                Open prefilled email draft anyway (not saved to the sheet)
+              </a>
+            </>
+          ) : null}
         </p>
       ) : null}
 
       <button type="submit" className="btn-primary min-h-11 w-full" disabled={isSubmitting}>
-        {isSubmitting ? "Saving request…" : "Continue to Email"}
+        {isSubmitting
+          ? "Saving request…"
+          : fallbackEmailDraftUrl
+            ? "Try saving again"
+            : "Continue to Email"}
       </button>
       <p className="mt-3 text-center text-xs text-muted-foreground">
         No payment now — we confirm availability with you first.
