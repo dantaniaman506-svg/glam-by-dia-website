@@ -1,18 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-lockfile="bun.lock"
-temporary_lockfile="${lockfile}.vercel-tmp"
+lockfile="package-lock.json"
+backup_lockfile="$(mktemp)"
+normalized_lockfile="$(mktemp)"
 
-if grep -qF "http://package-firewall.replit.internal/npm/" "$lockfile"; then
-  sed 's#http://package-firewall\.replit\.internal/npm/#https://registry.npmjs.org/#g' \
-    "$lockfile" > "$temporary_lockfile"
-  mv "$temporary_lockfile" "$lockfile"
-fi
+cp "$lockfile" "$backup_lockfile"
+restore_lockfile() {
+  cp "$backup_lockfile" "$lockfile"
+  rm -f "$backup_lockfile" "$normalized_lockfile"
+}
+trap restore_lockfile EXIT
+
+sed 's#http://package-firewall\.replit\.internal/npm/#https://registry.npmjs.org/#g' \
+  "$lockfile" > "$normalized_lockfile"
+cp "$normalized_lockfile" "$lockfile"
 
 if grep -qF "package-firewall.replit.internal" "$lockfile"; then
   echo "Vercel install still contains a Replit-only package URL." >&2
   exit 1
 fi
 
-bun install --frozen-lockfile --network-concurrency 8
+npm ci --no-audit --no-fund --registry=https://registry.npmjs.org/
