@@ -1,10 +1,10 @@
 ---
 name: Website email submission
-description: Form submissions open a prefilled email draft; the visitor must send it from their email app.
+description: Form data is saved to Google Sheets before a prefilled email draft opens; email delivery remains manual unless Make is configured.
 ---
 
-Booking, henna, class, and contact forms should validate locally and open a prefilled email draft to Dia. The visitor must tap Send; the site cannot know whether the message was sent. Do not add a backend, Google Sheets, Supabase, or another storage provider unless the user explicitly changes this requirement. Use percent-encoding for the subject and body rather than URLSearchParams so spaces appear as spaces, not plus signs, in common mobile email apps.
+After the visitor consents and submits an active booking, class, or contact form, save the request to its matching Google Sheets tab before opening the prefilled email draft to Dia. The visitor must still tap Send; a saved row does not prove the email was delivered. The user wants automatic email without leaving the site through Make, but no Make webhook is currently configured. Use percent-encoding for the email subject and body rather than URLSearchParams so spaces appear as spaces, not plus signs, in common mobile email apps.
 
-**Why:** The user asked to remove all APIs and the backend, preferring a simple mail-app handoff where they tap Send themselves. A prior Android Gmail draft displayed plus signs instead of spaces when the URL was incorrectly encoded.
+**Why:** The website must retain leads even when visitors do not send the email draft, while avoiding the false claim that the email reached Dia. A prior Android Gmail draft displayed plus signs instead of spaces when the URL was incorrectly encoded.
 
-**How to apply:** Keep all form submission logic in the Vite SPA, explicitly tell users that opening the draft does not send it, and do not claim that requests are received or saved before the visitor sends the message.
+**How to apply:** Keep the Sheet write before the mailto handoff, require clear consent, and tell visitors they still need to tap Send. Only replace the draft handoff with automatic email after a Make webhook is configured securely.

@@ -6,6 +6,7 @@ import { HeartIcon } from "@/components/site/icons";
 import { InternationalPhoneInput } from "@/components/site/InternationalPhoneInput";
 import { SITE } from "@/lib/site";
 import { DEFAULT_PHONE_COUNTRY, getPhoneDetails } from "@/lib/phone";
+import { saveFormSubmission } from "@/lib/form-submission";
 
 type Pill = { value: string; label: string };
 
@@ -90,6 +91,7 @@ export function BookingForm({
   );
   const [error, setError] = useState<string | null>(null);
   const [emailDraftUrl, setEmailDraftUrl] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (selectedService && config.services.includes(selectedService)) {
@@ -122,8 +124,9 @@ export function BookingForm({
     </Field>
   );
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setError(null);
     if (config.services.length > 0 && !state.service?.trim()) {
       setError("Please choose a service before continuing.");
@@ -142,7 +145,7 @@ export function BookingForm({
       return;
     }
     if (!state.agreedTerms) {
-      setError("Please confirm that you understand the email step.");
+      setError("Please agree to saving your details and the email step.");
       return;
     }
     if (
@@ -175,8 +178,16 @@ export function BookingForm({
       additionalPeopleCount: state.additionalPeopleCount,
     };
     const emailDraftUrl = createEmailDraft(data);
-    setEmailDraftUrl(emailDraftUrl);
-    openEmailDraft(emailDraftUrl);
+    setIsSubmitting(true);
+    try {
+      await saveFormSubmission(data);
+      setEmailDraftUrl(emailDraftUrl);
+      openEmailDraft(emailDraftUrl);
+    } catch {
+      setError("We couldn't save your request. Please try again or email Dia directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (emailDraftUrl) {
@@ -191,8 +202,9 @@ export function BookingForm({
         </span>
         <h2 className="heading-display mt-5 text-3xl">Your email draft is ready</h2>
         <p className="mt-4 text-sm leading-relaxed text-foreground/80">
-          Your email app should open with your request details already filled in. Tap Send in your
-          email app to submit it to Dia—the website cannot send or confirm the email for you.
+          Your details have been saved to Dia's enquiry sheet. Your email app should open with the
+          request filled in; tap Send there to deliver the email. The booking is confirmed only
+          after Dia confirms availability.
         </p>
         <a
           className="btn-primary mt-5"
@@ -427,9 +439,9 @@ export function BookingForm({
           onChange={(e) => set({ agreedTerms: e.target.checked })}
         />
         <span>
-          I agree to be contacted about my booking. I understand this form opens a prefilled email
-          to Dia, and I must tap Send to submit my request. The booking is confirmed only after Dia
-          confirms availability.
+          I agree that my details, including any allergies or skin sensitivities I share, will be
+          recorded in Glam by Dia's enquiry spreadsheet and used to respond. This form also opens a
+          prefilled email; I must tap Send for Dia to receive that email.
         </span>
       </label>
       <label className="mb-6 flex cursor-pointer items-start gap-3 text-sm text-foreground/85">
@@ -458,8 +470,8 @@ export function BookingForm({
         </p>
       ) : null}
 
-      <button type="submit" className="btn-primary min-h-11 w-full">
-        Continue to Email
+      <button type="submit" className="btn-primary min-h-11 w-full" disabled={isSubmitting}>
+        {isSubmitting ? "Saving request…" : "Continue to Email"}
       </button>
       <p className="mt-3 text-center text-xs text-muted-foreground">
         No payment now — we confirm availability with you first.

@@ -1,9 +1,10 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BookingForm, type BookingFormConfig } from "@/components/site/BookingForm";
 import { InquiryForm } from "@/components/site/InquiryForm";
 import * as emailHandoff from "@/lib/email-handoff";
+import * as formSubmission from "@/lib/form-submission";
 
 afterEach(() => {
   cleanup();
@@ -25,6 +26,10 @@ const classConfig: BookingFormConfig = {
 
 function mockEmailHandoff() {
   return vi.spyOn(emailHandoff, "openEmailDraft").mockImplementation(() => {});
+}
+
+function mockSheetSave() {
+  return vi.spyOn(formSubmission, "saveFormSubmission").mockResolvedValue();
 }
 
 function submitForm(buttonName: string) {
@@ -52,8 +57,9 @@ function getDraftBody(url: string): string {
 }
 
 describe("website form submissions", () => {
-  it("validates and opens the Contact enquiry email", () => {
+  it("validates, saves, and opens the Contact enquiry email", async () => {
     const openEmailDraft = mockEmailHandoff();
+    const saveSubmission = mockSheetSave();
     render(<InquiryForm />);
     const form = screen.getByRole("button", { name: "Open email app" }).closest("form")!;
 
@@ -84,21 +90,30 @@ describe("website form submissions", () => {
       "Please enter a valid phone number for your selected country.",
     );
     expect(openEmailDraft).not.toHaveBeenCalled();
+    expect(saveSubmission).not.toHaveBeenCalled();
 
     fireEvent.change(screen.getByLabelText("Phone number"), {
       target: { value: "0412345678" },
     });
     fireEvent.submit(form);
+    await waitFor(() => expect(openEmailDraft).toHaveBeenCalledOnce());
+
     expect(screen.getByRole("status")).toHaveTextContent("Your email draft is ready");
-    expect(openEmailDraft).toHaveBeenCalledOnce();
+    expect(saveSubmission).toHaveBeenCalledWith(
+      expect.objectContaining({ formType: "message", fullName: "Asha Patel" }),
+    );
+    expect(saveSubmission.mock.invocationCallOrder[0]).toBeLessThan(
+      openEmailDraft.mock.invocationCallOrder[0] ?? Infinity,
+    );
     const draft = openEmailDraft.mock.calls[0]?.[0] ?? "";
-    expect(draft).toContain("mailto:glambydia.hmua@gmail.com?");
+    expect(draft).toContain("mailto:dantaniaman506@gmail.com?");
     expect(getDraftBody(draft)).toContain("Name: Asha Patel");
     expect(getDraftBody(draft)).toContain("Special notes: I would like to ask about availability.");
   });
 
-  it("requires a service before sending a beauty booking enquiry", () => {
+  it("requires a service before saving a beauty booking enquiry", () => {
     const openEmailDraft = mockEmailHandoff();
+    const saveSubmission = mockSheetSave();
     render(<BookingForm config={beautyConfig} />);
     fillBookingContactDetails();
     fireEvent.click(screen.getAllByRole("checkbox")[0]!);
@@ -109,10 +124,12 @@ describe("website form submissions", () => {
       "Please choose a service before continuing.",
     );
     expect(openEmailDraft).not.toHaveBeenCalled();
+    expect(saveSubmission).not.toHaveBeenCalled();
   });
 
-  it("requires an additional-person count and then opens the beauty booking email", () => {
+  it("requires an additional-person count, then saves and opens the booking email", async () => {
     const openEmailDraft = mockEmailHandoff();
+    const saveSubmission = mockSheetSave();
     render(<BookingForm config={beautyConfig} />);
     fillBookingContactDetails();
     fireEvent.change(screen.getByRole("combobox", { name: "Which service would you like?" }), {
@@ -130,15 +147,23 @@ describe("website form submissions", () => {
     fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "2" } });
     submitForm("Continue to Email");
 
+    await waitFor(() => expect(openEmailDraft).toHaveBeenCalledOnce());
     expect(screen.getByRole("status")).toHaveTextContent("Your email draft is ready");
-    expect(openEmailDraft).toHaveBeenCalledOnce();
+    expect(saveSubmission).toHaveBeenCalledWith(
+      expect.objectContaining({
+        formType: "beauty",
+        service: "Makeup & Hair Up ($220)",
+        additionalPeopleCount: 2,
+      }),
+    );
     const draft = openEmailDraft.mock.calls[0]?.[0] ?? "";
     expect(getDraftBody(draft)).toContain("Service selected: Makeup & Hair Up ($220)");
     expect(getDraftBody(draft)).toContain("Additional people: 2");
   });
 
-  it("opens a self-makeup class email with the selected lesson", () => {
+  it("saves a self-makeup class enquiry before opening its email", async () => {
     const openEmailDraft = mockEmailHandoff();
+    const saveSubmission = mockSheetSave();
     render(<BookingForm config={classConfig} />);
     fillBookingContactDetails();
     fireEvent.change(screen.getByRole("combobox", { name: "Which service would you like?" }), {
@@ -151,10 +176,43 @@ describe("website form submissions", () => {
 
     submitForm("Continue to Email");
 
+    await waitFor(() => expect(openEmailDraft).toHaveBeenCalledOnce());
     expect(screen.getByRole("status")).toHaveTextContent("Your email draft is ready");
-    expect(openEmailDraft).toHaveBeenCalledOnce();
+    expect(saveSubmission).toHaveBeenCalledWith(
+      expect.objectContaining({
+        formType: "class",
+        service: "1-on-1 Masterclass (2.5 hrs - $250)",
+        skillsRequested: "Everyday eye makeup",
+      }),
+    );
     const draft = openEmailDraft.mock.calls[0]?.[0] ?? "";
     expect(getDraftBody(draft)).toContain("Service selected: 1-on-1 Masterclass (2.5 hrs - $250)");
     expect(getDraftBody(draft)).toContain("Skills to learn: Everyday eye makeup");
+  });
+
+  it("does not open an email draft when saving the enquiry fails", async () => {
+    const openEmailDraft = mockEmailHandoff();
+    vi.spyOn(formSubmission, "saveFormSubmission").mockRejectedValueOnce(new Error("unavailable"));
+    render(<InquiryForm />);
+
+    fireEvent.change(screen.getByLabelText("Your name *"), {
+      target: { value: "Asha Patel" },
+    });
+    fireEvent.change(screen.getByLabelText("Phone number"), {
+      target: { value: "0412345678" },
+    });
+    fireEvent.change(screen.getByLabelText("Email *"), {
+      target: { value: "asha@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText("How can we help? *"), {
+      target: { value: "I would like to ask about availability." },
+    });
+    fireEvent.click(screen.getByRole("checkbox"));
+    submitForm("Open email app");
+
+    await waitFor(() =>
+      expect(screen.getByRole("alert")).toHaveTextContent("We couldn't save your message."),
+    );
+    expect(openEmailDraft).not.toHaveBeenCalled();
   });
 });
