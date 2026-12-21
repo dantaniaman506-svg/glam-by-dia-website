@@ -1,7 +1,7 @@
 - [Vite watch scope](vite-watch-scope.md) — exclude Replit caches, local skills, and uploaded assets from workspace-root file watching to avoid EMFILE.
 - [GitHub sync](github-sync.md) — after verified project changes, push them to the configured GitHub main branch.
 - [Brand assets](brand-assets.md) — use Dia's supplied logo and cropped illustrations in the home service shortcuts, not photos.
-- [Website email submission](email-submission.md) — consented submissions save to Google Sheets before the email draft opens; the visitor still taps Send.
+- [Website email submission](email-submission.md) — use prefilled mailto drafts; the visitor must send them, with no server-side storage.
 - [Route loading tests](route-loading-tests.md) — test React route splitting with the actual Vite/Vitest harness before keeping lazy imports; route tests may remain on Suspense fallback.
 - [Google review excerpts](google-reviews.md) — show only complete text supplied by the user, never guess truncated review endings or include business replies.
 - [Image placeholders](white-image-placeholders.md) — preserve photo areas with solid placeholders: white generally, light grey for homepage service cards.
