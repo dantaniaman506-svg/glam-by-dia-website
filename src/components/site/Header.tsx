@@ -96,15 +96,31 @@ export function Header() {
               </svg>
             </button>
           </div>
-          {NAV_LINKS.map((link) => (
-            <button
-              key={link.to}
-              onClick={() => go(link.to)}
-              className="rounded-xl px-3 py-2.5 text-left font-display text-[1.05rem] text-plum transition-colors hover:bg-secondary"
-            >
-              {link.label}
-            </button>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const className =
+              "rounded-xl px-3 py-2.5 text-left font-display text-[1.05rem] text-plum transition-colors hover:bg-secondary";
+
+            if ("href" in link) {
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className={className}
+                >
+                  {link.label}
+                </a>
+              );
+            }
+
+            return (
+              <button key={link.to} onClick={() => go(link.to)} className={className}>
+                {link.label}
+              </button>
+            );
+          })}
           <div className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
             <a href={SITE.phoneHref} className="block py-1">
               {SITE.phoneDisplay}

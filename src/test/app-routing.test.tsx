@@ -687,7 +687,7 @@ describe("App routing", () => {
     );
     const pinterestLink = footerLinks.getByRole("link", { name: "Footer Pinterest" });
     expect(pinterestLink).toHaveAttribute("href", SITE.pinterest);
-    expect(SITE.pinterest).toBe("https://pin.it/3FKl6pWkb");
+    expect(SITE.pinterest).toBe("https://pin.it/3FKI6pWkb");
     expect(pinterestLink).toHaveAttribute("target", "_blank");
     expect(pinterestLink).toHaveAttribute("rel", "noreferrer");
     expect(footerLinks.getByRole("link", { name: "Footer Location" })).toHaveAttribute(
@@ -719,6 +719,29 @@ describe("App routing", () => {
     expect(pinterestLink).toHaveAttribute("href", SITE.pinterest);
     expect(pinterestLink).toHaveAttribute("target", "_blank");
     expect(pinterestLink.querySelector("svg")).toBeInTheDocument();
+
+    const drawer = screen.getByRole("complementary");
+    expect(drawer).toHaveClass("h-full", "overflow-y-auto");
+    const menuItems = Array.from(drawer.querySelectorAll("button.rounded-xl, a.rounded-xl")).map(
+      (item) => item.textContent?.trim(),
+    );
+    expect(menuItems).toEqual([
+      "Home",
+      "About",
+      "Services",
+      "Artists Portfolio",
+      "Gallery",
+      "Book Makeup & Hair",
+      "Self-Makeup Class",
+      "Contact",
+    ]);
+
+    const artistsPortfolioLink = within(drawer).getByRole("link", {
+      name: "Artists Portfolio",
+    });
+    expect(artistsPortfolioLink).toHaveAttribute("href", "https://pin.it/3FKI6pWkb");
+    expect(artistsPortfolioLink).toHaveAttribute("target", "_blank");
+    expect(artistsPortfolioLink).toHaveAttribute("rel", "noopener noreferrer");
   });
 
   it("selects a pricing service and smoothly brings the booking form into view", async () => {

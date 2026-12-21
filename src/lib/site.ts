@@ -10,7 +10,7 @@ export const SITE = {
   address: "52 Oakes Avenue, Clayton South, 3169, Melbourne",
   instagram: "https://www.instagram.com/glam_bydia?psln=MWV3ZGdtMDlnbDU1aA==",
   instagramHandle: "@glam_bydia",
-  pinterest: "https://pin.it/3FKl6pWkb",
+  pinterest: "https://pin.it/3FKI6pWkb",
   directionsUrl:
     "https://www.google.com/maps/search/?api=1&query=52+Oakes+Avenue%2C+Clayton+South+VIC+3169",
   googleReviewsUrl:
@@ -23,6 +23,7 @@ export const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
+  { href: SITE.pinterest, label: "Artists Portfolio" },
   { to: "/gallery", label: "Gallery" },
   { to: "/book", label: "Book Makeup & Hair" },
   { to: "/self-makeup-class", label: "Self-Makeup Class" },
