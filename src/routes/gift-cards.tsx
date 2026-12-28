@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Gift, Mail, Sparkles } from "lucide-react";
 
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
-import { SITE } from "@/lib/site";
+import { submitForm } from "@/lib/submit-form";
 
 type GiftCardForm = {
   senderName: string;
@@ -25,28 +25,34 @@ const initialForm: GiftCardForm = {
 
 export default function GiftCards() {
   const [form, setForm] = useState(initialForm);
-  const [emailReady, setEmailReady] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [error, setError] = useState("");
+  const submissionInProgress = useRef(false);
 
   const update = (patch: Partial<GiftCardForm>) => setForm((current) => ({ ...current, ...patch }));
 
-  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const subject = encodeURIComponent(`Gift card enquiry from ${form.senderName.trim()}`);
-    const body = [
-      "Hello Dia,",
-      "",
-      "I’d like to enquire about a Glam by Dia gift card.",
-      "",
-      `From: ${form.senderName.trim()}`,
-      `Email: ${form.senderEmail.trim()}`,
-      `Recipient: ${form.recipientName.trim() || "Not provided"}`,
-      `Preferred amount: ${form.preferredAmount.trim() || "Please advise"}`,
-      `Gift message: ${form.message.trim() || "Not provided"}`,
-      "",
-      "Please contact me with the next steps.",
-    ].join("\r\n");
-    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
-    setEmailReady(true);
+    if (submissionInProgress.current) return;
+    setError("");
+    submissionInProgress.current = true;
+    setIsSubmitting(true);
+    const success = await submitForm("New Gift Card Enquiry - Glam by Dia", {
+      "Full Name": form.senderName.trim(),
+      email: form.senderEmail.trim(),
+      "Recipient Name": form.recipientName.trim(),
+      "Preferred Amount": form.preferredAmount.trim(),
+      "Gift Message": form.message.trim(),
+    });
+    if (success) {
+      setForm(initialForm);
+      setIsSubmitted(true);
+    } else {
+      setError("Something went wrong. Please try again.");
+    }
+    submissionInProgress.current = false;
+    setIsSubmitting(false);
   };
 
   return (
@@ -79,74 +85,86 @@ export default function GiftCards() {
               </article>
             </Reveal>
             <Reveal delay={100}>
-              <form onSubmit={submit} className="glass-panel grid gap-4 p-5 sm:grid-cols-2 sm:p-7">
-                <label className="field-label">
-                  Your name *
-                  <input
-                    className="field-input mt-1.5"
-                    autoComplete="name"
-                    required
-                    value={form.senderName}
-                    onChange={(event) => update({ senderName: event.target.value })}
-                  />
-                </label>
-                <label className="field-label">
-                  Your email *
-                  <input
-                    type="email"
-                    className="field-input mt-1.5"
-                    autoComplete="email"
-                    required
-                    value={form.senderEmail}
-                    onChange={(event) => update({ senderEmail: event.target.value })}
-                  />
-                </label>
-                <label className="field-label">
-                  Recipient name
-                  <input
-                    className="field-input mt-1.5"
-                    value={form.recipientName}
-                    onChange={(event) => update({ recipientName: event.target.value })}
-                  />
-                </label>
-                <label className="field-label">
-                  Preferred amount
-                  <input
-                    className="field-input mt-1.5"
-                    inputMode="decimal"
-                    placeholder="For example, $100"
-                    value={form.preferredAmount}
-                    onChange={(event) => update({ preferredAmount: event.target.value })}
-                  />
-                </label>
-                <label className="field-label sm:col-span-2">
-                  Gift message
-                  <textarea
-                    className="field-textarea mt-1.5"
-                    rows={3}
-                    value={form.message}
-                    onChange={(event) => update({ message: event.target.value })}
-                  />
-                </label>
-                <div className="sm:col-span-2">
-                  <button type="submit" className="btn-primary w-full">
-                    <Mail aria-hidden="true" className="h-4 w-4" />
-                    Continue to Email
-                  </button>
-                  {emailReady ? (
-                    <p role="status" className="mt-3 text-center text-xs text-muted-foreground">
-                      Your email app should open with the enquiry prepared. Tap Send to contact Dia.
-                      <a className="ml-1 font-medium text-primary underline" href={SITE.emailHref}>
-                        Open email instead
-                      </a>
-                    </p>
-                  ) : (
-                    <p className="mt-3 text-center text-xs text-muted-foreground">
-                      This opens a prefilled email. Your request is sent when you tap Send.
-                    </p>
-                  )}
+              {isSubmitted ? (
+                <div
+                  className="glass-panel px-6 py-10 text-center sm:px-9"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <h2 className="heading-display text-2xl">Thank you!</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-foreground/80">
+                    Your message has been sent. We&apos;ll get back to you soon.
+                  </p>
                 </div>
-              </form>
+              ) : (
+                <form
+                  onSubmit={submit}
+                  className="glass-panel grid gap-4 p-5 sm:grid-cols-2 sm:p-7"
+                >
+                  <label className="field-label">
+                    Your name *
+                    <input
+                      className="field-input mt-1.5"
+                      autoComplete="name"
+                      required
+                      value={form.senderName}
+                      onChange={(event) => update({ senderName: event.target.value })}
+                    />
+                  </label>
+                  <label className="field-label">
+                    Your email *
+                    <input
+                      type="email"
+                      className="field-input mt-1.5"
+                      autoComplete="email"
+                      required
+                      value={form.senderEmail}
+                      onChange={(event) => update({ senderEmail: event.target.value })}
+                    />
+                  </label>
+                  <label className="field-label">
+                    Recipient name
+                    <input
+                      className="field-input mt-1.5"
+                      value={form.recipientName}
+                      onChange={(event) => update({ recipientName: event.target.value })}
+                    />
+                  </label>
+                  <label className="field-label">
+                    Preferred amount
+                    <input
+                      className="field-input mt-1.5"
+                      inputMode="decimal"
+                      placeholder="For example, $100"
+                      value={form.preferredAmount}
+                      onChange={(event) => update({ preferredAmount: event.target.value })}
+                    />
+                  </label>
+                  <label className="field-label sm:col-span-2">
+                    Gift message
+                    <textarea
+                      className="field-textarea mt-1.5"
+                      rows={3}
+                      value={form.message}
+                      onChange={(event) => update({ message: event.target.value })}
+                    />
+                  </label>
+                  <div className="sm:col-span-2">
+                    {error ? (
+                      <p
+                        role="alert"
+                        className="mb-3 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+                      >
+                        {error}
+                      </p>
+                    ) : null}
+                    <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
+                      <Mail aria-hidden="true" className="h-4 w-4" />
+                      {isSubmitting ? "Sending..." : "Send gift card enquiry"}
+                    </button>
+                  </div>
+                </form>
+              )}
             </Reveal>
           </div>
         </section>

@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { BookingInput } from "@/lib/booking.types";
-import { createEmailDraft } from "@/lib/email-draft";
-import { openEmailDraft } from "@/lib/email-handoff";
+import { submitForm } from "@/lib/submit-form";
 import { HeartIcon } from "@/components/site/icons";
 import { InternationalPhoneInput } from "@/components/site/InternationalPhoneInput";
 import { SITE } from "@/lib/site";
@@ -89,7 +88,9 @@ export function BookingForm({
       : { phoneCountryCode: DEFAULT_PHONE_COUNTRY },
   );
   const [error, setError] = useState<string | null>(null);
-  const [emailDraftUrl, setEmailDraftUrl] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const submissionInProgress = useRef(false);
 
   useEffect(() => {
     if (selectedService && config.services.includes(selectedService)) {
@@ -122,8 +123,9 @@ export function BookingForm({
     </Field>
   );
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submissionInProgress.current) return;
     setError(null);
     if (config.services.length > 0 && !state.service?.trim()) {
       setError("Please choose a service before continuing.");
@@ -142,7 +144,7 @@ export function BookingForm({
       return;
     }
     if (!state.agreedTerms) {
-      setError("Please confirm that you understand the email step.");
+      setError("Please confirm that you agree to be contacted.");
       return;
     }
     if (
@@ -174,12 +176,62 @@ export function BookingForm({
       wantsAdditionalPeople: state.wantsAdditionalPeople,
       additionalPeopleCount: state.additionalPeopleCount,
     };
-    const emailDraftUrl = createEmailDraft(data);
-    setEmailDraftUrl(emailDraftUrl);
-    openEmailDraft(emailDraftUrl);
+    const fields = {
+      "Full Name": data.fullName,
+      Phone: data.phone,
+      email: data.email,
+      Service: data.service ?? "",
+      "Event Date": data.preferredDate ?? "",
+      "Preferred Time": data.preferredTime ?? "",
+      "Location Preference": data.locationPreference ?? "",
+      "Location Address": data.locationPreference === "Mobile" ? (data.locationAddress ?? "") : "",
+      "Preferred Contact Method": data.contactMethod ?? "",
+      ...(config.customerTypes ? { "Customer Type": data.customerType ?? "" } : {}),
+      ...(config.skinQuestion
+        ? {
+            "Skin Sensitivities":
+              data.hasSkinConditions === undefined ? "" : data.hasSkinConditions ? "Yes" : "No",
+            "Skin Sensitivity Details": data.hasSkinConditions ? (data.skinDetails ?? "") : "",
+          }
+        : {}),
+      ...(config.skillsQuestion ? { "Skills to Learn": data.skillsRequested ?? "" } : {}),
+      ...(config.askAdditionalPeople
+        ? {
+            "Wants Additional People":
+              data.wantsAdditionalPeople === undefined
+                ? ""
+                : data.wantsAdditionalPeople
+                  ? "Yes"
+                  : "No",
+            "Additional People Count": data.wantsAdditionalPeople
+              ? (data.additionalPeopleCount ?? "")
+              : "",
+          }
+        : {}),
+      ...(config.formType === "beauty" ? { Message: data.notes ?? "" } : {}),
+      "Agrees to Be Contacted": data.agreedTerms ?? false,
+      "Wants Promotional Updates": data.wantsPromotions ?? false,
+    };
+
+    submissionInProgress.current = true;
+    setIsSubmitting(true);
+    const success = await submitForm(
+      isClassForm
+        ? "New Self-Makeup Class Enquiry - Glam by Dia"
+        : "New Booking Enquiry - Glam by Dia",
+      fields,
+    );
+    if (success) {
+      setState({ phoneCountryCode: DEFAULT_PHONE_COUNTRY });
+      setIsSubmitted(true);
+    } else {
+      setError("Something went wrong. Please try again.");
+    }
+    submissionInProgress.current = false;
+    setIsSubmitting(false);
   };
 
-  if (emailDraftUrl) {
+  if (isSubmitted) {
     return (
       <div
         className="glass-panel mx-auto max-w-xl px-8 py-12 text-center"
@@ -189,27 +241,9 @@ export function BookingForm({
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blush text-primary">
           <HeartIcon className="h-9 w-9" />
         </span>
-        <h2 className="heading-display mt-5 text-3xl">Your email draft is ready</h2>
+        <h2 className="heading-display mt-5 text-3xl">Thank you!</h2>
         <p className="mt-4 text-sm leading-relaxed text-foreground/80">
-          Your email app should open with your request details already filled in. Tap Send in your
-          email app to submit it to Dia—the website cannot send or confirm the email for you.
-        </p>
-        <a
-          className="btn-primary mt-5"
-          href={emailDraftUrl}
-          onClick={(event) => {
-            event.preventDefault();
-            openEmailDraft(emailDraftUrl);
-          }}
-        >
-          Open email draft again
-        </a>
-        <p className="mt-4 text-xs text-muted-foreground">
-          If no email app opens, call{" "}
-          <a className="font-medium text-primary" href="tel:+61478666466">
-            0478 666 466
-          </a>
-          .
+          Your message has been sent. We&apos;ll get back to you soon.
         </p>
       </div>
     );
@@ -427,9 +461,8 @@ export function BookingForm({
           onChange={(e) => set({ agreedTerms: e.target.checked })}
         />
         <span>
-          I agree to be contacted about my booking. I understand this form opens a prefilled email
-          to Dia, and I must tap Send to submit my request. The booking is confirmed only after Dia
-          confirms availability.
+          I agree to be contacted about my booking. The booking is confirmed only after Dia confirms
+          availability.
         </span>
       </label>
       <label className="mb-6 flex cursor-pointer items-start gap-3 text-sm text-foreground/85">
@@ -458,8 +491,8 @@ export function BookingForm({
         </p>
       ) : null}
 
-      <button type="submit" className="btn-primary min-h-11 w-full">
-        Continue to Email
+      <button type="submit" disabled={isSubmitting} className="btn-primary min-h-11 w-full">
+        {isSubmitting ? "Sending..." : "Send enquiry"}
       </button>
       <p className="mt-3 text-center text-xs text-muted-foreground">
         No payment now — we confirm availability with you first.

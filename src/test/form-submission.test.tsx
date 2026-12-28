@@ -1,12 +1,14 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BookingForm, type BookingFormConfig } from "@/components/site/BookingForm";
 import { InquiryForm } from "@/components/site/InquiryForm";
-import * as emailHandoff from "@/lib/email-handoff";
+import GiftCards from "@/routes/gift-cards";
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
@@ -23,8 +25,21 @@ const classConfig: BookingFormConfig = {
   skillsQuestion: "What specific skills or makeup looks do you want to learn?",
 };
 
-function mockEmailHandoff() {
-  return vi.spyOn(emailHandoff, "openEmailDraft").mockImplementation(() => {});
+type MockResponse = {
+  ok: boolean;
+  json: () => Promise<{ success: boolean }>;
+};
+
+function mockPendingFetch() {
+  let resolveFetch: ((response: MockResponse) => void) | undefined;
+  const fetchMock = vi.fn(
+    () =>
+      new Promise<MockResponse>((resolve) => {
+        resolveFetch = resolve;
+      }),
+  );
+  vi.stubGlobal("fetch", fetchMock);
+  return { fetchMock, resolveFetch: (response: MockResponse) => resolveFetch?.(response) };
 }
 
 function submitForm(buttonName: string) {
@@ -32,6 +47,16 @@ function submitForm(buttonName: string) {
   const form = button.closest("form");
   if (!form) throw new Error(`Button "${buttonName}" is not inside a form.`);
   fireEvent.submit(form);
+}
+
+function getButtonByText(label: string): HTMLButtonElement {
+  const button = Array.from(document.querySelectorAll("button")).find(
+    (item) => item.textContent?.trim() === label,
+  );
+  if (!(button instanceof HTMLButtonElement)) {
+    throw new Error(`Button "${label}" was not found.`);
+  }
+  return button;
 }
 
 function fillBookingContactDetails() {
@@ -46,22 +71,141 @@ function fillBookingContactDetails() {
   });
 }
 
-function getDraftBody(url: string): string {
-  const bodyIndex = url.indexOf("&body=");
-  return bodyIndex < 0 ? "" : decodeURIComponent(url.slice(bodyIndex + "&body=".length));
+function requestBody(fetchMock: ReturnType<typeof vi.fn>): Record<string, unknown> {
+  const request = fetchMock.mock.calls[0]?.[1] as RequestInit | undefined;
+  if (typeof request?.body !== "string") throw new Error("Expected a JSON request body.");
+  return JSON.parse(request.body) as Record<string, unknown>;
 }
 
 describe("website form submissions", () => {
-  it("validates and opens the Contact enquiry email", () => {
-    const openEmailDraft = mockEmailHandoff();
-    render(<InquiryForm />);
-    const form = screen.getByRole("button", { name: "Open email app" }).closest("form")!;
+  it("validates, prevents duplicate booking submits, and sends all beauty booking fields", async () => {
+    let resolveFetch:
+      ((value: { ok: boolean; json: () => Promise<{ success: boolean }> }) => void) | undefined;
+    const fetchMock = vi.fn(
+      () =>
+        new Promise<{ ok: boolean; json: () => Promise<{ success: boolean }> }>((resolve) => {
+          resolveFetch = resolve;
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    render(<BookingForm config={beautyConfig} />);
+    fillBookingContactDetails();
+    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
 
-    fireEvent.submit(form);
+    submitForm("Send enquiry");
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Please choose a service before continuing.",
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Which service would you like?" }), {
+      target: { value: "Makeup & Hair Up ($220)" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Yes — I'll describe below" }));
+    fireEvent.click(getButtonByText("Yes"));
+    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "2" } });
+    fireEvent.click(screen.getByRole("button", { name: "Mobile — at my location" }));
+    fireEvent.change(screen.getByPlaceholderText("Your address or venue (suburb is fine)"), {
+      target: { value: "Clayton South" },
+    });
+    fireEvent.change(
+      screen.getByPlaceholderText("Tell us about any allergies or sensitive areas"),
+      {
+        target: { value: "Fragrance sensitivity" },
+      },
+    );
+    fireEvent.click(getButtonByText("Yes"));
+    fireEvent.click(screen.getAllByRole("checkbox")[1]!);
+
+    submitForm("Send enquiry");
+    expect(screen.getByRole("button", { name: "Sending..." })).toBeDisabled();
+    submitForm("Sending...");
+    expect(fetchMock).toHaveBeenCalledOnce();
+
+    resolveFetch?.({ ok: true, json: async () => ({ success: true }) });
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Your message has been sent. We'll get back to you soon.",
+      ),
+    );
+    expect(screen.queryByPlaceholderText("Your name")).not.toBeInTheDocument();
+
+    const payload = requestBody(fetchMock);
+    expect(payload).toMatchObject({
+      subject: "New Booking Enquiry - Glam by Dia",
+      "Full Name": "Asha Patel",
+      Phone: "+61412345678",
+      email: "asha@example.com",
+      Service: "Makeup & Hair Up ($220)",
+      "Location Preference": "Mobile",
+      "Location Address": "Clayton South",
+      "Skin Sensitivity Details": "Fragrance sensitivity",
+      "Additional People Count": "2",
+      "Wants Promotional Updates": "Yes",
+      botcheck: false,
+    });
+  });
+
+  it("validates the class selection and sends the self-makeup class fields", async () => {
+    const { fetchMock, resolveFetch } = mockPendingFetch();
+    render(<BookingForm config={classConfig} />);
+    fillBookingContactDetails();
+    fireEvent.change(screen.getByPlaceholderText("e.g. everyday looks, eye makeup, contouring…"), {
+      target: { value: "Everyday eye makeup" },
+    });
+    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
+
+    submitForm("Send enquiry");
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Please choose a service before continuing.",
+    );
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Which service would you like?" }), {
+      target: { value: "1-on-1 Masterclass (2.5 hrs - $250)" },
+    });
+    submitForm("Send enquiry");
+    expect(screen.getByRole("button", { name: "Sending..." })).toBeDisabled();
+    resolveFetch({ ok: true, json: async () => ({ success: true }) });
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent."),
+    );
+
+    expect(requestBody(fetchMock)).toMatchObject({
+      subject: "New Self-Makeup Class Enquiry - Glam by Dia",
+      Service: "1-on-1 Masterclass (2.5 hrs - $250)",
+      "Skills to Learn": "Everyday eye makeup",
+      email: "asha@example.com",
+    });
+  });
+
+  it("shows a booking error without clearing the submitted details", async () => {
+    const { fetchMock, resolveFetch } = mockPendingFetch();
+    render(<BookingForm config={beautyConfig} />);
+    fillBookingContactDetails();
+    fireEvent.change(screen.getByRole("combobox", { name: "Which service would you like?" }), {
+      target: { value: "Makeup & Hair Up ($220)" },
+    });
+    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
+    submitForm("Send enquiry");
+    expect(screen.getByRole("button", { name: "Sending..." })).toBeDisabled();
+    resolveFetch({ ok: true, json: async () => ({ success: false }) });
+
+    await waitFor(() =>
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Something went wrong. Please try again.",
+      ),
+    );
+    expect(screen.getByPlaceholderText("Your name")).toHaveValue("Asha Patel");
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("keeps contact details after a failed request and clears them after success", async () => {
+    const { fetchMock, resolveFetch } = mockPendingFetch();
+    render(<InquiryForm />);
+    submitForm("Send message");
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Please add your name, phone, email and message.",
     );
-
     fireEvent.change(screen.getByLabelText("Your name *"), {
       target: { value: "Asha Patel" },
     });
@@ -78,83 +222,98 @@ describe("website form submissions", () => {
     fireEvent.change(screen.getByLabelText("Phone number"), {
       target: { value: "123" },
     });
-    fireEvent.submit(form);
-
+    submitForm("Send message");
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Please enter a valid phone number for your selected country.",
     );
-    expect(openEmailDraft).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
 
     fireEvent.change(screen.getByLabelText("Phone number"), {
       target: { value: "0412345678" },
     });
-    fireEvent.submit(form);
-    expect(screen.getByRole("status")).toHaveTextContent("Your email draft is ready");
-    expect(openEmailDraft).toHaveBeenCalledOnce();
-    const draft = openEmailDraft.mock.calls[0]?.[0] ?? "";
-    expect(draft).toContain("mailto:glambydia.hmua@gmail.com?");
-    expect(getDraftBody(draft)).toContain("Name: Asha Patel");
-    expect(getDraftBody(draft)).toContain("Special notes: I would like to ask about availability.");
-  });
+    submitForm("Send message");
+    expect(screen.getByRole("button", { name: "Sending..." })).toBeDisabled();
+    resolveFetch({ ok: true, json: async () => ({ success: false }) });
 
-  it("requires a service before sending a beauty booking enquiry", () => {
-    const openEmailDraft = mockEmailHandoff();
-    render(<BookingForm config={beautyConfig} />);
-    fillBookingContactDetails();
-    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
-
-    submitForm("Continue to Email");
-
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Please choose a service before continuing.",
+    await waitFor(() =>
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Something went wrong. Please try again.",
+      ),
     );
-    expect(openEmailDraft).not.toHaveBeenCalled();
-  });
+    expect(screen.getByLabelText("Your name *")).toHaveValue("Asha Patel");
 
-  it("requires an additional-person count and then opens the beauty booking email", () => {
-    const openEmailDraft = mockEmailHandoff();
-    render(<BookingForm config={beautyConfig} />);
-    fillBookingContactDetails();
-    fireEvent.change(screen.getByRole("combobox", { name: "Which service would you like?" }), {
-      target: { value: "Makeup & Hair Up ($220)" },
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: vi.fn().mockResolvedValue({ success: true }),
     });
-    fireEvent.click(screen.getByRole("button", { name: "Yes", exact: true }));
-    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
-
-    submitForm("Continue to Email");
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Please enter how many additional people you would like to add.",
+    submitForm("Send message");
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent."),
     );
-    expect(openEmailDraft).not.toHaveBeenCalled();
-
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "2" } });
-    submitForm("Continue to Email");
-
-    expect(screen.getByRole("status")).toHaveTextContent("Your email draft is ready");
-    expect(openEmailDraft).toHaveBeenCalledOnce();
-    const draft = openEmailDraft.mock.calls[0]?.[0] ?? "";
-    expect(getDraftBody(draft)).toContain("Service selected: Makeup & Hair Up ($220)");
-    expect(getDraftBody(draft)).toContain("Additional people: 2");
+    expect(screen.queryByLabelText("Your name *")).not.toBeInTheDocument();
+    expect(requestBody(fetchMock)).toMatchObject({
+      subject: "New Contact Message - Glam by Dia",
+      "Full Name": "Asha Patel",
+      Phone: "+61412345678",
+      email: "asha@example.com",
+      Message: "I would like to ask about availability.",
+    });
   });
 
-  it("opens a self-makeup class email with the selected lesson", () => {
-    const openEmailDraft = mockEmailHandoff();
-    render(<BookingForm config={classConfig} />);
-    fillBookingContactDetails();
-    fireEvent.change(screen.getByRole("combobox", { name: "Which service would you like?" }), {
-      target: { value: "1-on-1 Masterclass (2.5 hrs - $250)" },
+  it("submits the gift-card form without discarding data after a failure", async () => {
+    const { fetchMock, resolveFetch } = mockPendingFetch();
+    render(
+      <MemoryRouter>
+        <GiftCards />
+      </MemoryRouter>,
+    );
+    const giftCardForm = screen
+      .getByRole("button", { name: "Send gift card enquiry" })
+      .closest("form");
+    expect(giftCardForm?.checkValidity()).toBe(false);
+    fireEvent.change(screen.getByLabelText("Your name *"), {
+      target: { value: "Asha Patel" },
     });
-    fireEvent.change(screen.getByPlaceholderText("e.g. everyday looks, eye makeup, contouring…"), {
-      target: { value: "Everyday eye makeup" },
+    fireEvent.change(screen.getByLabelText("Your email *"), {
+      target: { value: "asha@example.com" },
     });
-    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
+    fireEvent.change(screen.getByLabelText("Recipient name"), {
+      target: { value: "Mira Patel" },
+    });
+    fireEvent.change(screen.getByLabelText("Preferred amount"), {
+      target: { value: "$100" },
+    });
+    fireEvent.change(screen.getByLabelText("Gift message"), {
+      target: { value: "Happy birthday!" },
+    });
+    expect(giftCardForm?.checkValidity()).toBe(true);
+    submitForm("Send gift card enquiry");
+    expect(screen.getByRole("button", { name: "Sending..." })).toBeDisabled();
+    resolveFetch({ ok: true, json: async () => ({ success: false }) });
 
-    submitForm("Continue to Email");
+    await waitFor(() =>
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Something went wrong. Please try again.",
+      ),
+    );
+    expect(screen.getByLabelText("Your name *")).toHaveValue("Asha Patel");
+    expect(requestBody(fetchMock)).toMatchObject({
+      subject: "New Gift Card Enquiry - Glam by Dia",
+      "Full Name": "Asha Patel",
+      email: "asha@example.com",
+      "Recipient Name": "Mira Patel",
+      "Preferred Amount": "$100",
+      "Gift Message": "Happy birthday!",
+    });
 
-    expect(screen.getByRole("status")).toHaveTextContent("Your email draft is ready");
-    expect(openEmailDraft).toHaveBeenCalledOnce();
-    const draft = openEmailDraft.mock.calls[0]?.[0] ?? "";
-    expect(getDraftBody(draft)).toContain("Service selected: 1-on-1 Masterclass (2.5 hrs - $250)");
-    expect(getDraftBody(draft)).toContain("Skills to learn: Everyday eye makeup");
+    fetchMock.mockResolvedValueOnce({
+      ok: true,
+      json: vi.fn().mockResolvedValue({ success: true }),
+    });
+    submitForm("Send gift card enquiry");
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent."),
+    );
+    expect(screen.queryByLabelText("Your name *")).not.toBeInTheDocument();
   });
 });

@@ -1,8 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import type { CountryCode } from "libphonenumber-js";
 import type { BookingInput } from "@/lib/booking.types";
-import { createEmailDraft } from "@/lib/email-draft";
-import { openEmailDraft } from "@/lib/email-handoff";
+import { submitForm } from "@/lib/submit-form";
 import { InternationalPhoneInput } from "@/components/site/InternationalPhoneInput";
 import { DEFAULT_PHONE_COUNTRY, getPhoneDetails } from "@/lib/phone";
 
@@ -14,13 +13,16 @@ export function InquiryForm() {
     phoneCountryCode: DEFAULT_PHONE_COUNTRY,
   });
   const [error, setError] = useState("");
-  const [emailDraftUrl, setEmailDraftUrl] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const submissionInProgress = useRef(false);
 
   const update = (values: Partial<BookingInput>) =>
     setForm((current) => ({ ...current, ...values }));
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submissionInProgress.current) return;
     setError("");
     if (
       !form.fullName?.trim() ||
@@ -40,40 +42,40 @@ export function InquiryForm() {
       return;
     }
     if (!form.agreedTerms) {
-      setError("Please confirm that you understand the email step.");
+      setError("Please confirm that you agree to be contacted.");
       return;
     }
-    const emailDraftUrl = createEmailDraft({
-      formType: "message",
-      fullName: form.fullName,
-      ...phoneDetails,
+    submissionInProgress.current = true;
+    setIsSubmitting(true);
+    void submitForm("New Contact Message - Glam by Dia", {
+      "Full Name": form.fullName,
+      Phone: phoneDetails.phone,
       email: form.email,
-      contactMethod: form.contactMethod,
-      notes: form.notes,
-      agreedTerms: form.agreedTerms,
-    });
-    setEmailDraftUrl(emailDraftUrl);
-    openEmailDraft(emailDraftUrl);
+      "Preferred Contact Method": form.contactMethod ?? "",
+      Message: form.notes,
+      "Agrees to Be Contacted": form.agreedTerms ?? false,
+    })
+      .then((success) => {
+        if (success) {
+          setForm({ formType: "message", phoneCountryCode: DEFAULT_PHONE_COUNTRY });
+          setIsSubmitted(true);
+        } else {
+          setError("Something went wrong. Please try again.");
+        }
+      })
+      .finally(() => {
+        submissionInProgress.current = false;
+        setIsSubmitting(false);
+      });
   }
 
-  if (emailDraftUrl) {
+  if (isSubmitted) {
     return (
       <div className="glass-panel px-6 py-10 text-center sm:px-9" role="status" aria-live="polite">
-        <h3 className="heading-display text-2xl">Your email draft is ready</h3>
+        <h3 className="heading-display text-2xl">Thank you!</h3>
         <p className="mt-3 text-sm leading-relaxed text-foreground/80">
-          Your email app should open with your message addressed to Dia and all details filled in.
-          Tap Send in your email app to finish.
+          Your message has been sent. We&apos;ll get back to you soon.
         </p>
-        <a
-          className="btn-primary mt-5"
-          href={emailDraftUrl}
-          onClick={(event) => {
-            event.preventDefault();
-            openEmailDraft(emailDraftUrl);
-          }}
-        >
-          Open email draft again
-        </a>
       </div>
     );
   }
@@ -154,10 +156,7 @@ export function InquiryForm() {
           checked={form.agreedTerms ?? false}
           onChange={(event) => update({ agreedTerms: event.target.checked })}
         />
-        <span>
-          I understand this form opens a prefilled email to Dia, and I must tap Send for her to
-          receive my message.
-        </span>
+        <span>I agree to be contacted about my message.</span>
       </label>
       {error ? (
         <p
@@ -167,8 +166,8 @@ export function InquiryForm() {
           {error}
         </p>
       ) : null}
-      <button type="submit" className="btn-primary min-h-11 w-full">
-        Open email app
+      <button type="submit" disabled={isSubmitting} className="btn-primary min-h-11 w-full">
+        {isSubmitting ? "Sending..." : "Send message"}
       </button>
       <p className="text-center text-xs text-muted-foreground">
         Your information is used to respond to your enquiry.

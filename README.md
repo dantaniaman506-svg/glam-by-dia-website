@@ -33,4 +33,4 @@ Vercel uses `vercel-install.sh` to replace Replit-only tarball URLs in its tempo
 
 ## Booking and contact forms
 
-Forms validate the entered details in the browser, then open the visitor's email app with the recipient, subject, and message prefilled. The visitor must tap **Send** in that email app; the website cannot send or confirm the email itself and does not save form submissions.
+Forms validate the entered details in the browser, then submit them directly to Dia through Web3Forms without opening the visitor's email app. The site does not store form submissions.
