@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { CountryCode } from "libphonenumber-js";
 import type { BookingInput } from "@/lib/booking.types";
 import { submitForm } from "@/lib/submit-form";
@@ -17,9 +17,22 @@ export function InquiryForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const submissionInProgress = useRef(false);
+  const successMessageRef = useRef<HTMLDivElement>(null);
 
   const update = (values: Partial<BookingInput>) =>
     setForm((current) => ({ ...current, ...values }));
+
+  useEffect(() => {
+    if (!isSubmitted) return;
+
+    const prefersReducedMotion =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    successMessageRef.current?.scrollIntoView?.({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "center",
+    });
+    successMessageRef.current?.focus({ preventScroll: true });
+  }, [isSubmitted]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -74,6 +87,8 @@ export function InquiryForm() {
   if (isSubmitted) {
     return (
       <div
+        ref={successMessageRef}
+        tabIndex={-1}
         className="glass-panel animate-in fade-in-0 slide-in-from-bottom-2 px-6 py-10 text-center duration-500 motion-reduce:animate-none sm:px-9"
         role="status"
         aria-live="polite"

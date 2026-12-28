@@ -1,14 +1,33 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BookingForm, type BookingFormConfig } from "@/components/site/BookingForm";
 import { InquiryForm } from "@/components/site/InquiryForm";
 import * as bridalChime from "@/lib/bridal-chime";
 
+const originalScrollIntoView = HTMLElement.prototype.scrollIntoView;
+let scrollIntoViewMock = vi.fn();
+
+beforeEach(() => {
+  scrollIntoViewMock = vi.fn();
+  Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+    configurable: true,
+    value: scrollIntoViewMock,
+  });
+});
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+  if (originalScrollIntoView) {
+    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+      configurable: true,
+      value: originalScrollIntoView,
+    });
+  } else {
+    Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+  }
 });
 
 const beautyConfig: BookingFormConfig = {
@@ -129,6 +148,12 @@ describe("website form submissions", () => {
       ),
     );
     expect(playChime).toHaveBeenCalledOnce();
+    await waitFor(() =>
+      expect(scrollIntoViewMock).toHaveBeenCalledWith({
+        behavior: "smooth",
+        block: "center",
+      }),
+    );
     expect(screen.getByRole("status")).toHaveClass(
       "animate-in",
       "fade-in-0",
@@ -146,8 +171,12 @@ describe("website form submissions", () => {
       Service: "Makeup & Hair Up ($220)",
       "Location Preference": "Mobile",
       "Location Address": "Clayton South",
+      "Event Date": "N/A",
+      "Preferred Time": "N/A",
+      "Preferred Contact Method": "N/A",
       "Skin Sensitivity Details": "Fragrance sensitivity",
       "Additional People Count": "2",
+      Message: "N/A",
       "Wants Promotional Updates": "Yes",
       botcheck: false,
     });
@@ -175,6 +204,12 @@ describe("website form submissions", () => {
     resolveFetch({ ok: true, json: async () => ({ success: true }) });
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent."),
+    );
+    await waitFor(() =>
+      expect(scrollIntoViewMock).toHaveBeenCalledWith({
+        behavior: "smooth",
+        block: "center",
+      }),
     );
 
     expect(requestBody(fetchMock)).toMatchObject({
@@ -262,6 +297,12 @@ describe("website form submissions", () => {
       expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent."),
     );
     expect(playChime).toHaveBeenCalledOnce();
+    await waitFor(() =>
+      expect(scrollIntoViewMock).toHaveBeenCalledWith({
+        behavior: "smooth",
+        block: "center",
+      }),
+    );
     expect(screen.getByRole("status")).toHaveClass(
       "animate-in",
       "fade-in-0",
@@ -275,6 +316,7 @@ describe("website form submissions", () => {
       Phone: "+61412345678",
       email: "asha@example.com",
       Message: "I would like to ask about availability.",
+      "Preferred Contact Method": "N/A",
     });
   });
 });

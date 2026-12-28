@@ -5,11 +5,17 @@ type FormValue = string | number | boolean | readonly string[] | null | undefine
 export type FormFields = Record<string, FormValue>;
 
 function formatFieldValue(value: FormValue): string {
-  if (Array.isArray(value)) return value.join(", ");
+  if (Array.isArray(value)) {
+    const joined = value
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .join(", ");
+    return joined || "N/A";
+  }
   if (value === true) return "Yes";
   if (value === false) return "No";
-  if (value === null || value === undefined) return "";
-  return String(value);
+  if (value === null || value === undefined) return "N/A";
+  return String(value).trim() || "N/A";
 }
 
 export async function submitForm(subject: string, fields: FormFields): Promise<boolean> {

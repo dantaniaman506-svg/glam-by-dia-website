@@ -92,12 +92,25 @@ export function BookingForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const submissionInProgress = useRef(false);
+  const successMessageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (selectedService && config.services.includes(selectedService)) {
       setState((current) => ({ ...current, service: selectedService }));
     }
   }, [config.services, selectedService]);
+
+  useEffect(() => {
+    if (!isSubmitted) return;
+
+    const prefersReducedMotion =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    successMessageRef.current?.scrollIntoView?.({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "center",
+    });
+    successMessageRef.current?.focus({ preventScroll: true });
+  }, [isSubmitted]);
 
   const set = (patch: Partial<BookingInput>) => setState((s) => ({ ...s, ...patch }));
   const isClassForm = config.formType === "class";
@@ -236,6 +249,8 @@ export function BookingForm({
   if (isSubmitted) {
     return (
       <div
+        ref={successMessageRef}
+        tabIndex={-1}
         className="glass-panel mx-auto max-w-xl animate-in fade-in-0 slide-in-from-bottom-2 px-8 py-12 text-center duration-500 motion-reduce:animate-none"
         role="status"
         aria-live="polite"
