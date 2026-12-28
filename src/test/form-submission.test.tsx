@@ -1,10 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BookingForm, type BookingFormConfig } from "@/components/site/BookingForm";
 import { InquiryForm } from "@/components/site/InquiryForm";
-import GiftCards from "@/routes/gift-cards";
 
 afterEach(() => {
   cleanup();
@@ -258,62 +256,5 @@ describe("website form submissions", () => {
       email: "asha@example.com",
       Message: "I would like to ask about availability.",
     });
-  });
-
-  it("submits the gift-card form without discarding data after a failure", async () => {
-    const { fetchMock, resolveFetch } = mockPendingFetch();
-    render(
-      <MemoryRouter>
-        <GiftCards />
-      </MemoryRouter>,
-    );
-    const giftCardForm = screen
-      .getByRole("button", { name: "Send gift card enquiry" })
-      .closest("form");
-    expect(giftCardForm?.checkValidity()).toBe(false);
-    fireEvent.change(screen.getByLabelText("Your name *"), {
-      target: { value: "Asha Patel" },
-    });
-    fireEvent.change(screen.getByLabelText("Your email *"), {
-      target: { value: "asha@example.com" },
-    });
-    fireEvent.change(screen.getByLabelText("Recipient name"), {
-      target: { value: "Mira Patel" },
-    });
-    fireEvent.change(screen.getByLabelText("Preferred amount"), {
-      target: { value: "$100" },
-    });
-    fireEvent.change(screen.getByLabelText("Gift message"), {
-      target: { value: "Happy birthday!" },
-    });
-    expect(giftCardForm?.checkValidity()).toBe(true);
-    submitForm("Send gift card enquiry");
-    expect(screen.getByRole("button", { name: "Sending..." })).toBeDisabled();
-    resolveFetch({ ok: true, json: async () => ({ success: false }) });
-
-    await waitFor(() =>
-      expect(screen.getByRole("alert")).toHaveTextContent(
-        "Something went wrong. Please try again.",
-      ),
-    );
-    expect(screen.getByLabelText("Your name *")).toHaveValue("Asha Patel");
-    expect(requestBody(fetchMock)).toMatchObject({
-      subject: "New Gift Card Enquiry - Glam by Dia",
-      "Full Name": "Asha Patel",
-      email: "asha@example.com",
-      "Recipient Name": "Mira Patel",
-      "Preferred Amount": "$100",
-      "Gift Message": "Happy birthday!",
-    });
-
-    fetchMock.mockResolvedValueOnce({
-      ok: true,
-      json: vi.fn().mockResolvedValue({ success: true }),
-    });
-    submitForm("Send gift card enquiry");
-    await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent."),
-    );
-    expect(screen.queryByLabelText("Your name *")).not.toBeInTheDocument();
   });
 });

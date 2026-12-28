@@ -1,10 +1,10 @@
 ---
 name: Website form submission
-description: Website forms send directly through Web3Forms without opening an email app.
+description: Booking, class, and contact forms send directly through Web3Forms.
 ---
 
-Website forms should validate locally and submit directly through Web3Forms; do not open a visitor's email app or store submissions in the site's own database.
+Booking, self-makeup class, and contact forms should validate locally and submit directly through Web3Forms. Leave the unlinked gift-card form unchanged.
 
-**Why:** The user changed the form workflow from a manual email-app handoff to direct delivery and asked to avoid real submissions during testing because they can create junk mail and consume quota.
+**Why:** The user requested direct delivery for the three live forms, explicitly excluded the unlinked gift-card component, and asked to avoid real submissions during testing because they can create junk mail and consume quota.
 
-**How to apply:** Keep submissions in the Vite frontend, send each form's customer address under the `email` key for Reply-To, and test only with mocked requests.
+**How to apply:** Keep the three live forms in the Vite frontend, send each customer's address under the `email` key for Reply-To, preserve the gift-card component, and test only with mocked requests.
