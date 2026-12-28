@@ -190,6 +190,10 @@ export function BookingForm({
       wantsAdditionalPeople: state.wantsAdditionalPeople,
       additionalPeopleCount: state.additionalPeopleCount,
     };
+    const locationPreferenceLabel =
+      LOCATIONS.find((location) => location.value === data.locationPreference)?.label ??
+      data.locationPreference ??
+      "";
     const fields = {
       "Full Name": data.fullName,
       Phone: data.phone,
@@ -197,7 +201,7 @@ export function BookingForm({
       Service: data.service ?? "",
       "Event Date": data.preferredDate ?? "",
       "Preferred Time": data.preferredTime ?? "",
-      "Location Preference": data.locationPreference ?? "",
+      "Location Preference": locationPreferenceLabel,
       "Location Address": data.locationPreference === "Mobile" ? (data.locationAddress ?? "") : "",
       "Preferred Contact Method": data.contactMethod ?? "",
       ...(config.customerTypes ? { "Customer Type": data.customerType ?? "" } : {}),

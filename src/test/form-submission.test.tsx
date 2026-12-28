@@ -169,7 +169,7 @@ describe("website form submissions", () => {
       Phone: "+61412345678",
       email: "asha@example.com",
       Service: "Makeup & Hair Up ($220)",
-      "Location Preference": "Mobile",
+      "Location Preference": "Mobile — at my location",
       "Location Address": "Clayton South",
       "Event Date": "N/A",
       "Preferred Time": "N/A",
@@ -179,6 +179,28 @@ describe("website form submissions", () => {
       Message: "N/A",
       "Wants Promotional Updates": "Yes",
       botcheck: false,
+    });
+  });
+
+  it("sends the full studio location label in the booking email", async () => {
+    const { fetchMock, resolveFetch } = mockPendingFetch();
+    render(<BookingForm config={beautyConfig} />);
+    fillBookingContactDetails();
+    fireEvent.change(screen.getByRole("combobox", { name: "Which service would you like?" }), {
+      target: { value: "Makeup & Hair Up ($220)" },
+    });
+    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
+    fireEvent.click(screen.getByRole("button", { name: "Studio in Clayton South" }));
+
+    submitForm("Send enquiry");
+    resolveFetch({ ok: true, json: async () => ({ success: true }) });
+
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent."),
+    );
+    expect(requestBody(fetchMock)).toMatchObject({
+      "Location Preference": "Studio in Clayton South",
+      "Location Address": "N/A",
     });
   });
 
