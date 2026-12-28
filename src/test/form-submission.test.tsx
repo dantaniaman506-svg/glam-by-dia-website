@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { BookingForm, type BookingFormConfig } from "@/components/site/BookingForm";
 import { InquiryForm } from "@/components/site/InquiryForm";
+import * as bridalChime from "@/lib/bridal-chime";
 
 afterEach(() => {
   cleanup();
@@ -77,6 +78,7 @@ function requestBody(fetchMock: ReturnType<typeof vi.fn>): Record<string, unknow
 
 describe("website form submissions", () => {
   it("validates, prevents duplicate booking submits, and sends all beauty booking fields", async () => {
+    const playChime = vi.spyOn(bridalChime, "playBridalChime").mockImplementation(() => {});
     let resolveFetch:
       ((value: { ok: boolean; json: () => Promise<{ success: boolean }> }) => void) | undefined;
     const fetchMock = vi.fn(
@@ -125,6 +127,13 @@ describe("website form submissions", () => {
       expect(screen.getByRole("status")).toHaveTextContent(
         "Your message has been sent. We'll get back to you soon.",
       ),
+    );
+    expect(playChime).toHaveBeenCalledOnce();
+    expect(screen.getByRole("status")).toHaveClass(
+      "animate-in",
+      "fade-in-0",
+      "slide-in-from-bottom-2",
+      "duration-500",
     );
     expect(screen.queryByPlaceholderText("Your name")).not.toBeInTheDocument();
 
@@ -177,6 +186,7 @@ describe("website form submissions", () => {
   });
 
   it("shows a booking error without clearing the submitted details", async () => {
+    const playChime = vi.spyOn(bridalChime, "playBridalChime").mockImplementation(() => {});
     const { fetchMock, resolveFetch } = mockPendingFetch();
     render(<BookingForm config={beautyConfig} />);
     fillBookingContactDetails();
@@ -195,9 +205,11 @@ describe("website form submissions", () => {
     );
     expect(screen.getByPlaceholderText("Your name")).toHaveValue("Asha Patel");
     expect(fetchMock).toHaveBeenCalledOnce();
+    expect(playChime).not.toHaveBeenCalled();
   });
 
   it("keeps contact details after a failed request and clears them after success", async () => {
+    const playChime = vi.spyOn(bridalChime, "playBridalChime").mockImplementation(() => {});
     const { fetchMock, resolveFetch } = mockPendingFetch();
     render(<InquiryForm />);
     submitForm("Send message");
@@ -238,6 +250,7 @@ describe("website form submissions", () => {
         "Something went wrong. Please try again.",
       ),
     );
+    expect(playChime).not.toHaveBeenCalled();
     expect(screen.getByLabelText("Your name *")).toHaveValue("Asha Patel");
 
     fetchMock.mockResolvedValueOnce({
@@ -247,6 +260,13 @@ describe("website form submissions", () => {
     submitForm("Send message");
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent."),
+    );
+    expect(playChime).toHaveBeenCalledOnce();
+    expect(screen.getByRole("status")).toHaveClass(
+      "animate-in",
+      "fade-in-0",
+      "slide-in-from-bottom-2",
+      "duration-500",
     );
     expect(screen.queryByLabelText("Your name *")).not.toBeInTheDocument();
     expect(requestBody(fetchMock)).toMatchObject({

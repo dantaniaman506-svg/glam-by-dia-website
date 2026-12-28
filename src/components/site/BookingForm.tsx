@@ -3,6 +3,7 @@ import type { BookingInput } from "@/lib/booking.types";
 import { submitForm } from "@/lib/submit-form";
 import { HeartIcon } from "@/components/site/icons";
 import { InternationalPhoneInput } from "@/components/site/InternationalPhoneInput";
+import { playBridalChime } from "@/lib/bridal-chime";
 import { SITE } from "@/lib/site";
 import { DEFAULT_PHONE_COUNTRY, getPhoneDetails } from "@/lib/phone";
 
@@ -222,6 +223,7 @@ export function BookingForm({
       fields,
     );
     if (success) {
+      playBridalChime();
       setState({ phoneCountryCode: DEFAULT_PHONE_COUNTRY });
       setIsSubmitted(true);
     } else {
@@ -234,7 +236,7 @@ export function BookingForm({
   if (isSubmitted) {
     return (
       <div
-        className="glass-panel mx-auto max-w-xl px-8 py-12 text-center"
+        className="glass-panel mx-auto max-w-xl animate-in fade-in-0 slide-in-from-bottom-2 px-8 py-12 text-center duration-500 motion-reduce:animate-none"
         role="status"
         aria-live="polite"
       >

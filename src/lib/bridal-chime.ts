@@ -39,6 +39,6 @@ export function playBridalChime(): void {
       void audio.close().catch(() => undefined);
     }, 520);
   } catch {
-    // Audio is an enhancement; the email draft should still open if unavailable.
+    // Audio is optional; the form result or navigation should continue if sound is unavailable.
   }
 }

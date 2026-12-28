@@ -4,6 +4,7 @@ import type { BookingInput } from "@/lib/booking.types";
 import { submitForm } from "@/lib/submit-form";
 import { InternationalPhoneInput } from "@/components/site/InternationalPhoneInput";
 import { DEFAULT_PHONE_COUNTRY, getPhoneDetails } from "@/lib/phone";
+import { playBridalChime } from "@/lib/bridal-chime";
 
 const inputClass = "field-input";
 
@@ -57,6 +58,7 @@ export function InquiryForm() {
     })
       .then((success) => {
         if (success) {
+          playBridalChime();
           setForm({ formType: "message", phoneCountryCode: DEFAULT_PHONE_COUNTRY });
           setIsSubmitted(true);
         } else {
@@ -71,7 +73,11 @@ export function InquiryForm() {
 
   if (isSubmitted) {
     return (
-      <div className="glass-panel px-6 py-10 text-center sm:px-9" role="status" aria-live="polite">
+      <div
+        className="glass-panel animate-in fade-in-0 slide-in-from-bottom-2 px-6 py-10 text-center duration-500 motion-reduce:animate-none sm:px-9"
+        role="status"
+        aria-live="polite"
+      >
         <h3 className="heading-display text-2xl">Thank you!</h3>
         <p className="mt-3 text-sm leading-relaxed text-foreground/80">
           Your message has been sent. We&apos;ll get back to you soon.
