@@ -143,15 +143,7 @@ export default function Book() {
                   ))}
                 </ul>
                 <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                  Mobile travel fees are quoted separately. No payment is taken on this website.
-                </p>
-              </div>
-              <div className="mt-4 rounded-2xl border border-primary/15 bg-white/65 p-5 text-sm leading-relaxed text-foreground/80">
-                <p className="font-display text-lg font-semibold text-plum">Deposits & cancellation</p>
-                <p className="mt-2">
-                  A deposit is required to secure your booking. Deposits are non-refundable for
-                  cancellations within 14 days. The remaining balance is due at least 7 days before
-                  your appointment.
+                  Mobile travel fees are quoted separately.
                 </p>
               </div>
             </Reveal>

@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from "react";
+import { format, isValid, parseISO } from "date-fns";
+import { CalendarDays } from "lucide-react";
 import type { BookingInput } from "@/lib/booking.types";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { submitForm } from "@/lib/submit-form";
 import { HeartIcon } from "@/components/site/icons";
 import { InternationalPhoneInput } from "@/components/site/InternationalPhoneInput";
 import { playBridalChime } from "@/lib/bridal-chime";
+import { formatDateForEmail } from "@/lib/date-format";
 import { SITE } from "@/lib/site";
 import { DEFAULT_PHONE_COUNTRY, getPhoneDetails } from "@/lib/phone";
 
@@ -91,6 +96,7 @@ export function BookingForm({
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [datePickerOpen, setDatePickerOpen] = useState(false);
   const submissionInProgress = useRef(false);
   const successMessageRef = useRef<HTMLDivElement>(null);
 
@@ -114,6 +120,9 @@ export function BookingForm({
 
   const set = (patch: Partial<BookingInput>) => setState((s) => ({ ...s, ...patch }));
   const isClassForm = config.formType === "class";
+  const parsedPreferredDate = state.preferredDate ? parseISO(state.preferredDate) : undefined;
+  const selectedDate =
+    parsedPreferredDate && isValid(parsedPreferredDate) ? parsedPreferredDate : undefined;
 
   const fullNameField = (
     <Field label="Full name *">
@@ -199,7 +208,7 @@ export function BookingForm({
       Phone: data.phone,
       email: data.email,
       Service: data.service ?? "",
-      "Event Date": data.preferredDate ?? "",
+      "Event Date": formatDateForEmail(data.preferredDate),
       "Preferred Time": data.preferredTime ?? "",
       "Location Preference": locationPreferenceLabel,
       "Location Address": data.locationPreference === "Mobile" ? (data.locationAddress ?? "") : "",
@@ -262,9 +271,27 @@ export function BookingForm({
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blush text-primary">
           <HeartIcon className="h-9 w-9" />
         </span>
-        <h2 className="heading-display mt-5 text-3xl">Thank you!</h2>
+        <h2 className="heading-display mt-5 text-3xl">Thank you for choosing Glam by Dia!</h2>
         <p className="mt-4 text-sm leading-relaxed text-foreground/80">
-          Your message has been sent. We&apos;ll get back to you soon.
+          Your enquiry or booking request has been successfully received. We appreciate your
+          interest and will be in touch with you as soon as possible to assist you further.
+        </p>
+        <p className="mt-4 text-sm leading-relaxed text-foreground/80">
+          For faster assistance or any urgent enquiries, please feel free to contact us directly on{" "}
+          <a
+            className="font-medium text-primary underline underline-offset-4"
+            href="tel:0478666466"
+          >
+            0478 666 466
+          </a>{" "}
+          or via{" "}
+          <a
+            className="font-medium text-primary underline underline-offset-4"
+            href="mailto:glambydia.hmua@gmail.com"
+          >
+            email
+          </a>
+          .
         </p>
       </div>
     );
@@ -311,12 +338,30 @@ export function BookingForm({
 
       <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Preferred date">
-          <input
-            type="date"
-            className={inputCls}
-            value={state.preferredDate ?? ""}
-            onChange={(e) => set({ preferredDate: e.target.value })}
-          />
+          <Popover open={datePickerOpen} onOpenChange={setDatePickerOpen}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                aria-label="Choose preferred date"
+                className={`${inputCls} flex w-full items-center justify-between text-left font-normal`}
+              >
+                <span className={selectedDate ? "" : "text-muted-foreground"}>
+                  {selectedDate ? format(selectedDate, "dd/MM/yyyy") : "DD/MM/YYYY"}
+                </span>
+                <CalendarDays aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
+              </button>
+            </PopoverTrigger>
+            <PopoverContent align="start" className="w-auto p-0">
+              <Calendar
+                mode="single"
+                selected={selectedDate}
+                onSelect={(date) => {
+                  set({ preferredDate: date ? format(date, "yyyy-MM-dd") : undefined });
+                  if (date) setDatePickerOpen(false);
+                }}
+              />
+            </PopoverContent>
+          </Popover>
         </Field>
         <Field label="Preferred time">
           <input

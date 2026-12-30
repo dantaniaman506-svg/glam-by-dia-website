@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BookingForm, type BookingFormConfig } from "@/components/site/BookingForm";
@@ -95,6 +95,27 @@ function requestBody(fetchMock: ReturnType<typeof vi.fn>): Record<string, unknow
   return JSON.parse(request.body) as Record<string, unknown>;
 }
 
+function expectConfirmationMessage() {
+  const message = screen.getByRole("status");
+  expect(
+    within(message).getByRole("heading", { name: "Thank you for choosing Glam by Dia!" }),
+  ).toBeInTheDocument();
+  expect(message).toHaveTextContent(
+    "Your enquiry or booking request has been successfully received. We appreciate your interest and will be in touch with you as soon as possible to assist you further.",
+  );
+  expect(message).toHaveTextContent(
+    "For faster assistance or any urgent enquiries, please feel free to contact us directly on 0478 666 466 or via email.",
+  );
+  expect(within(message).getByRole("link", { name: "0478 666 466" })).toHaveAttribute(
+    "href",
+    "tel:0478666466",
+  );
+  expect(within(message).getByRole("link", { name: "email" })).toHaveAttribute(
+    "href",
+    "mailto:glambydia.hmua@gmail.com",
+  );
+}
+
 describe("website form submissions", () => {
   it("validates, prevents duplicate booking submits, and sends all beauty booking fields", async () => {
     const playChime = vi.spyOn(bridalChime, "playBridalChime").mockImplementation(() => {});
@@ -143,10 +164,9 @@ describe("website form submissions", () => {
 
     resolveFetch?.({ ok: true, json: async () => ({ success: true }) });
     await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "Your message has been sent. We'll get back to you soon.",
-      ),
+      expect(screen.getByRole("status")).toHaveTextContent("Thank you for choosing Glam by Dia!"),
     );
+    expectConfirmationMessage();
     expect(playChime).toHaveBeenCalledOnce();
     await waitFor(() =>
       expect(scrollIntoViewMock).toHaveBeenCalledWith({
@@ -196,12 +216,41 @@ describe("website form submissions", () => {
     resolveFetch({ ok: true, json: async () => ({ success: true }) });
 
     await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent."),
+      expect(screen.getByRole("status")).toHaveTextContent("Thank you for choosing Glam by Dia!"),
     );
     expect(requestBody(fetchMock)).toMatchObject({
       "Location Preference": "Studio in Clayton South",
       "Location Address": "N/A",
     });
+  });
+
+  it("shows and emails the preferred date in day/month/year order", async () => {
+    const { fetchMock, resolveFetch } = mockPendingFetch();
+    render(<BookingForm config={beautyConfig} />);
+
+    const dateTrigger = screen.getByRole("button", { name: "Choose preferred date" });
+    fireEvent.click(dateTrigger);
+    const today = new Date().toLocaleDateString();
+    const todayCalendarDay = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-day]"),
+    ).find((button) => button.dataset.day === today);
+    if (!todayCalendarDay) throw new Error("Expected today's calendar button.");
+    fireEvent.click(todayCalendarDay);
+    await waitFor(() => expect(dateTrigger).toHaveTextContent(/^\d{2}\/\d{2}\/\d{4}$/));
+    const displayedDate = dateTrigger.textContent?.trim() ?? "";
+
+    fillBookingContactDetails();
+    fireEvent.change(screen.getByRole("combobox", { name: "Which service would you like?" }), {
+      target: { value: "Makeup & Hair Up ($220)" },
+    });
+    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
+    submitForm("Send enquiry");
+    resolveFetch({ ok: true, json: async () => ({ success: true }) });
+
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent("Thank you for choosing Glam by Dia!"),
+    );
+    expect(requestBody(fetchMock)).toMatchObject({ "Event Date": displayedDate });
   });
 
   it("validates the class selection and sends the self-makeup class fields", async () => {
@@ -225,8 +274,9 @@ describe("website form submissions", () => {
     expect(screen.getByRole("button", { name: "Sending..." })).toBeDisabled();
     resolveFetch({ ok: true, json: async () => ({ success: true }) });
     await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent."),
+      expect(screen.getByRole("status")).toHaveTextContent("Thank you for choosing Glam by Dia!"),
     );
+    expectConfirmationMessage();
     await waitFor(() =>
       expect(scrollIntoViewMock).toHaveBeenCalledWith({
         behavior: "smooth",
@@ -316,8 +366,9 @@ describe("website form submissions", () => {
     });
     submitForm("Send message");
     await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent."),
+      expect(screen.getByRole("status")).toHaveTextContent("Thank you for choosing Glam by Dia!"),
     );
+    expectConfirmationMessage();
     expect(playChime).toHaveBeenCalledOnce();
     await waitFor(() =>
       expect(scrollIntoViewMock).toHaveBeenCalledWith({

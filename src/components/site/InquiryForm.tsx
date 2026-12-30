@@ -93,9 +93,27 @@ export function InquiryForm() {
         role="status"
         aria-live="polite"
       >
-        <h3 className="heading-display text-2xl">Thank you!</h3>
+        <h3 className="heading-display text-2xl">Thank you for choosing Glam by Dia!</h3>
         <p className="mt-3 text-sm leading-relaxed text-foreground/80">
-          Your message has been sent. We&apos;ll get back to you soon.
+          Your enquiry or booking request has been successfully received. We appreciate your
+          interest and will be in touch with you as soon as possible to assist you further.
+        </p>
+        <p className="mt-4 text-sm leading-relaxed text-foreground/80">
+          For faster assistance or any urgent enquiries, please feel free to contact us directly on{" "}
+          <a
+            className="font-medium text-primary underline underline-offset-4"
+            href="tel:0478666466"
+          >
+            0478 666 466
+          </a>{" "}
+          or via{" "}
+          <a
+            className="font-medium text-primary underline underline-offset-4"
+            href="mailto:glambydia.hmua@gmail.com"
+          >
+            email
+          </a>
+          .
         </p>
       </div>
     );
